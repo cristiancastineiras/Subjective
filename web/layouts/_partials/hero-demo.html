@@ -1,0 +1,39 @@
+{{- /* The hero's live demo (src/demo.js): a small app of SUB components, re-themed by the Theme SDK presets and
+       audited by audit() in the visitor's browser. Preset values are indexes into presetSeeds (@sub/core/theme). */ -}}
+{{- $presets := slice (dict "value" "0" "label" (i18n "demo_preset_raw")) (dict "value" "1" "label" (i18n "demo_preset_ocean")) (dict "value" "minimal" "label" (i18n "demo_preset_minimal")) }}
+<sub-border-beam class="demo-beam">
+<div class="demo window" data-demo role="group" aria-label="{{ i18n "demo_label" }}">
+  <div class="window-bar">
+    <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+    <span class="window-title" data-demo-title data-template="{{ i18n "demo_title" }}">{{ replace (i18n "demo_title") "{theme}" (i18n "demo_preset_raw") }}</span>
+  </div>
+  <div class="demo-app" data-demo-app>
+    <p class="demo-heading">{{ i18n "demo_heading" }}</p>
+    <sub-input name="project" label="{{ i18n "demo_name" }}" value="{{ i18n "demo_name_value" }}" autocomplete="off" required data-demo-name></sub-input>
+    <sub-segmented name="framework" label="{{ i18n "demo_framework" }}" value="vue" required data-demo-framework>
+      <sub-option value="html">HTML</sub-option>
+      <sub-option value="react">React</sub-option>
+      <sub-option value="vue">Vue</sub-option>
+    </sub-segmented>
+    <sub-switch name="compact" label="{{ i18n "demo_density" }}" on-text="{{ i18n "switch_on" }}" off-text="{{ i18n "switch_off" }}" data-demo-density></sub-switch>
+    <div class="demo-actions">
+      <sub-button data-demo-create>{{ i18n "demo_create" }}</sub-button>
+      <sub-button variant="secondary" data-demo-reset>{{ i18n "demo_reset" }}</sub-button>
+    </div>
+    <div class="demo-done" data-demo-done data-template="{{ i18n "demo_done" }}" hidden>
+      <sub-alert variant="success"><span data-demo-done-text></span></sub-alert>
+    </div>
+  </div>
+  <div class="demo-foot">
+    <sub-segmented name="preset" label="{{ i18n "demo_theme" }}" value="0" no-indicator data-demo-theme>
+      {{- range $presets }}
+      <sub-option value="{{ .value }}">{{ .label }}</sub-option>
+      {{- end }}
+    </sub-segmented>
+    <p class="demo-score" data-demo-score data-state="wait"
+       data-ok="{{ i18n "demo_ok" }}" data-ko="{{ i18n "demo_ko" }}" data-pass="{{ i18n "demo_pass" }}" data-fail="{{ i18n "demo_fail" }}" data-review="{{ i18n "demo_review" }}">
+      <sub-badge>audit()</sub-badge> <span data-demo-score-text>{{ i18n "demo_wait" }}</span>
+    </p>
+  </div>
+</div>
+</sub-border-beam>

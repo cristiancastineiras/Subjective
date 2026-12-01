@@ -1,0 +1,77 @@
+# The SUB website. Hugo with no external theme (everything is in layouts/ and assets/), built with SUB's own
+# components: scripts/build-sub.mjs bundles them into assets/sub/ before Hugo runs.
+#
+#   pnpm web                 local site with live reload (root of the repo; needs `pnpm build` once)
+#   pnpm web:build           the static site in web/public/
+#   CI: .github/workflows/pages.yml passes the GitHub Pages --baseURL and adds the playground under /playground/.
+baseURL = "https://cristiancastineiras.github.io/Subjective/"
+title = "SUB"
+
+# English at the root, Spanish under /es/. No automatic redirect by language: it is bad for search engines.
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+
+enableRobotsTXT = true
+# The real date of each page (its last commit) in the sitemap and the structured data. CI needs the full history:
+# pages.yml checks out with fetch-depth: 0.
+enableGitInfo = true
+disableKinds = ["RSS", "taxonomy", "term"]
+
+[languages.en]
+  label = "English"
+  locale = "en"
+  weight = 1
+
+[languages.es]
+  label = "Español"
+  locale = "es"
+  weight = 2
+
+[params]
+  repo = "cristiancastineiras/Subjective"
+  author = "cristiancastineiras"
+  defaultLang = "en"
+  # Where the playground lives, relative to the site (CI builds it into public/playground/). Empty = no links to it.
+  playground = "playground/"
+  # true once @sub/core, @sub/tokens and the framework packages are on the npm registry: the install instructions
+  # switch from "build it from the repository" to `npm install`.
+  npm = false
+  # Cookie-free analytics (https://<name>.goatcounter.com). Empty = no analytics.
+  goatcounter = ""
+  # Search engine ownership checks (optional): the meta value Search Console / Bing give you.
+  googleVerification = ""
+  bingVerification = ""
+
+# llms.txt (https://llmstxt.org): a Markdown summary for AI assistants, made from the home page
+# (layouts/home.llms.txt). /llms.txt in English and /es/llms.txt in Spanish.
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "llms"]
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+# Code is coloured with CSS classes (main.css), so it follows the light and dark themes.
+[markup.highlight]
+  noClasses = false
+  codeFences = true
+  guessSyntax = false
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2
+
+[minify]
+  minifyOutput = true
+  [minify.tdewolff.html]
+    keepWhitespace = false
+    keepQuotes = true
+
+[sitemap]
+  changefreq = "monthly"
+  priority = 0.7

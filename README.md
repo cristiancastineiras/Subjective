@@ -11,9 +11,10 @@ accessible each component is **as you configure it**.
 |---|---|
 | [`@sub/tokens`](packages/tokens) | Design tokens in three tiers (palette -> semantic -> component), light/dark themes, Atkinson Hyperlegible fonts |
 | [`@sub/core`](packages/core) | The components (Lit), shared building blocks, `audit()`, focus/announce utilities, Material Symbols icons |
-| [`playground`](playground) | **Studio** (a complete app + theme editor), then one page per component: live example on the left, **Configure** and **Accessibility** on the right |
+| [`playground`](playground) | **Studio** (a complete app + theme editor), **Examples** (whole screens: navbar, SaaS sign-in, checkout, pricing, sales dashboard), then one page per component: live example, **Why it is like this**, **Configure** and **Accessibility** |
 | `@sub/react` `@sub/vue` `@sub/angular` `@sub/preact` `@sub/solid` `@sub/svelte` | The same components for each framework, **generated** from the components' contract (see [Frameworks](#frameworks)) |
 | [`examples`](examples) | Every component rendered by each of the six frameworks (a grid to look at and to test) |
+| [`web`](web) | The website (Hugo, English and Spanish), built with SUB's own components and published with the playground on GitHub Pages |
 
 ## Quick start
 
@@ -111,6 +112,25 @@ npx sub-theme build sub-theme.json --out sub-theme.css
 Gotcha: a custom property resolves where it is declared. Component tokens such as `--sub-button-radius`
 point at `--sub-control-radius`, so a theme scoped to a subtree must re-declare the dependent ones.
 `applyTheme` does it for you (`deriveTokens()`); do the same if you override shared tokens in a scope.
+
+## Style packs: another look, only CSS
+
+A style pack is a complete look made only of token values, scoped to `data-sub-style`. **Minimal** gives every component
+the neutral, softly rounded, lightly elevated look of kits like shadcn/ui (zinc palette, 0.5rem corners, 1px borders, soft
+shadows, 14px controls, 36px targets), still WCAG 2.2 AA: its colours pass the same contrast pairs as the themes.
+
+```ts
+import '@sub/tokens/theme.css'
+import '@sub/tokens/styles/minimal.css'   // then data-sub-style="minimal" on <html> or any element
+```
+
+No component code changes. Besides the usual tokens, components read optional **style hooks** the raw style leaves
+empty: `--sub-shadow-control | -surface | -popup | -overlay`, `--sub-popup-border-color`, `--sub-field-border-color`,
+`--sub-segmented-border-color`, `--sub-button-secondary-border-color`, `--sub-button-tertiary-color` and the press
+feedback `--sub-press-offset` / `--sub-press-scale`. Write a style in `packages/tokens/scripts/styles.mjs` and run
+`pnpm --filter @sub/core theme-defaults`: `styles/<name>.css` re-declares every component token derived from what the
+style changes, re-declares the colour-dependent ones for dark (theme on the same element, an ancestor or a descendant),
+and lets compact density win on the same element. The playground's **Minimal style** switch shows every page with it.
 
 ## The playground remembers
 
@@ -241,9 +261,15 @@ report.strict     // no failing check at all (AAA and best practice too)
 report.checks     // [{ id, title, ref, level, status: 'pass' | 'fail' | 'manual', detail, nodes }]
 ```
 
-It measures target size, text and control-boundary contrast, a real `:focus-visible` indicator, accessible
-names, ARIA validity, id references, spacing, plus per-component structure (tabs roles, dialog name...).
-Meaning (is the label clear? is the order logical?) is listed as `manual`. In the playground the score moves
+It measures target size (with WCAG 2.5.8's spacing exception), text and control-boundary contrast, a real `:focus-visible`
+indicator, focus hidden under sticky content (2.4.11), accessible names and whether they contain the visible label
+(2.5.3), ARIA validity, id references, spacing, text cut off under increased text spacing (1.4.12, measured with the
+spacing applied for one synchronous frame), plus per-component structure (tabs roles, dialog name...). Meaning (is the
+label clear? is the order logical?) is listed as `manual`. Every check has `url`: the W3C page of its criterion or
+pattern. Backgrounds are resolved once per audit, so large subtrees stay fast.
+
+Why each component is built so is data too: `referencesOf('sub-tabs')` from `@sub/core/references` returns its APG
+pattern, WCAG 2.2 criteria, SubUX guides and decisions, with links (a unit test keeps every element of the contract covered). In the playground the score moves
 live as you change tokens: set `--sub-button-min-size` to `1rem` and watch the target-size check fail.
 
 ## Utilities
@@ -285,8 +311,9 @@ Material Symbols (<https://fonts.google.com/icons>) as inline SVG, decorative by
 `pnpm --filter @sub/core icons`, commit `src/shared/material-icons.ts`. Names in `directional` are mirrored right-to-left.
 
 Each icon is its own export, so an app ships only the icons of the components it uses (an app with
-`<sub-breadcrumbs>` and `<sub-input>` went from 25.2 to 13.6 kB gzip). Only `<sub-icon>` and `<sub-icon-button>`, which
-take a name at runtime, include the whole set. A unit test keeps it that way.
+`<sub-breadcrumbs>` and `<sub-input>` went from 25.2 to 13.6 kB gzip). `<sub-icon>` and `<sub-icon-button>`, which
+take a name at runtime, load the catalogue on demand (`import()`: a separate 12 kB gzip chunk, `loadIcons()` starts it
+early), so they cost 7.6 and 10 kB gzip at first load instead of 20 and 23. Unit tests keep it that way.
 
 ```html
 <sub-icon name="search"></sub-icon>
@@ -307,10 +334,14 @@ setMessages({ close: 'Cerrar' })             // every user-facing string lives i
 ```
 pnpm dev        playground with live reload (components from source)
 pnpm build      tokens, core (one file per component + .d.ts), playground
-pnpm check      build + type-check + token contrast + token usage + theme SDK unit tests
+pnpm check      build + type-check + token contrast + token usage + unit tests + bundle budgets
+pnpm size       what each component and typical screens cost an app (Lit included, gzip, first load vs on demand)
 pnpm test       build + Playwright: axe on every demo and the Studio in both themes, audit per component, keyboard specs
 pnpm test:frameworks   build + the same conformance suite against the six framework example apps
 pnpm test:snippets     build + every Code example of every page, compiled by its framework's own compiler
+pnpm web        the website with live reload (needs Hugo extended; see web/README.md)
+pnpm web:build  the website in web/public/
+pnpm test:web   build + the website's tests: axe on every page in both themes, reflow, links, behaviour
 ```
 
 Playwright needs a browser: `SUB_BROWSER_CHANNEL=chrome pnpm test` uses the installed Chrome. `SUB_FIREFOX=1` adds the

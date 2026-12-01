@@ -127,20 +127,28 @@ export class SubButton extends LitElement {
         overflow-wrap: anywhere;
         cursor: pointer;
         touch-action: manipulation;
+        /* Style hooks (unset by default, a style pack sets them): elevation and press feedback */
+        /* through --_shadow, so no variant rule ever overrides the box-shadow the focus ring uses; box-shadow is
+           never transitioned: the focus ring must appear at once (and audit() measures it on the spot) */
+        box-shadow: var(--_shadow, var(--sub-shadow-control, none));
         transition:
           background-color var(--sub-duration-fast) var(--sub-ease-standard),
-          translate var(--sub-duration-fast) var(--sub-ease-standard);
+          border-color var(--sub-duration-fast) var(--sub-ease-standard),
+          color var(--sub-duration-fast) var(--sub-ease-standard),
+          translate var(--sub-duration-fast) var(--sub-ease-standard),
+          scale var(--sub-duration-fast) var(--sub-ease-standard);
       }
 
       :host([variant='secondary']) .btn {
         background: var(--sub-color-surface);
         color: var(--sub-color-text);
-        border-color: var(--sub-color-border);
+        border-color: var(--sub-button-secondary-border-color, var(--sub-color-border));
       }
 
       :host([variant='tertiary']) .btn {
         background: transparent;
-        color: var(--sub-color-accent);
+        color: var(--sub-button-tertiary-color, var(--sub-color-accent));
+        --_shadow: none;
       }
 
       :host([variant='danger']) .btn {
@@ -171,9 +179,10 @@ export class SubButton extends LitElement {
         box-shadow: inset 0 0 0 var(--sub-button-border-width) var(--sub-color-accent);
       }
 
-      /* Pressed: differs by more than colour (moves 1px) */
+      /* Pressed: differs by more than colour (moves 1px; a style may also shrink it a touch) */
       .btn:active {
-        translate: 0 1px;
+        translate: 0 var(--sub-press-offset, 1px);
+        scale: var(--sub-press-scale, 1);
       }
 
       /* Soft-disabled and hard-disabled look the same; neither looks like an error */
@@ -184,8 +193,10 @@ export class SubButton extends LitElement {
         background: var(--sub-color-disabled);
         color: var(--sub-color-on-disabled);
         border-color: transparent;
+        --_shadow: none;
         cursor: not-allowed;
         translate: none;
+        scale: none;
       }
 
       .btn[aria-busy='true'] {

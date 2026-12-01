@@ -1,0 +1,12 @@
+{{- /* The components and the site's behaviour (src/main.js, bundled into assets/sub/ by scripts/build-sub.mjs).
+       Vite already puts a hash in the file names, and the parts loaded later (chunks/) import the entry by its own
+       name, so everything is published as it is; Hugo only adds the integrity of the entry. */ -}}
+{{- range resources.Match "sub/chunks/*.js" }}{{ $_ := .Publish }}{{ end }}
+{{- with index (resources.Match "sub/site-*.js") 0 }}
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ (. | fingerprint "sha384").Data.Integrity }}"></script>
+{{- else }}
+{{- errorf "assets/sub/site-*.js is missing: run `pnpm --filter @sub/web build:sub` (or `pnpm web`), after `pnpm build`." }}
+{{- end }}
+{{- with site.Params.goatcounter }}
+<script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{{- end }}

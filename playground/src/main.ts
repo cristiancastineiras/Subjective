@@ -1,5 +1,6 @@
 import '@sub/tokens/fonts.css'
 import '@sub/tokens/theme.css'
+import '@sub/tokens/styles/minimal.css'
 import './styles.css'
 import { announce } from '@sub/core/announce'
 import { defineBreadcrumbs } from '@sub/core/breadcrumbs'
@@ -30,6 +31,7 @@ const $ = <T extends HTMLElement>(id: string) => {
 const root = document.documentElement
 const theme = $<HTMLInputElement>('dark-theme')
 const density = $<HTMLInputElement>('compact-density')
+const style = $<HTMLInputElement>('minimal-style')
 const nav = $('nav')
 let workbench: Workbench | undefined
 
@@ -45,6 +47,7 @@ const PREFS_KEY = 'sub-playground-prefs'
 interface Prefs {
   dark?: boolean
   compact?: boolean
+  minimal?: boolean
 }
 const loadPrefs = (): Prefs => {
   try {
@@ -67,9 +70,23 @@ const applyDensity = () => {
   const preview = document.getElementById('preview')
   if (preview) preview.dataset.subDensity = density.checked ? 'compact' : 'comfortable'
 }
+/** The "Minimal" style pack (@sub/tokens/styles/minimal.css) on the examples: only tokens, no component changes */
+const applyStyle = () => {
+  const preview = document.getElementById('preview')
+  if (!preview) return
+  if (style.checked) preview.dataset.subStyle = 'minimal'
+  else delete preview.dataset.subStyle
+}
 theme.checked = saved.dark ?? false
 density.checked = saved.compact ?? false
+style.checked = saved.minimal ?? false
 applyTheme()
+applyStyle()
+style.addEventListener('change', () => {
+  savePrefs({ minimal: style.checked })
+  applyStyle()
+  restyled()
+})
 theme.addEventListener('change', () => {
   savePrefs({ dark: theme.checked })
   applyTheme()
@@ -88,6 +105,11 @@ window.addEventListener('storage', (event) => {
   if (next.dark !== undefined && next.dark !== theme.checked) {
     theme.checked = next.dark
     applyTheme()
+    restyled()
+  }
+  if (next.minimal !== undefined && next.minimal !== style.checked) {
+    style.checked = next.minimal
+    applyStyle()
     restyled()
   }
   if (next.compact !== undefined && next.compact !== density.checked) {
@@ -136,7 +158,8 @@ async function load(route: Route): Promise<void> {
 }
 
 // ---- navigation list ------------------------------------------------------
-const ORDER: DemoMeta['group'][] = ['Actions', 'Forms', 'Navigation', 'Disclosure', 'Feedback', 'Data', 'Content', 'Layout', 'Patterns', 'Utilities']
+// Examples first: whole screens built only from SUB components, the fastest way to see what the library is for
+const ORDER: DemoMeta['group'][] = ['Examples', 'Actions', 'Forms', 'Navigation', 'Disclosure', 'Feedback', 'Data', 'Content', 'Layout', 'Patterns', 'Utilities']
 const byGroup = new Map<DemoMeta['group'], DemoMeta[]>()
 for (const d of demos) byGroup.set(d.group, [...(byGroup.get(d.group) ?? []), d])
 const groups = new Map(ORDER.filter((g) => byGroup.has(g)).map((g) => [g, byGroup.get(g)!] as const))
@@ -270,8 +293,8 @@ function render(route: Route) {
   $('title').textContent = title
   crumbs.innerHTML =
     route.view === 'demo'
-      ? `<a href="/">Home</a><a href="${hrefOf('components')}">Components</a><span>${escapeHtml(title)}</span>`
-      : `<a href="/">Home</a><a href="/">Design system</a><span>${title}</span>`
+      ? `<a href="./">Home</a><a href="${hrefOf('components')}">Components</a><span>${escapeHtml(title)}</span>`
+      : `<a href="./">Home</a><a href="./">Design system</a><span>${title}</span>`
   root.dataset.route = route.view === 'demo' ? route.meta.id : route.view
 
   if (route.view === 'studio') {
@@ -289,7 +312,7 @@ function render(route: Route) {
     codeDemo = { id: demo.id, html: demo.html }
     codeBlock.open = false
     codePanel?.clear()
-    workbench = ready.workbench!.mountWorkbench(demo, { compact: density.checked })
+    workbench = ready.workbench!.mountWorkbench(demo, { compact: density.checked, style: style.checked ? 'minimal' : undefined })
     renderPager(demo.id)
   }
 }

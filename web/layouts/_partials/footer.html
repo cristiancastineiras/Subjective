@@ -1,0 +1,50 @@
+{{- $repo := printf "https://github.com/%s" site.Params.repo }}
+<footer class="site-footer">
+  <div class="px-edge" aria-hidden="true"></div>
+  {{ partial "px-scatter.html" (dict "seed" 23 "count" 26 "w" 34 "h" 10 "prefix" "pxp" "n" 8 "class" "foot-px") }}
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ i18n "brand_label" }}">
+          <img src="{{ "pixel/sub.svg" | relURL }}" width="28" height="28" alt="" loading="lazy">
+          <span class="brand-name">SUB</span> <span class="brand-sub">{{ i18n "brand_sub" }}</span>
+        </a>
+        <p class="muted">{{ i18n "footer_tagline" }}</p>
+      </div>
+      <nav aria-label="{{ i18n "footer_docs" }}">
+        <h2 class="foot-title">{{ i18n "footer_docs" }}</h2>
+        <ul>
+          {{- range slice "/start" "/guide" "/components" }}
+          {{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+          {{- end }}
+          {{ with site.Params.playground }}<li><a href="{{ . | relURL }}">{{ i18n "nav_playground" }}</a></li>{{ end }}
+          <li><a href="{{ site.Home.RelPermalink }}#faq">{{ i18n "nav_faq" }}</a></li>
+          <li><a href="{{ "llms.txt" | relLangURL }}">llms.txt</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="{{ i18n "footer_project" }}">
+        <h2 class="foot-title">{{ i18n "footer_project" }}</h2>
+        <ul>
+          <li><a href="{{ $repo }}" rel="noopener">{{ i18n "footer_source" }}</a></li>
+          <li><a href="{{ $repo }}#readme" rel="noopener">README</a></li>
+          <li><a href="{{ $repo }}/blob/main/docs/integracion-frameworks.md" rel="noopener">{{ i18n "footer_frameworks_doc" }}</a></li>
+          <li><a href="{{ $repo }}/issues" rel="noopener">{{ i18n "footer_issues" }}</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="foot-title">{{ i18n "footer_support" }}</h2>
+        <div class="support-links">
+          <a class="support-link support-link-kofi" href="https://ko-fi.com/cristiancastineiras" target="_blank" rel="noopener noreferrer" data-goatcounter-click="footer-kofi">
+            {{ partial "icon.html" "kofi" }}<span>Ko-fi</span><span class="sr"> {{ i18n "new_tab" }}</span>
+          </a>
+          <a class="support-link support-link-coffee" href="https://buymeacoffee.com/cristiancastineiras" target="_blank" rel="noopener noreferrer" data-goatcounter-click="footer-buymeacoffee">
+            {{ partial "icon.html" "coffee" }}<span>Buy Me a Coffee</span><span class="sr"> {{ i18n "new_tab" }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="legal">{{ i18n "footer_legal" }}</p>
+    {{ with site.Params.goatcounter }}<p class="legal">{{ i18n "footer_analytics" | safeHTML }}</p>{{ else }}<p class="legal">{{ i18n "footer_no_analytics" }}</p>{{ end }}
+    <p class="legal">© {{ now.Year }} SUB · {{ site.Params.author }}</p>
+  </div>
+</footer>

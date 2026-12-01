@@ -2,6 +2,7 @@ packages:
   - packages/*
   - playground
   - examples/*
+  - web
 minimumReleaseAgeExclude:
   - vite@8.4.0
 # each package resolves its peers from its own dependencies: the Angular example compiles with the TypeScript it

@@ -15,8 +15,9 @@
     <header class="site-header">
       <sub-skip-link href="#main">Skip to main content</sub-skip-link>
       <div class="wrap header-row">
-        <p class="brand"><a href="/">SUB <span>Design System</span></a> <strong class="phase">Playground</strong></p>
+        <p class="brand"><a href="./">SUB <span>Design System</span></a> <strong class="phase">Playground</strong></p>
         <div class="header-opts">
+          <label class="theme"><input id="minimal-style" type="checkbox"> Minimal style</label>
           <label class="theme"><input id="compact-density" type="checkbox"> Compact density</label>
           <label class="theme"><input id="dark-theme" type="checkbox"> Dark theme</label>
         </div>
@@ -64,6 +65,11 @@
                 <!-- one tab per framework (src/code/panel.ts), drawn only while the block is open -->
                 <div id="code-tabs" class="code-frameworks"></div>
               </details>
+            </section>
+
+            <section aria-labelledby="why-title" class="block" id="why-block" hidden>
+              <h2 id="why-title">Why it is like this</h2>
+              <div id="why" class="why"></div>
             </section>
 
             <section aria-labelledby="keys-title" class="block" id="keys-block" hidden>

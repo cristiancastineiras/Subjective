@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" data-sub-theme="light">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body data-repo="{{ site.Params.repo }}">
+{{ partial "px-defs.html" . }}
+<sub-skip-link href="#main">{{ i18n "skip" }}</sub-skip-link>
+<noscript><a class="skip" href="#main">{{ i18n "skip" }}</a></noscript>
+{{ partial "header.html" . }}
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+{{ partial "scripts.html" . }}
+</body>
+</html>

@@ -103,7 +103,14 @@ export class SubStatistic extends LitElement {
 
   #format(): string {
     const n = Number(this.value.replace(/,/g, ''))
-    return !this.raw && this.value.trim() !== '' && Number.isFinite(n) ? n.toLocaleString() : this.value
+    if (this.raw || this.value.trim() === '' || !Number.isFinite(n)) return this.value
+    // In the language of the content (the nearest lang), not the browser's: '48,200' on an English page
+    const lang = this.closest('[lang]')?.getAttribute('lang') || document.documentElement.lang || undefined
+    try {
+      return n.toLocaleString(lang)
+    } catch {
+      return n.toLocaleString() // an invalid lang attribute
+    }
   }
 
   protected override render() {

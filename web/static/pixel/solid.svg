@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-labelledby="solid-title">
+  <title id="solid-title">Solid</title>
+  <defs>
+    <pattern id="tile-relief" width="2" height="2" patternUnits="userSpaceOnUse">
+      <g transform="scale(.125)">
+        <rect width="12" height="12" x="2" y="2" fill="#000" opacity=".08"/>
+        <rect width="6" height="6" x="2" y="2" fill="#000" opacity=".08"/>
+      </g>
+    </pattern>
+    <linearGradient id="solid-top" x1="2" y1="4" x2="30" y2="16" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#76B3E1"/><stop offset="1" stop-color="#4377BB"/></linearGradient>
+    <linearGradient id="solid-bottom" x1="2" y1="18" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#518AC8"/><stop offset="1" stop-color="#2C4F7C"/></linearGradient>
+    <clipPath id="solid-outline" clipPathUnits="userSpaceOnUse">
+      <path clip-rule="evenodd" d="M19 4L27.2 4Q28 4 28 4.8L28 6L29.2 6Q30 6 30 6.8L30 9.2Q30 10 29.2 10L28 10L28 11.2Q28 12 27.2 12L26 12L26 13.2Q26 14 25.2 14L22 14L22 15.2Q22 16 21.2 16L4.8 16Q4 16 4 15.2L4 14L2.8 14Q2 14 2 13.2L2 10.8Q2 10 2.8 10L4 10L4 8.8Q4 8 4.8 8L6 8L6 6.8Q6 6 6.8 6L10 6L10 4.8Q10 4 10.8 4ZM19 18L27.2 18Q28 18 28 18.8L28 20L29.2 20Q30 20 30 20.8L30 23.2Q30 24 29.2 24L28 24L28 25.2Q28 26 27.2 26L26 26L26 27.2Q26 28 25.2 28L22 28L22 29.2Q22 30 21.2 30L4.8 30Q4 30 4 29.2L4 28L2.8 28Q2 28 2 27.2L2 24.8Q2 24 2.8 24L4 24L4 22.8Q4 22 4.8 22L6 22L6 20.8Q6 20 6.8 20L10 20L10 18.8Q10 18 10.8 18Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#solid-outline)">
+    <path d="M10 4h18v2h-18zM6 6h24v2h-24zM4 8h26v2h-26zM2 10h26v2h-26zM2 12h24v2h-24zM4 14h18v2h-18z" fill="url(#solid-top)"/>
+    <path d="M10 4h18v2h-18zM6 6h24v2h-24zM4 8h26v2h-26zM2 10h26v2h-26zM2 12h24v2h-24zM4 14h18v2h-18z" fill="url(#tile-relief)"/>
+    <path d="M10 18h18v2h-18zM6 20h24v2h-24zM4 22h26v2h-26zM2 24h26v2h-26zM2 26h24v2h-24zM4 28h18v2h-18z" fill="url(#solid-bottom)"/>
+    <path d="M10 18h18v2h-18zM6 20h24v2h-24zM4 22h26v2h-26zM2 24h26v2h-26zM2 26h24v2h-24zM4 28h18v2h-18z" fill="url(#tile-relief)"/>
+  </g>
+</svg>

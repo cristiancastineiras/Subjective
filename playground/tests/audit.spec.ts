@@ -50,9 +50,27 @@ test('lowering a token lowers the score (the auditor measures what is rendered)'
   })
   const reports = await page.evaluate(() => (window as unknown as { subAudit: () => Report[] }).subAudit())
   const failing = reports.flatMap((r) => r.checks.filter((c) => c.status === 'fail').map((c) => c.id))
+  const after = Math.round(reports.reduce((t, r) => t + r.score, 0) / reports.length)
   expect(before).toBeGreaterThanOrEqual(90)
-  expect(failing).toContain('target-aa')
-  expect(reports.some((r) => !r.compliant)).toBe(true)
+  // 16px tall but wide and spaced: they meet WCAG 2.5.8 through its spacing exception, and fail the 44px of 2.5.5
+  expect(failing).toContain('target-44')
+  expect(after).toBeLessThan(before)
+})
+
+test('2.5.8: undersized targets fail when crowded, and pass when spaced as if they were 24px', async ({ page }) => {
+  await open(page, 'flex')
+  await page.locator('#a11y[data-score]').waitFor()
+  const audit = async (gap: string) => {
+    await page.evaluate((gap) => {
+      const preview = document.getElementById('preview')!
+      preview.innerHTML = `<sub-flex gap="0"><button style="inline-size:16px;block-size:16px;padding:0;border:0;margin-inline-end:${gap}">a</button><button style="inline-size:16px;block-size:16px;padding:0;border:0">b</button></sub-flex>`
+    }, gap)
+    await page.waitForFunction(() => document.querySelector('#preview sub-flex')?.shadowRoot)
+    const reports = await page.evaluate(() => (window as unknown as { subAudit: () => Report[] }).subAudit())
+    return reports[0]!.checks.find((c) => c.id === 'target-aa')!.status
+  }
+  expect(await audit('2px')).toBe('fail')
+  expect(await audit('12px')).toBe('pass')
 })
 
 test('auditing never changes what the user sees: a pristine form shows no errors and keeps focus', async ({ page }) => {

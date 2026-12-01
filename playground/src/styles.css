@@ -1161,3 +1161,56 @@ th {
   color: var(--sub-color-muted);
   font-size: 1rem;
 }
+
+/* ---- why it is like this (panels/why.ts) ------------------------------------------------------ */
+.why-list {
+  margin: 0 0 var(--sub-space-4);
+  padding-inline-start: 1.25rem;
+}
+
+.why-list li + li {
+  margin-block-start: var(--sub-space-2);
+}
+
+.why-refs {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--sub-space-2) var(--sub-space-4);
+  margin: 0;
+}
+
+.why-refs dt {
+  font-weight: 700;
+}
+
+.why-refs dd {
+  margin: 0;
+}
+
+.why-refs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sub-space-1) var(--sub-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why-parts {
+  display: grid;
+  gap: var(--sub-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why-parts p {
+  margin: var(--sub-space-1) 0 0;
+  color: var(--sub-color-muted);
+}
+
+@media (max-width: 40rem) {
+  .why-refs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

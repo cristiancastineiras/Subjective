@@ -1,0 +1,67 @@
+{{- /* Structured data (JSON-LD). Home: the library (SoftwareSourceCode + SoftwareApplication), the website and the
+       FAQ. Other pages: breadcrumbs, plus a TechArticle for the guide and "Get started". `sameAs` ties the site to
+       the repository, so search engines and AI assistants know they are the same project. */ -}}
+{{- $repoURL := printf "https://github.com/%s" site.Params.repo }}
+{{- $og := printf "img/og-%s.png" site.Language.Lang | absURL }}
+{{- $author := dict "@type" "Person" "name" site.Params.author "url" (printf "https://github.com/%s" site.Params.author) }}
+{{- $graph := slice }}
+{{- if .IsHome }}
+  {{- $features := slice }}
+  {{- range .Params.features.items }}{{ $features = $features | append (printf "%s: %s" .title (.text | plainify)) }}{{ end }}
+  {{- $graph = $graph | append (dict
+    "@type" (slice "SoftwareSourceCode" "SoftwareApplication")
+    "@id" (printf "%s#library" .Permalink)
+    "name" "SUB"
+    "alternateName" (slice "SUB Web Components" "Subjective")
+    "description" .Description
+    "url" .Permalink
+    "image" $og
+    "codeRepository" $repoURL
+    "programmingLanguage" (slice "TypeScript" "JavaScript" "CSS")
+    "runtimePlatform" "Web browsers (Custom Elements, Shadow DOM)"
+    "applicationCategory" "DeveloperApplication"
+    "applicationSubCategory" (i18n "schema_subcategory")
+    "operatingSystem" "Any (web)"
+    "featureList" $features
+    "keywords" (i18n "schema_keywords")
+    "inLanguage" (slice "en" "es")
+    "isAccessibleForFree" true
+    "sameAs" (slice $repoURL)
+    "author" $author) }}
+  {{- $graph = $graph | append (dict
+    "@type" "WebSite"
+    "name" site.Title
+    "url" .Permalink
+    "inLanguage" site.Language.Locale) }}
+  {{- with .Params.faq }}
+    {{- $qs := slice }}
+    {{- range .items }}
+      {{- $qs = $qs | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" (cond (and site.Params.npm .aNpm) .aNpm .a | markdownify | plainify))) }}
+    {{- end }}
+    {{- $graph = $graph | append (dict "@type" "FAQPage" "mainEntity" $qs) }}
+  {{- end }}
+{{- else if ne .Kind "404" }}
+  {{- $graph = $graph | append (dict
+    "@type" "BreadcrumbList"
+    "itemListElement" (slice
+      (dict "@type" "ListItem" "position" 1 "name" (i18n "breadcrumb_home") "item" site.Home.Permalink)
+      (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink))) }}
+  {{- /* The guide and "Get started" are top-level bundles: recognised by their folder name (same on Windows and Linux). */ -}}
+  {{- if and .File (in (slice "guide" "start") .File.ContentBaseName) }}
+    {{- $article := dict
+      "@type" "TechArticle"
+      "headline" .Title
+      "description" .Description
+      "url" .Permalink
+      "inLanguage" site.Language.Locale
+      "image" $og
+      "author" $author
+      "about" (dict "@id" (printf "%s#library" site.Home.Permalink)) }}
+    {{- /* With enableGitInfo: the date of the last commit that touched the page. */ -}}
+    {{- with .Lastmod }}{{ if not .IsZero }}{{ $article = merge $article (dict "dateModified" (.Format "2006-01-02")) }}{{ end }}{{ end }}
+    {{- $graph = $graph | append $article }}
+  {{- end }}
+{{- end }}
+{{- if $graph }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
+{{- end }}

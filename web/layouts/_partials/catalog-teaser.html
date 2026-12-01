@@ -1,0 +1,16 @@
+{{- /* Home: every group of the catalogue (data/catalog.json) with links to each component on the Components page. */ -}}
+{{- $es := cond (eq site.Language.Lang "es") hugo.Data.catalog_es dict }}
+{{- $components := site.GetPage "/components" }}
+<ul class="groups">
+  {{- range hugo.Data.catalog.groups }}
+  <li class="group">
+    <h3 class="group-title">{{ i18n (printf "group_%s" .key) }} <span class="group-count">{{ len .items }}</span></h3>
+    <ul class="chips">
+      {{- range .items }}
+      {{- $title := (index $es .id).title | default .title }}
+      <li><a class="chip-link" href="{{ with $components }}{{ .RelPermalink }}{{ end }}#{{ .id }}">{{ $title }}</a></li>
+      {{- end }}
+    </ul>
+  </li>
+  {{- end }}
+</ul>

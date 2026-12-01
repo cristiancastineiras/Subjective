@@ -108,8 +108,9 @@ export class SubRadioGroup extends SubFormControl {
         justify-self: start; /* as wide as the segments, not the whole row: the border hugs the last one */
         max-inline-size: 100%;
         gap: 0;
-        border: var(--sub-segmented-border-width) solid var(--sub-color-border);
+        border: var(--sub-segmented-border-width) solid var(--sub-segmented-border-color, var(--sub-color-border));
         border-radius: var(--sub-segmented-radius);
+        box-shadow: var(--sub-shadow-control, none);
         overflow: hidden;
       }
 

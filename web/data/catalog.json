@@ -1,0 +1,2531 @@
+{
+  "generated": "web/scripts/sync-catalog.mjs",
+  "numbers": {
+    "elements": 98,
+    "pages": 85,
+    "components": 82,
+    "examples": 5,
+    "icons": 102,
+    "frameworks": 6
+  },
+  "groups": [
+    {
+      "name": "Actions",
+      "key": "actions",
+      "items": [
+        {
+          "id": "button",
+          "title": "Button",
+          "group": "Actions",
+          "description": "Trigger an action with a native button. One primary per view; secondary and tertiary for the rest; danger names its consequence.",
+          "tags": [
+            "sub-button"
+          ],
+          "pattern": {
+            "title": "Button",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "2.5.8",
+              "title": "Target Size (Minimum)",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum"
+            },
+            {
+              "sc": "2.5.5",
+              "title": "Target Size (Enhanced)",
+              "level": "AAA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced"
+            },
+            {
+              "sc": "2.4.7",
+              "title": "Focus Visible",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible"
+            },
+            {
+              "sc": "1.4.11",
+              "title": "Non-text Contrast",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast"
+            }
+          ]
+        },
+        {
+          "id": "button-group",
+          "title": "Button group",
+          "group": "Actions",
+          "description": "Related actions with a group name. form-actions: Cancel left and primary right on desktop; stacked with the primary on top on small containers.",
+          "tags": [
+            "sub-button-group"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "2.5.8",
+              "title": "Target Size (Minimum)",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum"
+            }
+          ]
+        },
+        {
+          "id": "dropdown",
+          "title": "Dropdown",
+          "group": "Actions",
+          "description": "Menu button for actions (SUB Dropdown). Same accessible menu as the Menu button.",
+          "tags": [
+            "sub-dropdown"
+          ],
+          "pattern": {
+            "title": "Menu Button",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            }
+          ]
+        },
+        {
+          "id": "float-button",
+          "title": "Float button",
+          "group": "Actions",
+          "description": "Icon-only floating action. The label is mandatory; \"back to top\" moves focus to the page heading.",
+          "tags": [
+            "sub-float-button"
+          ],
+          "pattern": {
+            "title": "Button",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "2.4.11",
+              "title": "Focus Not Obscured (Minimum)",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum"
+            },
+            {
+              "sc": "2.4.3",
+              "title": "Focus Order",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+            }
+          ]
+        },
+        {
+          "id": "icon-button",
+          "title": "Icon button",
+          "group": "Actions",
+          "description": "Icon-only action. The label is mandatory: it is the accessible name and the tooltip (hover 300ms, focus immediately). Only for universal icons.",
+          "tags": [
+            "sub-icon-button"
+          ],
+          "pattern": {
+            "title": "Button",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "1.1.1",
+              "title": "Non-text Content",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+            },
+            {
+              "sc": "2.5.3",
+              "title": "Label in Name",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name"
+            },
+            {
+              "sc": "1.4.13",
+              "title": "Content on Hover or Focus",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus"
+            }
+          ]
+        },
+        {
+          "id": "link",
+          "title": "Link",
+          "group": "Actions",
+          "description": "Navigation. Always underlined, visited state distinct, meaningful text out of context. External links say they open a new tab.",
+          "tags": [
+            "sub-link"
+          ],
+          "pattern": {
+            "title": "Link",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/link/"
+          },
+          "wcag": [
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            },
+            {
+              "sc": "2.4.4",
+              "title": "Link Purpose (In Context)",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context"
+            },
+            {
+              "sc": "3.2.5",
+              "title": "Change on Request",
+              "level": "AAA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/change-on-request"
+            }
+          ]
+        },
+        {
+          "id": "menu",
+          "title": "Menu button",
+          "group": "Actions",
+          "description": "Overflow actions for low-frequency, tertiary commands. Never put the primary action here.",
+          "tags": [
+            "sub-menu"
+          ],
+          "pattern": {
+            "title": "Menu Button",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Forms",
+      "key": "forms",
+      "items": [
+        {
+          "id": "autocomplete",
+          "title": "Autocomplete",
+          "group": "Forms",
+          "description": "ARIA combobox. The caret stays in the input, nothing is auto-selected, a choice is committed only with Enter or a click, free text is allowed.",
+          "tags": [
+            "sub-autocomplete"
+          ],
+          "pattern": {
+            "title": "Combobox",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "3.2.2",
+              "title": "On Input",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/on-input"
+            }
+          ]
+        },
+        {
+          "id": "cascader",
+          "title": "Cascader",
+          "group": "Forms",
+          "description": "Hierarchical choice as chained selects (country > region > city).",
+          "tags": [
+            "sub-cascader"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "3.3.2",
+              "title": "Labels or Instructions",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            }
+          ]
+        },
+        {
+          "id": "checkbox",
+          "title": "Checkbox",
+          "group": "Forms",
+          "description": "Non-exclusive choice. Visible label on the right, whole row is the target. Groups use fieldset + legend and can add a select-all with an indeterminate state.",
+          "tags": [
+            "sub-checkbox",
+            "sub-checkbox-group"
+          ],
+          "pattern": {
+            "title": "Checkbox",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/"
+          },
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "2.5.8",
+              "title": "Target Size (Minimum)",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum"
+            },
+            {
+              "sc": "1.4.11",
+              "title": "Non-text Contrast",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast"
+            }
+          ]
+        },
+        {
+          "id": "color-picker",
+          "title": "Color picker",
+          "group": "Forms",
+          "description": "Native colour picker plus an editable hex value and named presets.",
+          "tags": [
+            "sub-color-picker"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "3.3.2",
+              "title": "Labels or Instructions",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions"
+            },
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            }
+          ]
+        },
+        {
+          "id": "date-picker",
+          "title": "Date picker",
+          "group": "Forms",
+          "description": "A typeable yyyy-mm-dd field plus a calendar popover; Esc returns to the field.",
+          "tags": [
+            "sub-date-picker"
+          ],
+          "pattern": {
+            "title": "Dialog (Modal)",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+          },
+          "wcag": [
+            {
+              "sc": "3.3.2",
+              "title": "Labels or Instructions",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "1.3.5",
+              "title": "Identify Input Purpose",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose"
+            },
+            {
+              "sc": "2.5.8",
+              "title": "Target Size (Minimum)",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum"
+            }
+          ]
+        },
+        {
+          "id": "error-summary",
+          "title": "Error summary",
+          "group": "Forms",
+          "description": "Lists every error with a link that focuses its field. Use it directly for server-side validation.",
+          "tags": [
+            "sub-error-summary"
+          ],
+          "wcag": [
+            {
+              "sc": "3.3.1",
+              "title": "Error Identification",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+            },
+            {
+              "sc": "2.4.3",
+              "title": "Focus Order",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+            },
+            {
+              "sc": "2.4.4",
+              "title": "Link Purpose (In Context)",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "title": "Form",
+          "group": "Forms",
+          "description": "Wraps a native form: all errors at once, inline, with an error summary from 3 errors, focus where the user should start, no browser bubbles.",
+          "tags": [
+            "sub-form"
+          ],
+          "wcag": [
+            {
+              "sc": "3.3.1",
+              "title": "Error Identification",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+            },
+            {
+              "sc": "3.3.3",
+              "title": "Error Suggestion",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion"
+            },
+            {
+              "sc": "2.4.3",
+              "title": "Focus Order",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+            },
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            }
+          ]
+        },
+        {
+          "id": "input",
+          "title": "Input",
+          "group": "Forms",
+          "description": "Text field with a visible label, helper text and friendly errors shown on blur. Use the most specific type; autocomplete tokens help autofill.",
+          "tags": [
+            "sub-input"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "3.3.1",
+              "title": "Error Identification",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+            },
+            {
+              "sc": "3.3.2",
+              "title": "Labels or Instructions",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions"
+            },
+            {
+              "sc": "3.3.3",
+              "title": "Error Suggestion",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion"
+            },
+            {
+              "sc": "1.3.5",
+              "title": "Identify Input Purpose",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose"
+            },
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            }
+          ]
+        },
+        {
+          "id": "input-number",
+          "title": "Input number",
+          "group": "Forms",
+          "description": "Spinbutton for real quantities: native number input plus labelled +/- buttons.",
+          "tags": [
+            "sub-input-number"
+          ],
+          "pattern": {
+            "title": "Spinbutton",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "2.5.8",
+              "title": "Target Size (Minimum)",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum"
+            }
+          ]
+        },
+        {
+          "id": "mentions",
+          "title": "Mentions",
+          "group": "Forms",
+          "description": "A textarea that suggests people while you type @. The caret stays in the text; the list is a top-layer panel next to the caret.",
+          "tags": [
+            "sub-mentions"
+          ],
+          "pattern": {
+            "title": "Combobox",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            }
+          ]
+        },
+        {
+          "id": "radio-group",
+          "title": "Radio group",
+          "group": "Forms",
+          "description": "Exactly one choice from 2-6 options. Native radios in a fieldset: Tab enters the group, arrows move. A disabled option explains why.",
+          "tags": [
+            "sub-radio-group"
+          ],
+          "pattern": {
+            "title": "Radio Group",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/"
+          },
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            }
+          ]
+        },
+        {
+          "id": "rate",
+          "title": "Rate",
+          "group": "Forms",
+          "description": "A radio group of stars, each named \"3 of 5 stars\"; read-only shows one image with text.",
+          "tags": [
+            "sub-rate"
+          ],
+          "pattern": {
+            "title": "Radio Group",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "1.1.1",
+              "title": "Non-text Content",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            }
+          ]
+        },
+        {
+          "id": "segmented",
+          "title": "Segmented",
+          "group": "Forms",
+          "description": "A choice drawn as one strip (Day / Week / Month). Native radios: arrows move and select.",
+          "tags": [
+            "sub-segmented"
+          ],
+          "pattern": {
+            "title": "Radio Group",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/"
+          },
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            }
+          ]
+        },
+        {
+          "id": "select",
+          "title": "Select",
+          "group": "Forms",
+          "description": "A select made of our own parts (not the native one): the field and the option panel share the library's look and tokens. Single, multiple, searchable and grouped; a full-screen sheet on phones.",
+          "tags": [
+            "sub-select"
+          ],
+          "pattern": {
+            "title": "Combobox",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "1.4.10",
+              "title": "Reflow",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow"
+            }
+          ]
+        },
+        {
+          "id": "slider",
+          "title": "Slider",
+          "group": "Forms",
+          "description": "Native range input: arrows adjust, Home/End jump, the value is always shown as text.",
+          "tags": [
+            "sub-slider"
+          ],
+          "pattern": {
+            "title": "Slider",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "2.5.7",
+              "title": "Dragging Movements",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements"
+            }
+          ]
+        },
+        {
+          "id": "stepper",
+          "title": "Stepper",
+          "group": "Forms",
+          "description": "Progress through a multi-step form: \"Step 2 of 3: Profile\". The total is never hidden; progress is text + tick + position.",
+          "tags": [
+            "sub-stepper",
+            "sub-button-group"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "2.4.8",
+              "title": "Location",
+              "level": "AAA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/location"
+            },
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            }
+          ]
+        },
+        {
+          "id": "switch",
+          "title": "Switch",
+          "group": "Forms",
+          "description": "Persistent setting that applies immediately. The label names the setting, never the state; state is position + text, not colour alone.",
+          "tags": [
+            "sub-switch"
+          ],
+          "pattern": {
+            "title": "Switch",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            },
+            {
+              "sc": "3.2.2",
+              "title": "On Input",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/on-input"
+            }
+          ]
+        },
+        {
+          "id": "textarea",
+          "title": "Textarea",
+          "group": "Forms",
+          "description": "Multi-line text with the same label, hint, error and live character count as the input.",
+          "tags": [
+            "sub-textarea"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "3.3.1",
+              "title": "Error Identification",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+            },
+            {
+              "sc": "3.3.2",
+              "title": "Labels or Instructions",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions"
+            },
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            }
+          ]
+        },
+        {
+          "id": "time-picker",
+          "title": "Time picker",
+          "group": "Forms",
+          "description": "Native time field with the same label, hint and error behaviour as the input.",
+          "tags": [
+            "sub-time-picker"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "3.3.2",
+              "title": "Labels or Instructions",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            }
+          ]
+        },
+        {
+          "id": "transfer",
+          "title": "Transfer",
+          "group": "Forms",
+          "description": "Move items between two lists with native checkboxes and real buttons; moves are announced.",
+          "tags": [
+            "sub-transfer"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            },
+            {
+              "sc": "2.5.7",
+              "title": "Dragging Movements",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements"
+            }
+          ]
+        },
+        {
+          "id": "tree-select",
+          "title": "Tree select",
+          "group": "Forms",
+          "description": "A field that opens a tree (regions > countries > cities). Single or multiple, searchable, leaf-only; a full-screen sheet on phones.",
+          "tags": [
+            "sub-tree-select"
+          ],
+          "pattern": {
+            "title": "Tree View",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/treeview/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            }
+          ]
+        },
+        {
+          "id": "upload",
+          "title": "Upload",
+          "group": "Forms",
+          "description": "A real file input behind a labelled button; drag and drop is only an extra. Problems are written and announced.",
+          "tags": [
+            "sub-upload"
+          ],
+          "wcag": [
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "2.5.7",
+              "title": "Dragging Movements",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements"
+            },
+            {
+              "sc": "3.3.1",
+              "title": "Error Identification",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+            },
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Navigation",
+      "key": "navigation",
+      "items": [
+        {
+          "id": "anchor",
+          "title": "Anchor",
+          "group": "Navigation",
+          "description": "\"On this page\": the current section is marked; a jump also moves focus to the heading.",
+          "tags": [
+            "sub-anchor"
+          ],
+          "wcag": [
+            {
+              "sc": "2.4.3",
+              "title": "Focus Order",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+            },
+            {
+              "sc": "2.4.8",
+              "title": "Location",
+              "level": "AAA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/location"
+            },
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            }
+          ]
+        },
+        {
+          "id": "breadcrumbs",
+          "title": "Breadcrumbs",
+          "group": "Navigation",
+          "description": "Path for hierarchies of 3+ levels. The last item is the current page. On narrow containers only the parent shows.",
+          "tags": [
+            "sub-breadcrumbs"
+          ],
+          "pattern": {
+            "title": "Breadcrumb",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/"
+          },
+          "wcag": [
+            {
+              "sc": "2.4.8",
+              "title": "Location",
+              "level": "AAA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/location"
+            },
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            }
+          ]
+        },
+        {
+          "id": "load-more",
+          "title": "Load more",
+          "group": "Navigation",
+          "description": "For galleries and filtered lists: shows how much is loaded and left, keeps focus on the button, and says when everything is loaded.",
+          "tags": [
+            "sub-load-more"
+          ],
+          "wcag": [
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            },
+            {
+              "sc": "2.4.3",
+              "title": "Focus Order",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+            }
+          ]
+        },
+        {
+          "id": "nav-menu",
+          "title": "Nav menu",
+          "group": "Navigation",
+          "description": "Site navigation with groups (disclosure pattern, not the ARIA menu role).",
+          "tags": [
+            "sub-nav-menu",
+            "sub-nav-group"
+          ],
+          "pattern": {
+            "title": "Disclosure (Show/Hide)",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/"
+          },
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "2.4.8",
+              "title": "Location",
+              "level": "AAA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/location"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            }
+          ]
+        },
+        {
+          "id": "pagination",
+          "title": "Pagination",
+          "group": "Navigation",
+          "description": "For goal-driven, structured content. Always says where you are: \"Page 3 of 24\". Compact on narrow containers.",
+          "tags": [
+            "sub-pagination"
+          ],
+          "wcag": [
+            {
+              "sc": "2.4.8",
+              "title": "Location",
+              "level": "AAA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/location"
+            },
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "2.5.8",
+              "title": "Target Size (Minimum)",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum"
+            }
+          ]
+        },
+        {
+          "id": "skip-link",
+          "title": "Skip link",
+          "group": "Navigation",
+          "description": "First focusable element of a page: hidden until focused, then jumps to the main content and moves focus there.",
+          "tags": [
+            "sub-skip-link"
+          ],
+          "wcag": [
+            {
+              "sc": "2.4.1",
+              "title": "Bypass Blocks",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks"
+            },
+            {
+              "sc": "2.4.7",
+              "title": "Focus Visible",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible"
+            }
+          ]
+        },
+        {
+          "id": "tabs",
+          "title": "Tabs",
+          "group": "Navigation",
+          "description": "Parallel content at the same level (2-7 tabs). Roving tabindex; arrows move, Tab goes into the panel. The selected tab is bolder AND has a bar.",
+          "tags": [
+            "sub-tabs",
+            "sub-tab-panel"
+          ],
+          "pattern": {
+            "title": "Tabs",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            },
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Disclosure",
+      "key": "disclosure",
+      "items": [
+        {
+          "id": "accordion",
+          "title": "Accordion",
+          "group": "Disclosure",
+          "description": "Secondary content. Header is a button inside a heading; the panel is a region that find-in-page can open. Never collapse critical information.",
+          "tags": [
+            "sub-accordion",
+            "sub-accordion-item"
+          ],
+          "pattern": {
+            "title": "Accordion",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            }
+          ]
+        },
+        {
+          "id": "confirm-dialog",
+          "title": "Confirm dialog",
+          "group": "Disclosure",
+          "description": "Confirmation for destructive actions: specific heading and button, consequences stated, initial focus on Cancel, Esc = Cancel.",
+          "tags": [
+            "sub-confirm-dialog"
+          ],
+          "pattern": {
+            "title": "Alert and Message Dialogs",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/"
+          },
+          "wcag": [
+            {
+              "sc": "3.3.4",
+              "title": "Error Prevention (Legal, Financial, Data)",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data"
+            },
+            {
+              "sc": "2.4.3",
+              "title": "Focus Order",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            }
+          ]
+        },
+        {
+          "id": "dialog",
+          "title": "Dialog",
+          "group": "Disclosure",
+          "description": "Modal dialog on the native <dialog>: inert page, focus containment, Esc and focus return handled by the browser. On phones it covers the whole screen (or becomes a bottom sheet).",
+          "tags": [
+            "sub-dialog"
+          ],
+          "pattern": {
+            "title": "Dialog (Modal)",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+          },
+          "wcag": [
+            {
+              "sc": "2.1.2",
+              "title": "No Keyboard Trap",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap"
+            },
+            {
+              "sc": "2.4.3",
+              "title": "Focus Order",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "1.4.10",
+              "title": "Reflow",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow"
+            }
+          ]
+        },
+        {
+          "id": "drawer",
+          "title": "Drawer",
+          "group": "Disclosure",
+          "description": "A modal panel docked to an edge: same native dialog behaviour as the Dialog.",
+          "tags": [
+            "sub-drawer"
+          ],
+          "pattern": {
+            "title": "Dialog (Modal)",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+          },
+          "wcag": [
+            {
+              "sc": "2.1.2",
+              "title": "No Keyboard Trap",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap"
+            },
+            {
+              "sc": "2.4.3",
+              "title": "Focus Order",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            }
+          ]
+        },
+        {
+          "id": "modal",
+          "title": "Modal",
+          "group": "Disclosure",
+          "description": "A modal with its own opening button, in one element. On a phone it covers the whole screen (or becomes a bottom sheet), on a desktop it is a centred box.",
+          "tags": [
+            "sub-modal"
+          ],
+          "pattern": {
+            "title": "Dialog (Modal)",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+          },
+          "wcag": [
+            {
+              "sc": "2.1.2",
+              "title": "No Keyboard Trap",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap"
+            },
+            {
+              "sc": "2.4.3",
+              "title": "Focus Order",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            }
+          ]
+        },
+        {
+          "id": "popconfirm",
+          "title": "Popconfirm",
+          "group": "Disclosure",
+          "description": "Inline confirmation next to the control; focus starts on the safe action.",
+          "tags": [
+            "sub-popconfirm"
+          ],
+          "pattern": {
+            "title": "Alert and Message Dialogs",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/"
+          },
+          "wcag": [
+            {
+              "sc": "3.3.4",
+              "title": "Error Prevention (Legal, Financial, Data)",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data"
+            },
+            {
+              "sc": "2.4.3",
+              "title": "Focus Order",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+            }
+          ]
+        },
+        {
+          "id": "popover",
+          "title": "Popover",
+          "group": "Disclosure",
+          "description": "Non-modal panel next to its trigger. Focus moves in; Esc, outside click or Tab out closes it.",
+          "tags": [
+            "sub-popover"
+          ],
+          "pattern": {
+            "title": "Disclosure (Show/Hide)",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/"
+          },
+          "wcag": [
+            {
+              "sc": "2.4.3",
+              "title": "Focus Order",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "1.4.13",
+              "title": "Content on Hover or Focus",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus"
+            }
+          ]
+        },
+        {
+          "id": "tooltip",
+          "title": "Tooltip",
+          "group": "Disclosure",
+          "description": "Supplementary text on hover (300ms) and focus (immediate), dismissible with Esc, hoverable. Never the only way to learn something.",
+          "tags": [
+            "sub-tooltip"
+          ],
+          "pattern": {
+            "title": "Tooltip",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/"
+          },
+          "wcag": [
+            {
+              "sc": "1.4.13",
+              "title": "Content on Hover or Focus",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            }
+          ]
+        },
+        {
+          "id": "tour",
+          "title": "Tour",
+          "group": "Disclosure",
+          "description": "A guided walk through the page: one non-modal step at a time, the target outlined with the focus ring, focus moved to the step, Esc to leave. Docks to the bottom on phones.",
+          "tags": [
+            "sub-tour",
+            "sub-tour-step"
+          ],
+          "pattern": {
+            "title": "Dialog (Modal)",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+          },
+          "wcag": [
+            {
+              "sc": "2.4.3",
+              "title": "Focus Order",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+            },
+            {
+              "sc": "2.4.11",
+              "title": "Focus Not Obscured (Minimum)",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "key": "feedback",
+      "items": [
+        {
+          "id": "alert",
+          "title": "Alert",
+          "group": "Feedback",
+          "description": "Inline message. Severity is icon + text + border, never colour alone. Errors are announced assertively; nothing auto-dismisses.",
+          "tags": [
+            "sub-alert"
+          ],
+          "pattern": {
+            "title": "Alert",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/alert/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            },
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            },
+            {
+              "sc": "2.2.1",
+              "title": "Timing Adjustable",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable"
+            }
+          ]
+        },
+        {
+          "id": "badge",
+          "title": "Badge",
+          "group": "Feedback",
+          "description": "Status label: colour + icon + text, never colour alone.",
+          "tags": [
+            "sub-badge"
+          ],
+          "wcag": [
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            },
+            {
+              "sc": "1.4.3",
+              "title": "Contrast (Minimum)",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum"
+            }
+          ]
+        },
+        {
+          "id": "chip",
+          "title": "Chip",
+          "group": "Feedback",
+          "description": "Tag or active filter. The remove button names what it removes.",
+          "tags": [
+            "sub-chip"
+          ],
+          "wcag": [
+            {
+              "sc": "2.5.3",
+              "title": "Label in Name",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "2.4.3",
+              "title": "Focus Order",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+            }
+          ]
+        },
+        {
+          "id": "empty-state",
+          "title": "Empty state",
+          "group": "Feedback",
+          "description": "Why it is empty and what to do next: one specific primary action. Distinct copy for first use, no results, filtered and load error.",
+          "tags": [
+            "sub-empty-state"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "2.4.6",
+              "title": "Headings and Labels",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels"
+            }
+          ]
+        },
+        {
+          "id": "progress",
+          "title": "Progress",
+          "group": "Feedback",
+          "description": "Determinate with value, now/min/max and text; indeterminate without. Never fake values.",
+          "tags": [
+            "sub-progress"
+          ],
+          "pattern": {
+            "title": "Meter",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/meter/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "title": "Result",
+          "group": "Feedback",
+          "description": "What happened, what it means, what to do next. Icon + title + text, never colour alone.",
+          "tags": [
+            "sub-result"
+          ],
+          "wcag": [
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            },
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            }
+          ]
+        },
+        {
+          "id": "skeleton",
+          "title": "Skeleton",
+          "group": "Feedback",
+          "description": "Placeholder that matches the real layout. A named skeleton is one busy status; an unnamed one is decorative.",
+          "tags": [
+            "sub-skeleton"
+          ],
+          "wcag": [
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            },
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            }
+          ]
+        },
+        {
+          "id": "spinner",
+          "title": "Spinner",
+          "group": "Feedback",
+          "description": "Indeterminate activity. Say what is happening; use progress when the amount is known.",
+          "tags": [
+            "sub-spinner"
+          ],
+          "wcag": [
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            },
+            {
+              "sc": "2.2.2",
+              "title": "Pause, Stop, Hide",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide"
+            }
+          ]
+        },
+        {
+          "id": "toast",
+          "title": "Toast",
+          "group": "Feedback",
+          "description": "Short confirmations and Undo windows in a polite live region. Timers pause on hover and focus; errors never auto-dismiss.",
+          "tags": [
+            "sub-toaster"
+          ],
+          "wcag": [
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            },
+            {
+              "sc": "2.2.1",
+              "title": "Timing Adjustable",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable"
+            },
+            {
+              "sc": "2.2.2",
+              "title": "Pause, Stop, Hide",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide"
+            }
+          ]
+        },
+        {
+          "id": "watermark",
+          "title": "Watermark",
+          "group": "Feedback",
+          "description": "Repeating text mark over content. Visual only, never blocks interaction, never hides text.",
+          "tags": [
+            "sub-watermark"
+          ],
+          "wcag": [
+            {
+              "sc": "1.4.3",
+              "title": "Contrast (Minimum)",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Data",
+      "key": "data",
+      "items": [
+        {
+          "id": "avatar",
+          "title": "Avatar",
+          "group": "Data",
+          "description": "Person or entity. Always named; falls back to initials when the image fails.",
+          "tags": [
+            "sub-avatar"
+          ],
+          "wcag": [
+            {
+              "sc": "1.1.1",
+              "title": "Non-text Content",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+            }
+          ]
+        },
+        {
+          "id": "calendar",
+          "title": "Calendar",
+          "group": "Data",
+          "description": "ARIA date grid: one tab stop, arrows by day/week, PageUp/PageDown by month.",
+          "tags": [
+            "sub-calendar"
+          ],
+          "pattern": {
+            "title": "Grid",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/grid/"
+          },
+          "wcag": [
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            }
+          ]
+        },
+        {
+          "id": "card",
+          "title": "Card",
+          "group": "Data",
+          "description": "A self-contained chunk of content (an article) with a heading, extra actions and a footer.",
+          "tags": [
+            "sub-card"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "2.4.6",
+              "title": "Headings and Labels",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels"
+            }
+          ]
+        },
+        {
+          "id": "carousel",
+          "title": "Carousel",
+          "group": "Data",
+          "description": "ARIA carousel: labelled slides, real controls, autoplay off by default and always pausable.",
+          "tags": [
+            "sub-carousel"
+          ],
+          "pattern": {
+            "title": "Carousel",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/"
+          },
+          "wcag": [
+            {
+              "sc": "2.2.2",
+              "title": "Pause, Stop, Hide",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide"
+            },
+            {
+              "sc": "2.5.1",
+              "title": "Pointer Gestures",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "1.4.10",
+              "title": "Reflow",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow"
+            }
+          ]
+        },
+        {
+          "id": "descriptions",
+          "title": "Descriptions",
+          "group": "Data",
+          "description": "Read-only label/value pairs on a real definition list.",
+          "tags": [
+            "sub-descriptions",
+            "sub-desc"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            }
+          ]
+        },
+        {
+          "id": "list",
+          "title": "List",
+          "group": "Data",
+          "description": "List of items with start/end slots. Actions inside are real, named controls.",
+          "tags": [
+            "sub-list",
+            "sub-list-item"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            }
+          ]
+        },
+        {
+          "id": "qrcode",
+          "title": "QR code",
+          "group": "Data",
+          "description": "Inline SVG with a name AND the encoded value as text, so nobody depends on scanning.",
+          "tags": [
+            "sub-qrcode"
+          ],
+          "wcag": [
+            {
+              "sc": "1.1.1",
+              "title": "Non-text Content",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+            }
+          ]
+        },
+        {
+          "id": "statistic",
+          "title": "Statistic",
+          "group": "Data",
+          "description": "A key figure with its label and a comparison in words; the trend is arrow + text, never colour alone.",
+          "tags": [
+            "sub-statistic"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            }
+          ]
+        },
+        {
+          "id": "table",
+          "title": "Table",
+          "group": "Data",
+          "description": "Accessible data table: caption, scoped headers, sortable columns (aria-sort), selectable rows, expandable sub-rows, keyboard-scrollable.",
+          "tags": [
+            "sub-table"
+          ],
+          "pattern": {
+            "title": "Table",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/table/"
+          },
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "1.4.10",
+              "title": "Reflow",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            }
+          ]
+        },
+        {
+          "id": "timeline",
+          "title": "Timeline",
+          "group": "Data",
+          "description": "Chronological list on an ordered list. Status is icon + a hidden word.",
+          "tags": [
+            "sub-timeline",
+            "sub-timeline-item"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            }
+          ]
+        },
+        {
+          "id": "tree",
+          "title": "Tree",
+          "group": "Data",
+          "description": "ARIA tree: one tab stop, arrows move/expand/collapse, type to jump.",
+          "tags": [
+            "sub-tree"
+          ],
+          "pattern": {
+            "title": "Tree View",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/treeview/"
+          },
+          "wcag": [
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "key": "content",
+      "items": [
+        {
+          "id": "border-beam",
+          "title": "Border beam",
+          "group": "Content",
+          "description": "A light that travels around the border of what it wraps. Decorative only; it stops with reduced motion, with animations off and in forced-colors.",
+          "tags": [
+            "sub-border-beam"
+          ],
+          "wcag": [
+            {
+              "sc": "2.3.3",
+              "title": "Animation from Interactions",
+              "level": "AAA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+            },
+            {
+              "sc": "2.2.2",
+              "title": "Pause, Stop, Hide",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide"
+            }
+          ]
+        },
+        {
+          "id": "heading",
+          "title": "Heading",
+          "group": "Content",
+          "description": "Semantic level and visual size are independent: the outline stays correct while the look changes.",
+          "tags": [
+            "sub-heading"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "2.4.6",
+              "title": "Headings and Labels",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels"
+            }
+          ]
+        },
+        {
+          "id": "icon",
+          "title": "Icon",
+          "group": "Content",
+          "description": "Material Symbols as inline SVG. Decorative by default; a label turns it into an image with a name.",
+          "tags": [
+            "sub-icon"
+          ],
+          "wcag": [
+            {
+              "sc": "1.1.1",
+              "title": "Non-text Content",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+            }
+          ]
+        },
+        {
+          "id": "image",
+          "title": "Image",
+          "group": "Content",
+          "description": "An image cannot ship without a text decision: describe its purpose, or mark it decorative.",
+          "tags": [
+            "sub-image"
+          ],
+          "wcag": [
+            {
+              "sc": "1.1.1",
+              "title": "Non-text Content",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+            }
+          ]
+        },
+        {
+          "id": "text",
+          "title": "Text",
+          "group": "Content",
+          "description": "Inline text with the right element: code, mark, strike. Tone is never the only signal.",
+          "tags": [
+            "sub-text"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "1.4.1",
+              "title": "Use of Color",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+            }
+          ]
+        },
+        {
+          "id": "truncate",
+          "title": "Truncate",
+          "group": "Content",
+          "description": "Overflowing text with a way to read all of it. The full text stays in the DOM; only the look is clipped.",
+          "tags": [
+            "sub-truncate"
+          ],
+          "wcag": [
+            {
+              "sc": "1.4.10",
+              "title": "Reflow",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow"
+            },
+            {
+              "sc": "1.4.12",
+              "title": "Text Spacing",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing"
+            },
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Layout",
+      "key": "layout",
+      "items": [
+        {
+          "id": "affix",
+          "title": "Affix",
+          "group": "Layout",
+          "description": "Keeps content visible while scrolling (position: sticky) and reports when it is stuck.",
+          "tags": [
+            "sub-affix"
+          ],
+          "wcag": [
+            {
+              "sc": "2.4.11",
+              "title": "Focus Not Obscured (Minimum)",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum"
+            }
+          ]
+        },
+        {
+          "id": "divider",
+          "title": "Divider",
+          "group": "Layout",
+          "description": "Separator between groups: semantic by default, decorative on request, optional label.",
+          "tags": [
+            "sub-divider"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            }
+          ]
+        },
+        {
+          "id": "flex",
+          "title": "Flex and space",
+          "group": "Layout",
+          "description": "Flexbox container and an inline group with consistent gaps (>= 8px between targets).",
+          "tags": [
+            "sub-flex",
+            "sub-space"
+          ],
+          "wcag": [
+            {
+              "sc": "1.4.10",
+              "title": "Reflow",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow"
+            }
+          ]
+        },
+        {
+          "id": "grid",
+          "title": "Grid",
+          "group": "Layout",
+          "description": "Responsive grid that reflows by itself (auto-fit) or with a fixed column count.",
+          "tags": [
+            "sub-grid"
+          ],
+          "wcag": [
+            {
+              "sc": "1.4.10",
+              "title": "Reflow",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow"
+            }
+          ]
+        },
+        {
+          "id": "layout",
+          "title": "Layout",
+          "group": "Layout",
+          "description": "Container, stack and prose: bounded page width, spacing from the 4/8px scale, and a 45-75 character reading column.",
+          "tags": [
+            "sub-container",
+            "sub-stack",
+            "sub-prose"
+          ],
+          "wcag": [
+            {
+              "sc": "1.4.10",
+              "title": "Reflow",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow"
+            }
+          ]
+        },
+        {
+          "id": "shell",
+          "title": "Layout shell",
+          "group": "Layout",
+          "description": "App shell: header, sider, content, footer. Real landmarks (or none when embedded).",
+          "tags": [
+            "sub-layout",
+            "sub-nav-menu"
+          ],
+          "pattern": {
+            "title": "Landmarks",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/"
+          },
+          "wcag": [
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "2.4.1",
+              "title": "Bypass Blocks",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks"
+            }
+          ]
+        },
+        {
+          "id": "masonry",
+          "title": "Masonry",
+          "group": "Layout",
+          "description": "Uneven items in columns with CSS only; DOM order is reading order.",
+          "tags": [
+            "sub-masonry"
+          ],
+          "wcag": [
+            {
+              "sc": "1.3.2",
+              "title": "Meaningful Sequence",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence"
+            }
+          ]
+        },
+        {
+          "id": "splitter",
+          "title": "Splitter",
+          "group": "Layout",
+          "description": "Two resizable panes. The handle is a focusable separator with a full keyboard alternative.",
+          "tags": [
+            "sub-splitter"
+          ],
+          "pattern": {
+            "title": "Window Splitter",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/"
+          },
+          "wcag": [
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            },
+            {
+              "sc": "2.5.7",
+              "title": "Dragging Movements",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements"
+            },
+            {
+              "sc": "4.1.2",
+              "title": "Name, Role, Value",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Patterns",
+      "key": "patterns",
+      "items": [
+        {
+          "id": "chat",
+          "title": "AI chat",
+          "group": "Patterns",
+          "description": "Says it is an AI and what it can do first; example prompts instead of a blank screen; live log; stop generating; a human is one click away.",
+          "tags": [
+            "sub-chat"
+          ],
+          "wcag": [
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            },
+            {
+              "sc": "1.3.1",
+              "title": "Info and Relationships",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+            },
+            {
+              "sc": "2.2.2",
+              "title": "Pause, Stop, Hide",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide"
+            }
+          ]
+        },
+        {
+          "id": "sortable-list",
+          "title": "Sortable list",
+          "group": "Patterns",
+          "description": "Reorder with the pointer OR the keyboard OR visible Move up/down buttons. Every step is announced and focus follows the item.",
+          "tags": [
+            "sub-sortable-list",
+            "sub-sortable-item"
+          ],
+          "wcag": [
+            {
+              "sc": "2.5.7",
+              "title": "Dragging Movements",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements"
+            },
+            {
+              "sc": "4.1.3",
+              "title": "Status Messages",
+              "level": "AA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+            },
+            {
+              "sc": "2.1.1",
+              "title": "Keyboard",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Utilities",
+      "key": "utilities",
+      "items": [
+        {
+          "id": "app",
+          "title": "App and config",
+          "group": "Utilities",
+          "description": "Config provider: theme, mode, language, direction, messages and a shared toast region for its subtree.",
+          "tags": [
+            "sub-app"
+          ],
+          "wcag": [
+            {
+              "sc": "3.1.1",
+              "title": "Language of Page",
+              "level": "A",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page"
+            },
+            {
+              "sc": "2.3.3",
+              "title": "Animation from Interactions",
+              "level": "AAA",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+            }
+          ]
+        },
+        {
+          "id": "a11y-tools",
+          "title": "Developer tools",
+          "group": "Utilities",
+          "description": "Helpers for building accessibly: tabOrder(), accessibleName(), checkContrast(), targetSize(), lintA11y(), getPreferences(), plus trapFocus(), lockScroll(), Typeahead and keyboard helpers.",
+          "tags": []
+        },
+        {
+          "id": "focus",
+          "title": "Focus and announcements",
+          "group": "Utilities",
+          "description": "Helpers for page-level accessibility: announce(), moveFocus(), afterNavigation(), rememberFocus(), focusFirstInvalid().",
+          "tags": []
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "example-checkout",
+      "title": "Checkout",
+      "description": "A one-page checkout in the style of hosted payment pages: the order summary next to the payment form, card fields with the right autofill tokens and number keyboards, and a result that says what happened."
+    },
+    {
+      "id": "example-dashboard",
+      "title": "Payments overview",
+      "description": "A payments dashboard: a date range that updates every figure, key figures whose trend is arrow and words, a sortable table of recent payments with readable statuses, a monthly goal and an export that confirms itself."
+    },
+    {
+      "id": "example-navbar",
+      "title": "App navbar",
+      "description": "The top of a product: brand, navigation with a disclosure group (not an ARIA menu), search, notifications whose count is in the name, an account menu, breadcrumbs and the page's tabs."
+    },
+    {
+      "id": "example-pricing",
+      "title": "Pricing",
+      "description": "A pricing page: monthly or yearly prices that update every plan (and say so), three plans as cards with their features as real lists, the recommended one marked in words, and the questions people ask before paying."
+    },
+    {
+      "id": "example-sign-in",
+      "title": "SaaS sign-in",
+      "description": "A product sign-in page: single sign-on first, email and password with autofill tokens, show password, remember me, a loading state and a wrong-password error that says what to do."
+    }
+  ]
+}

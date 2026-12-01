@@ -1,0 +1,107 @@
+{{- /* "Try them here": four windows of real components (src/showcase.js registers them when you scroll near).
+       Captions come from the page (showcase.items); the examples' own labels from i18n (ex_*). */ -}}
+{{- $p := .Params.showcase }}
+{{- $pg := site.Params.playground }}
+{{- $captions := $p.items }}
+<section class="section" id="try" data-showcase aria-labelledby="try-title">
+  <div class="px-edge" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="try-title">{{ $p.title }}</h2>
+      <p class="lead">{{ $p.lead }}</p>
+    </header>
+    <div class="showcase-bar">
+      <sub-segmented name="density" label="{{ i18n "ex_density" }}" value="comfortable" no-indicator data-showcase-density>
+        <sub-option value="comfortable">{{ i18n "ex_density_comfortable" }}</sub-option>
+        <sub-option value="compact">{{ i18n "ex_density_compact" }}</sub-option>
+      </sub-segmented>
+    </div>
+    <div class="showcase-grid" data-showcase-grid>
+      {{- /* 1. Forms */}}
+      {{- with index $captions 0 }}
+      <figure class="window ex" aria-labelledby="ex-1">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="ex-body">
+          <sub-form data-showcase-form>
+            <form class="ex-form" novalidate>
+              <sub-input type="email" name="email" label="{{ i18n "ex_email" }}" autocomplete="email" example="ada@example.com" hint="{{ i18n "ex_email_hint" }}" required></sub-input>
+              <sub-select name="framework" label="{{ i18n "ex_framework" }}" placeholder="{{ i18n "ex_framework_placeholder" }}" required>
+                {{- range hugo.Data.frameworks }}
+                <sub-option value="{{ .id }}">{{ .label }}</sub-option>
+                {{- end }}
+              </sub-select>
+              <sub-checkbox name="notes" label="{{ i18n "ex_notes" }}"></sub-checkbox>
+              <div class="ex-actions">
+                <sub-button type="submit">{{ i18n "ex_submit" }}</sub-button>
+                <sub-button type="reset" variant="tertiary">{{ i18n "ex_clear" }}</sub-button>
+              </div>
+            </form>
+          </sub-form>
+          <div data-showcase-sent hidden><sub-alert variant="success" heading="{{ i18n "ex_sent_title" }}">{{ i18n "ex_sent_text" }}</sub-alert></div>
+        </div>
+        <figcaption id="ex-1"><strong>{{ .title }}</strong> {{ .text }}{{ with $pg }} <a class="ex-link" href="{{ . | relURL }}?c=form">{{ i18n "ex_open" }}</a>{{ end }}</figcaption>
+      </figure>
+      {{- end }}
+
+      {{- /* 2. Feedback */}}
+      {{- with index $captions 1 }}
+      <figure class="window ex" aria-labelledby="ex-2">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="ex-body">
+          <sub-alert variant="warning" heading="{{ i18n "ex_alert_title" }}">{{ i18n "ex_alert_text" }}</sub-alert>
+          <div class="ex-badges">
+            <sub-badge variant="success">{{ i18n "ex_badge_paid" }}</sub-badge>
+            <sub-badge variant="warning">{{ i18n "ex_badge_pending" }}</sub-badge>
+            <sub-badge variant="danger">{{ i18n "ex_badge_overdue" }}</sub-badge>
+            <sub-badge variant="info">{{ i18n "ex_badge_new" }}</sub-badge>
+            <sub-badge>{{ i18n "ex_badge_draft" }}</sub-badge>
+          </div>
+          <sub-progress label="{{ i18n "ex_progress" }}" value="64" show-value></sub-progress>
+        </div>
+        <figcaption id="ex-2"><strong>{{ .title }}</strong> {{ .text }}{{ with $pg }} <a class="ex-link" href="{{ . | relURL }}?c=badge">{{ i18n "ex_open" }}</a>{{ end }}</figcaption>
+      </figure>
+      {{- end }}
+
+      {{- /* 3. Overlays */}}
+      {{- with index $captions 2 }}
+      <figure class="window ex" aria-labelledby="ex-3">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="ex-body">
+          <sub-date-picker name="start" label="{{ i18n "ex_date" }}" hint="{{ i18n "ex_date_hint" }}" no-indicator></sub-date-picker>
+          <div class="ex-actions">
+            <sub-modal trigger="{{ i18n "ex_modal_trigger" }}" heading="{{ i18n "ex_modal_title" }}" description="{{ i18n "ex_modal_text" }}">
+              <sub-input name="display" label="{{ i18n "ex_modal_field" }}" value="Ada Lovelace" required></sub-input>
+              <sub-button slot="actions" variant="secondary" data-close="cancel">{{ i18n "ex_modal_cancel" }}</sub-button>
+              <sub-button slot="actions" data-close="save">{{ i18n "ex_modal_save" }}</sub-button>
+            </sub-modal>
+            <sub-icon-button icon="settings" label="{{ i18n "ex_settings" }}"></sub-icon-button>
+            <sub-icon-button icon="notifications" label="{{ i18n "ex_notifications" }}" toggle></sub-icon-button>
+          </div>
+        </div>
+        <figcaption id="ex-3"><strong>{{ .title }}</strong> {{ .text }}{{ with $pg }} <a class="ex-link" href="{{ . | relURL }}?c=modal">{{ i18n "ex_open" }}</a>{{ end }}</figcaption>
+      </figure>
+      {{- end }}
+
+      {{- /* 4. Keyboard */}}
+      {{- with index $captions 3 }}
+      <figure class="window ex" aria-labelledby="ex-4">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="ex-body">
+          <sub-tabs label="{{ i18n "ex_tabs" }}">
+            <sub-tab-panel label="{{ i18n "ex_tab_rate" }}">
+              <sub-rate name="rating" label="{{ i18n "ex_rate" }}" value="4" no-indicator></sub-rate>
+            </sub-tab-panel>
+            <sub-tab-panel label="{{ i18n "ex_tab_seats" }}">
+              <sub-slider name="seats" label="{{ i18n "ex_slider" }}" min="1" max="50" value="12" no-indicator></sub-slider>
+            </sub-tab-panel>
+            <sub-tab-panel label="{{ i18n "ex_tab_security" }}">
+              <sub-switch name="sso" label="{{ i18n "ex_switch" }}" on-text="{{ i18n "switch_on" }}" off-text="{{ i18n "switch_off" }}" checked no-indicator></sub-switch>
+            </sub-tab-panel>
+          </sub-tabs>
+        </div>
+        <figcaption id="ex-4"><strong>{{ .title }}</strong> {{ .text }}{{ with $pg }} <a class="ex-link" href="{{ . | relURL }}?c=tabs">{{ i18n "ex_open" }}</a>{{ end }}</figcaption>
+      </figure>
+      {{- end }}
+    </div>
+  </div>
+</section>

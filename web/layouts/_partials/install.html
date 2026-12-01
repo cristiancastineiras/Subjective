@@ -1,0 +1,13 @@
+{{- /* How to install SUB. Arguments: packages (extra package names, space-separated), page. */ -}}
+{{- $packages := slice "@sub/core" "@sub/tokens" }}
+{{- with .packages }}{{ range split . " " }}{{ $packages = $packages | append . }}{{ end }}{{ end }}
+{{- $repo := printf "https://github.com/%s.git" site.Params.repo }}
+<div class="install">
+  {{- if not site.Params.npm }}
+  {{ partial "code.html" (dict "code" (printf "git clone %s\ncd Subjective\npnpm install\npnpm build" $repo) "lang" "sh" "file" (i18n "install_clone_file")) }}
+  {{- end }}
+  {{ partial "code.html" (dict "code" (partial "install-cmd.html" $packages) "lang" "sh" "file" (i18n "install_app_file")) }}
+  {{- if not site.Params.npm }}
+  <sub-alert class="note-box" variant="info" heading="{{ i18n "install_not_npm_title" }}">{{ i18n "install_not_npm_text" | markdownify }}</sub-alert>
+  {{- end }}
+</div>

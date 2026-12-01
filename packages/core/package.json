@@ -27,7 +27,7 @@
     "build": "vite build && tsc -p tsconfig.json && cem analyze",
     "icons": "node scripts/gen-icons.mjs",
     "theme-defaults": "node scripts/gen-theme-defaults.mjs",
-    "test:unit": "node --test tests/theme.test.mjs tests/icons.test.mjs",
+    "test:unit": "node --test tests/theme.test.mjs tests/icons.test.mjs tests/references.test.mjs",
     "manifest": "cem analyze"
   },
   "dependencies": {

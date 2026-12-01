@@ -92,7 +92,8 @@ export class SubMenu extends LitElement {
         min-inline-size: var(--sub-menu-min-width);
         max-inline-size: min(24rem, calc(100vw - 1rem));
         padding: var(--sub-space-1);
-        border: var(--sub-menu-border-width) solid var(--sub-color-border);
+        border: var(--sub-menu-border-width) solid var(--sub-popup-border-color, var(--sub-color-border));
+        box-shadow: var(--sub-shadow-popup, none);
         border-radius: var(--sub-menu-radius);
         background: var(--sub-color-surface-raised);
         color: var(--sub-color-text);

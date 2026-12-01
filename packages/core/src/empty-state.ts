@@ -1,7 +1,7 @@
 import { LitElement, css, nothing } from 'lit'
 import { html, unsafeStatic } from 'lit/static-html.js'
 import { baseStyles } from './shared/styles'
-import { define, warn } from './shared/utils'
+import { define, markSlotted, warn } from './shared/utils'
 
 export type EmptyVariant = 'first-use' | 'no-results' | 'filtered' | 'error'
 
@@ -64,7 +64,7 @@ export class SubEmptyState extends LitElement {
         max-inline-size: 12rem;
       }
 
-      .illustration:not(:has(::slotted(*))) {
+      :host(:not([has-illustration])) .illustration {
         display: none;
       }
 
@@ -97,7 +97,7 @@ export class SubEmptyState extends LitElement {
         margin-block-start: var(--sub-space-2);
       }
 
-      .actions:not(:has(::slotted(*))) {
+      :host(:not([has-actions])) .actions {
         display: none;
       }
     `,
@@ -114,10 +114,10 @@ export class SubEmptyState extends LitElement {
     const live = this.variant === 'error' ? 'alert' : undefined
     const polite = this.variant === 'no-results' || this.variant === 'filtered' ? 'polite' : undefined
     return html`<div class="empty" role=${live ?? nothing} aria-live=${polite ?? nothing}>
-      <div class="illustration" aria-hidden="true"><slot name="illustration"></slot></div>
+      <div class="illustration" aria-hidden="true"><slot name="illustration" @slotchange=${markSlotted}></slot></div>
       <${tag}>${this.heading}</${tag}>
       <div class="description"><slot></slot></div>
-      <div class="actions"><slot name="actions"></slot></div>
+      <div class="actions"><slot name="actions" @slotchange=${markSlotted}></slot></div>
     </div>`
   }
 }

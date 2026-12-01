@@ -50,7 +50,8 @@ export class SubPopover extends LitElement {
         margin: 0;
         max-inline-size: min(var(--sub-popover-max-width), calc(100vw - 1rem));
         padding: var(--sub-popover-padding);
-        border: var(--sub-popover-border-width) solid var(--sub-color-border);
+        border: var(--sub-popover-border-width) solid var(--sub-popup-border-color, var(--sub-color-border));
+        box-shadow: var(--sub-shadow-popup, none);
         border-radius: var(--sub-popover-radius);
         background: var(--sub-color-surface-raised);
         color: var(--sub-color-text);

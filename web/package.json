@@ -1,0 +1,21 @@
+{
+  "name": "@sub/web",
+  "private": true,
+  "type": "module",
+  "description": "The SUB website (Hugo), built with SUB's own components",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build:site": "node scripts/build-sub.mjs && hugo --gc --minify --cleanDestinationDir",
+    "build:sub": "node scripts/build-sub.mjs",
+    "sync": "node scripts/sync-catalog.mjs",
+    "pixel": "node scripts/make-pixel-sprites.mjs && node scripts/make-pixel-edge.mjs",
+    "images": "node scripts/make-images.mjs"
+  },
+  "dependencies": {
+    "@sub/core": "workspace:*",
+    "@sub/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "8.4.0"
+  }
+}

@@ -11,12 +11,14 @@
     "./themes/light.css": "./themes/light.css",
     "./themes/dark.css": "./themes/dark.css",
     "./fonts.css": "./fonts.css",
-    "./components/*.css": "./components/*.css"
+    "./components/*.css": "./components/*.css",
+    "./styles/*.css": "./styles/*.css"
   },
   "files": [
     "*.css",
     "themes",
-    "components"
+    "components",
+    "styles/*.css"
   ],
   "sideEffects": [
     "**/*.css"

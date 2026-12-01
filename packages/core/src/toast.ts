@@ -68,6 +68,7 @@ export class SubToaster extends LitElement {
         inline-size: min(100%, var(--sub-toast-width));
         padding: var(--sub-toast-padding) var(--sub-toast-padding) var(--sub-toast-padding) var(--sub-space-4);
         border: var(--sub-toast-border-width) solid var(--sub-color-border);
+        box-shadow: var(--sub-shadow-popup, none);
         border-radius: var(--sub-toast-radius);
         background: var(--sub-color-text);
         color: var(--sub-color-surface);

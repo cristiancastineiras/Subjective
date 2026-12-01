@@ -3,7 +3,7 @@ import { html, unsafeStatic } from 'lit/static-html.js'
 import { iconMenu } from './shared/material-icons'
 import { messages } from './shared/messages'
 import { baseStyles, focusStyles, iconStyles } from './shared/styles'
-import { define } from './shared/utils'
+import { define, markSlotted } from './shared/utils'
 
 /**
  * Application shell (SUB "Layout"): `header`, `sider` (navigation), default (content), `footer`.
@@ -105,8 +105,8 @@ export class SubLayout extends LitElement {
         font-size: var(--sub-text-sm);
       }
 
-      .header:not(:has(::slotted(*))),
-      .footer:not(:has(::slotted(*))) {
+      :host(:not([has-header])) .header:not(.with-nav),
+      :host(:not([has-footer])) .footer {
         display: none;
       }
 
@@ -186,7 +186,7 @@ export class SubLayout extends LitElement {
         <button class="nav-toggle" part="nav-toggle" type="button" aria-expanded=${this._navOpen ? 'true' : 'false'} aria-controls="sider" @click=${this.#toggle}>
           ${iconMenu()}<span>${messages.navigationMenu}</span>
         </button>
-        <slot name="header"></slot>
+        <slot name="header" @slotchange=${markSlotted}></slot>
       </${header}>
       <div class="body">
         <div class="sider" id="sider" part="sider" ?data-open=${this._navOpen} @click=${this.#onSiderClick} @keydown=${this.#onSiderKey}>
@@ -194,7 +194,7 @@ export class SubLayout extends LitElement {
         </div>
         <${main} class="content" part="content" id=${embedded ? nothing : 'main'} tabindex=${embedded ? nothing : '-1'}><slot></slot></${main}>
       </div>
-      <${footer} class="footer" part="footer"><slot name="footer"></slot></${footer}>
+      <${footer} class="footer" part="footer"><slot name="footer" @slotchange=${markSlotted}></slot></${footer}>
     </div>`
   }
 }

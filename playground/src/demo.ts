@@ -19,7 +19,7 @@ export interface DemoMeta {
   id: string
   title: string
   /** Sidebar group */
-  group: 'Actions' | 'Forms' | 'Navigation' | 'Disclosure' | 'Feedback' | 'Data' | 'Content' | 'Layout' | 'Patterns' | 'Utilities'
+  group: 'Examples' | 'Actions' | 'Forms' | 'Navigation' | 'Disclosure' | 'Feedback' | 'Data' | 'Content' | 'Layout' | 'Patterns' | 'Utilities'
   description: string
 }
 

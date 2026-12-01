@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-labelledby="a11y-title">
+  <title id="a11y-title">Accessibility</title>
+  <defs>
+    <pattern id="tile-relief" width="2" height="2" patternUnits="userSpaceOnUse">
+      <g transform="scale(.125)">
+        <rect width="12" height="12" x="2" y="2" fill="#000" opacity=".08"/>
+        <rect width="6" height="6" x="2" y="2" fill="#000" opacity=".08"/>
+      </g>
+    </pattern>
+    <linearGradient id="a11y-body" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3d93df"/><stop offset="0.6" stop-color="#1d70b8"/><stop offset="1" stop-color="#144e81"/></linearGradient>
+    <linearGradient id="a11y-person" x1="0" y1="4" x2="0" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3eef8"/></linearGradient>
+    <clipPath id="a11y-outline" clipPathUnits="userSpaceOnUse">
+      <path clip-rule="evenodd" d="M16 0L21.2 0Q22 0 22 0.8L22 2L25.2 2Q26 2 26 2.8L26 4L27.2 4Q28 4 28 4.8L28 6L29.2 6Q30 6 30 6.8L30 10L31.2 10Q32 10 32 10.8L32 21.2Q32 22 31.2 22L30 22L30 25.2Q30 26 29.2 26L28 26L28 27.2Q28 28 27.2 28L26 28L26 29.2Q26 30 25.2 30L22 30L22 31.2Q22 32 21.2 32L10.8 32Q10 32 10 31.2L10 30L6.8 30Q6 30 6 29.2L6 28L4.8 28Q4 28 4 27.2L4 26L2.8 26Q2 26 2 25.2L2 22L0.8 22Q0 22 0 21.2L0 10.8Q0 10 0.8 10L2 10L2 6.8Q2 6 2.8 6L4 6L4 4.8Q4 4 4.8 4L6 4L6 2.8Q6 2 6.8 2L10 2L10 0.8Q10 0 10.8 0Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#a11y-outline)">
+    <path d="M10 0h12v2h-12zM6 2h20v2h-20zM4 4h10v2h-10zM18 4h10v2h-10zM2 6h12v2h-12zM18 6h12v2h-12zM2 8h28v2h-28zM0 10h6v2h-6zM26 10h6v2h-6zM0 12h14v2h-14zM18 12h14v2h-14zM0 14h14v2h-14zM18 14h14v2h-14zM0 16h14v2h-14zM18 16h14v2h-14zM0 18h12v2h-12zM20 18h12v2h-12zM0 20h12v2h-12zM14 20h4v2h-4zM20 20h12v2h-12zM2 22h8v2h-8zM14 22h4v2h-4zM22 22h8v2h-8zM2 24h8v2h-8zM12 24h8v2h-8zM22 24h8v2h-8zM4 26h6v2h-6zM12 26h8v2h-8zM22 26h6v2h-6zM6 28h20v2h-20zM10 30h12v2h-12z" fill="url(#a11y-body)"/>
+    <path d="M10 0h12v2h-12zM6 2h20v2h-20zM4 4h10v2h-10zM18 4h10v2h-10zM2 6h12v2h-12zM18 6h12v2h-12zM2 8h28v2h-28zM0 10h6v2h-6zM26 10h6v2h-6zM0 12h14v2h-14zM18 12h14v2h-14zM0 14h14v2h-14zM18 14h14v2h-14zM0 16h14v2h-14zM18 16h14v2h-14zM0 18h12v2h-12zM20 18h12v2h-12zM0 20h12v2h-12zM14 20h4v2h-4zM20 20h12v2h-12zM2 22h8v2h-8zM14 22h4v2h-4zM22 22h8v2h-8zM2 24h8v2h-8zM12 24h8v2h-8zM22 24h8v2h-8zM4 26h6v2h-6zM12 26h8v2h-8zM22 26h6v2h-6zM6 28h20v2h-20zM10 30h12v2h-12z" fill="url(#tile-relief)"/>
+    <path d="M14 4h4v2h-4zM14 6h4v2h-4zM6 10h20v2h-20zM14 12h4v2h-4zM14 14h4v2h-4zM14 16h4v2h-4zM12 18h8v2h-8zM12 20h2v2h-2zM18 20h2v2h-2zM10 22h4v2h-4zM18 22h4v2h-4zM10 24h2v2h-2zM20 24h2v2h-2zM10 26h2v2h-2zM20 26h2v2h-2z" fill="url(#a11y-person)"/>
+    <path d="M14 4h4v2h-4zM14 6h4v2h-4zM6 10h20v2h-20zM14 12h4v2h-4zM14 14h4v2h-4zM14 16h4v2h-4zM12 18h8v2h-8zM12 20h2v2h-2zM18 20h2v2h-2zM10 22h4v2h-4zM18 22h4v2h-4zM10 24h2v2h-2zM20 24h2v2h-2zM10 26h2v2h-2zM20 26h2v2h-2z" fill="url(#tile-relief)"/>
+  </g>
+</svg>

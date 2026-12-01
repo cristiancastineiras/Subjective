@@ -1,7 +1,7 @@
 import { LitElement, css, html, nothing } from 'lit'
 import { messages } from './shared/messages'
 import { baseStyles, focusStyles, iconStyles, visuallyHidden } from './shared/styles'
-import { define, emit } from './shared/utils'
+import { define, emit, markSlotted } from './shared/utils'
 import { iconCheckCircleFill, iconClose, iconErrorFill, iconInfoFill, iconWarningFill } from './shared/material-icons'
 
 export type AlertVariant = 'info' | 'success' | 'warning' | 'error'
@@ -100,7 +100,7 @@ export class SubAlert extends LitElement {
         margin-block-start: var(--sub-space-3);
       }
 
-      .actions:not(:has(::slotted(*))) {
+      :host(:not([has-actions])) .actions {
         display: none;
       }
 
@@ -138,7 +138,7 @@ export class SubAlert extends LitElement {
       <div class="content">
         ${this.heading ? html`<p class="heading">${this.heading}</p>` : html`<span class="sr-only">${LABEL[this.variant]}: </span>`}
         <slot></slot>
-        <div class="actions"><slot name="actions"></slot></div>
+        <div class="actions"><slot name="actions" @slotchange=${markSlotted}></slot></div>
       </div>
       ${this.dismissible
         ? html`<button class="dismiss" type="button" aria-label=${messages.close} @click=${this.#dismiss}>${iconClose()}</button>`

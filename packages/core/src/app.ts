@@ -60,14 +60,34 @@ export class SubApp extends LitElement {
     `,
   ]
 
+  readonly #system = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : undefined
+  #onSystem = (): void => this.#applyMode()
+
   override connectedCallback(): void {
     super.connectedCallback()
     defineToaster()
+    this.#system?.addEventListener('change', this.#onSystem)
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback()
+    this.#system?.removeEventListener('change', this.#onSystem)
     this.#handle?.clear()
+  }
+
+  /**
+   * light / dark: that mode. auto: inside a page or block that already chose light or dark, follow it (a provider
+   * with display: contents paints no background, so imposing another mode would leave light text on a dark page);
+   * otherwise follow the system, and keep following it.
+   */
+  #applyMode(): void {
+    if (this.#handle) return this.#handle.setMode(this.mode)
+    if (this.mode === 'dark' || this.mode === 'light') {
+      this.dataset.subTheme = this.mode
+      return
+    }
+    if (this.parentElement?.closest('[data-sub-theme]')) delete this.dataset.subTheme
+    else this.dataset.subTheme = this.#system?.matches ? 'dark' : 'light'
   }
 
   protected override async willUpdate(changed: Map<string, unknown>): Promise<void> {
@@ -92,10 +112,7 @@ export class SubApp extends LitElement {
       if (this.motion === 'off') this.dataset.subMotion = 'off'
       else delete this.dataset.subMotion
     }
-    if (changed.has('mode')) {
-      if (this.#handle) this.#handle.setMode(this.mode)
-      else this.dataset.subTheme = this.mode === 'dark' ? 'dark' : 'light'
-    }
+    if (changed.has('mode')) this.#applyMode()
   }
 
   /** Show a toast in the app's shared live region */

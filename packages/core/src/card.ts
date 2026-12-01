@@ -1,7 +1,7 @@
 import { LitElement, css, nothing } from 'lit'
 import { html, unsafeStatic } from 'lit/static-html.js'
 import { baseStyles } from './shared/styles'
-import { define, warn } from './shared/utils'
+import { define, markSlotted, warn } from './shared/utils'
 
 /**
  * Card: a self-contained chunk of content (`<article>`) with an optional heading, `cover`,
@@ -41,6 +41,7 @@ export class SubCard extends LitElement {
         padding: var(--sub-card-padding);
         border: var(--sub-card-border-width) solid var(--sub-color-border-subtle);
         border-radius: var(--sub-card-radius);
+        box-shadow: var(--sub-shadow-surface, none);
         background: var(--sub-color-surface);
       }
 
@@ -67,9 +68,11 @@ export class SubCard extends LitElement {
         margin: calc(var(--sub-card-padding) * -1) calc(var(--sub-card-padding) * -1) 0;
       }
 
-      .cover:not(:has(::slotted(*))),
-      footer:not(:has(::slotted(*))),
-      .extra:not(:has(::slotted(*))) {
+      /* Empty parts take no room (and the footer draws no line). :has(::slotted()) is not valid CSS, so the host
+         says which parts have content (has-cover, has-extra, has-footer), kept up to date on every slotchange. */
+      :host(:not([has-cover])) .cover,
+      :host(:not([has-footer])) footer,
+      :host(:not([has-extra])) .extra {
         display: none;
       }
 
@@ -92,13 +95,13 @@ export class SubCard extends LitElement {
   protected override render() {
     const tag = unsafeStatic(`h${Math.min(6, Math.max(2, this.level))}`)
     return html`<article part="card">
-      <div class="cover"><slot name="cover"></slot></div>
+      <div class="cover"><slot name="cover" @slotchange=${markSlotted}></slot></div>
       <header>
         ${this.heading ? html`<${tag}>${this.heading}</${tag}>` : nothing}
-        <div class="extra"><slot name="extra"></slot></div>
+        <div class="extra"><slot name="extra" @slotchange=${markSlotted}></slot></div>
       </header>
       <div class="body"><slot></slot></div>
-      <footer><slot name="footer"></slot></footer>
+      <footer><slot name="footer" @slotchange=${markSlotted}></slot></footer>
     </article>`
   }
 }

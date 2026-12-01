@@ -1,0 +1,6 @@
+/* What the website takes from @sub/tokens: the Atkinson Hyperlegible fonts and the whole theme (palette, scales,
+   light + dark, component tokens, density). The site's own layout lives in assets/css/main.css. */
+@import '@sub/tokens/fonts.css';
+@import '@sub/tokens/theme.css';
+/* the Minimal style pack, for the hero demo: same components, another look, only token values */
+@import '@sub/tokens/styles/minimal.css';

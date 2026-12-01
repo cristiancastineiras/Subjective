@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-labelledby="angular-title">
+  <title id="angular-title">Angular</title>
+  <defs>
+    <pattern id="tile-relief" width="2" height="2" patternUnits="userSpaceOnUse">
+      <g transform="scale(.125)">
+        <rect width="12" height="12" x="2" y="2" fill="#000" opacity=".08"/>
+        <rect width="6" height="6" x="2" y="2" fill="#000" opacity=".08"/>
+      </g>
+    </pattern>
+    <linearGradient id="ng-left" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f0174a"/><stop offset="1" stop-color="#c8002b"/></linearGradient>
+    <linearGradient id="ng-right" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d0063a"/><stop offset="1" stop-color="#a3001f"/></linearGradient>
+    <clipPath id="angular-outline" clipPathUnits="userSpaceOnUse">
+      <path clip-rule="evenodd" d="M16 2L17.2 2Q18 2 18 2.8L18 4L21.2 4Q22 4 22 4.8L22 6L25.2 6Q26 6 26 6.8L26 8L29.2 8Q30 8 30 8.8L30 19.2Q30 20 29.2 20L28 20L28 23.2Q28 24 27.2 24L26 24L26 25.2Q26 26 25.2 26L24 26L24 27.2Q24 28 23.2 28L20 28L20 29.2Q20 30 19.2 30L18 30L18 31.2Q18 32 17.2 32L14.8 32Q14 32 14 31.2L14 30L12.8 30Q12 30 12 29.2L12 28L8.8 28Q8 28 8 27.2L8 26L6.8 26Q6 26 6 25.2L6 24L4.8 24Q4 24 4 23.2L4 20L2.8 20Q2 20 2 19.2L2 8.8Q2 8 2.8 8L6 8L6 6.8Q6 6 6.8 6L10 6L10 4.8Q10 4 10.8 4L14 4L14 2.8Q14 2 14.8 2Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#angular-outline)">
+    <path d="M14 2h2v2h-2zM10 4h6v2h-6zM6 6h10v2h-10zM2 8h14v2h-14zM2 10h12v2h-12zM2 12h12v2h-12zM2 14h10v2h-10zM14 14h2v2h-2zM2 16h10v2h-10zM14 16h2v2h-2zM2 18h8v2h-8zM4 20h6v2h-6zM12 20h4v2h-4zM4 22h4v2h-4zM12 22h4v2h-4zM6 24h10v2h-10zM8 26h8v2h-8zM12 28h4v2h-4zM14 30h2v2h-2z" fill="url(#ng-left)"/>
+    <path d="M14 2h2v2h-2zM10 4h6v2h-6zM6 6h10v2h-10zM2 8h14v2h-14zM2 10h12v2h-12zM2 12h12v2h-12zM2 14h10v2h-10zM14 14h2v2h-2zM2 16h10v2h-10zM14 16h2v2h-2zM2 18h8v2h-8zM4 20h6v2h-6zM12 20h4v2h-4zM4 22h4v2h-4zM12 22h4v2h-4zM6 24h10v2h-10zM8 26h8v2h-8zM12 28h4v2h-4zM14 30h2v2h-2z" fill="url(#tile-relief)"/>
+    <path d="M16 2h2v2h-2zM16 4h6v2h-6zM16 6h10v2h-10zM16 8h14v2h-14zM18 10h12v2h-12zM18 12h12v2h-12zM16 14h2v2h-2zM20 14h10v2h-10zM16 16h2v2h-2zM20 16h10v2h-10zM22 18h8v2h-8zM16 20h4v2h-4zM22 20h6v2h-6zM16 22h4v2h-4zM24 22h4v2h-4zM16 24h10v2h-10zM16 26h8v2h-8zM16 28h4v2h-4zM16 30h2v2h-2z" fill="url(#ng-right)"/>
+    <path d="M16 2h2v2h-2zM16 4h6v2h-6zM16 6h10v2h-10zM16 8h14v2h-14zM18 10h12v2h-12zM18 12h12v2h-12zM16 14h2v2h-2zM20 14h10v2h-10zM16 16h2v2h-2zM20 16h10v2h-10zM22 18h8v2h-8zM16 20h4v2h-4zM22 20h6v2h-6zM16 22h4v2h-4zM24 22h4v2h-4zM16 24h10v2h-10zM16 26h8v2h-8zM16 28h4v2h-4zM16 30h2v2h-2z" fill="url(#tile-relief)"/>
+    <path d="M14 10h4v2h-4zM14 12h4v2h-4zM12 14h2v2h-2zM18 14h2v2h-2zM12 16h2v2h-2zM18 16h2v2h-2zM10 18h12v2h-12zM10 20h2v2h-2zM20 20h2v2h-2zM8 22h4v2h-4zM20 22h4v2h-4z" fill="#FFFFFF"/>
+    <path d="M14 10h4v2h-4zM14 12h4v2h-4zM12 14h2v2h-2zM18 14h2v2h-2zM12 16h2v2h-2zM18 16h2v2h-2zM10 18h12v2h-12zM10 20h2v2h-2zM20 20h2v2h-2zM8 22h4v2h-4zM20 22h4v2h-4z" fill="url(#tile-relief)"/>
+  </g>
+</svg>

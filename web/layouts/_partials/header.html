@@ -1,0 +1,46 @@
+{{- $home := site.Home.RelPermalink }}
+{{- $current := .RelPermalink }}
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{{ $home }}" aria-label="{{ i18n "brand_label" }}">
+      <img src="{{ "pixel/sub.svg" | relURL }}" width="32" height="32" alt="">
+      <span class="brand-name">SUB</span> <span class="brand-sub">{{ i18n "brand_sub" }}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+      <span class="when-closed"><sub-icon name="menu"></sub-icon></span><span class="when-open"><sub-icon name="close"></sub-icon></span>
+      <span class="sr">{{ i18n "nav_menu" }}</span>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="{{ i18n "nav_main" }}">
+      <ul>
+        <li><a href="{{ $home }}#features">{{ i18n "nav_features" }}</a></li>
+        {{- range slice "/components" "/guide" }}
+        {{- with site.GetPage . }}
+        <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $current }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+        {{- end }}
+        {{- end }}
+        {{- with site.Params.playground }}
+        <li><a href="{{ . | relURL }}">{{ i18n "nav_playground" }}</a></li>
+        {{- end }}
+        <li><a href="{{ $home }}#faq">{{ i18n "nav_faq" }}</a></li>
+      </ul>
+      <div class="nav-end">
+        <div class="lang" role="group" aria-label="{{ i18n "nav_language" }}">
+          {{- if .AllTranslations }}
+          {{- range .AllTranslations }}
+          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" title="{{ .Language.Label }}"{{ if eq .Language.Lang site.Language.Lang }} aria-current="true"{{ end }}>{{ upper .Language.Lang }}</a>
+          {{- end }}
+          {{- else }}
+          {{- range hugo.Sites }}
+          <a href="{{ .Home.RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" title="{{ .Language.Label }}"{{ if eq .Language.Lang site.Language.Lang }} aria-current="true"{{ end }}>{{ upper .Language.Lang }}</a>
+          {{- end }}
+          {{- end }}
+        </div>
+        <sub-icon-button class="theme-toggle" data-theme-toggle toggle icon="dark_mode" label="{{ i18n "theme_dark" }}" data-dark="{{ i18n "theme_dark_on" }}" data-light="{{ i18n "theme_dark_off" }}"></sub-icon-button>
+        <a class="icon-link" href="https://github.com/{{ site.Params.repo }}" rel="noopener" data-goatcounter-click="nav-github" aria-label="{{ i18n "github" }}">{{ partial "icon.html" "github" }}</a>
+        {{- with site.GetPage "/start" }}
+        <sub-button class="nav-cta" href="{{ .RelPermalink }}" data-goatcounter-click="nav-start">{{ i18n "nav_start" }}</sub-button>
+        {{- end }}
+      </div>
+    </nav>
+  </div>
+</header>

@@ -17,6 +17,7 @@
  */
 import { deepActiveElement, deepQueryAll, isVisible } from './focus'
 import { auditState } from './shared/utils'
+import { referenceUrl } from './shared/wcag'
 
 export type A11yLevel = 'A' | 'AA' | 'AAA' | 'best'
 export type A11yStatus = 'pass' | 'fail' | 'manual'
@@ -32,6 +33,8 @@ export interface A11yCheck {
   detail?: string
   /** Offending elements */
   nodes?: string[]
+  /** The official page that explains the criterion or pattern behind the check (W3C Understanding WCAG, APG) */
+  url?: string
 }
 
 export interface A11yReport {
@@ -101,17 +104,32 @@ function parentOf(el: Element): Element | null {
   return el.assignedSlot ?? el.parentElement ?? ((el.getRootNode() as ShadowRoot).host ?? null)
 }
 
+/**
+ * Backdrops already resolved during the current audit. Every text node asks for the colour behind it, and siblings
+ * share their ancestors: without this, a large subtree walks the same ancestor chain thousands of times. Cleared
+ * at the start and the end of each audit (focus moves change nothing here: backgrounds do not depend on focus
+ * except on the focused element itself, whose own backdrop is computed from its parent).
+ */
+let backdrops: Map<Element, RGBA | null> | null = null
+
 /** Colour behind `el`, or null when it cannot be known (gradient/image) */
 function backdrop(el: Element): RGBA | null {
-  let layer: RGBA = { r: 0, g: 0, b: 0, a: 0 }
-  for (let n: Element | null = el; n; n = parentOf(n)) {
-    const s = getComputedStyle(n)
-    if (s.backgroundImage !== 'none') return null
-    const c = parseColor(s.backgroundColor)
-    if (c && c.a > 0) layer = over(layer, c)
-    if (layer.a >= 0.999) return layer
+  const cached = backdrops?.get(el)
+  if (cached !== undefined) return cached
+  const s = getComputedStyle(el)
+  let result: RGBA | null
+  if (s.backgroundImage !== 'none') result = null
+  else {
+    const own = parseColor(s.backgroundColor)
+    if (own && own.a >= 0.999) result = own
+    else {
+      const parent = parentOf(el)
+      const below = parent ? backdrop(parent) : WHITE
+      result = below && own && own.a > 0 ? over(own, below) : below
+    }
   }
-  return over(layer, WHITE)
+  backdrops?.set(el, result)
+  return result
 }
 
 // ---------------------------------------------------------------- DOM helpers
@@ -218,28 +236,60 @@ function genericChecks(ctx: Ctx, add: Add): void {
   const { visible, targets } = ctx
   const interactive = visible.filter(isInteractive)
 
-  add('name', 'Every interactive element has an accessible name', 'WCAG 4.1.2 / 2.5.3', 'A', interactive.filter((el) => !accName(el)).map(describe))
+  add('name', 'Every interactive element has an accessible name', 'WCAG 4.1.2 (A)', 'A', interactive.filter((el) => !accName(el)).map(describe))
 
+  // Label in name: speech-input users say what they see ("click Save"), so a name set by aria-label/labelledby must
+  // contain the visible text, ideally at its start
+  const words = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  const mismatched: string[] = []
+  // Only controls whose name can come from their content (WAI-ARIA "name from content"): a focusable region, log or
+  // tabpanel is named by its heading, and its "visible text" is everything inside it
+  const NAME_FROM_CONTENT = new Set(['button', 'link', 'checkbox', 'radio', 'switch', 'tab', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'treeitem'])
+  for (const el of interactive) {
+    if (!NAME_FROM_CONTENT.has(role(el) ?? '')) continue
+    if (!el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) continue
+    const visibleText = words(textOf(el))
+    if (visibleText.length < 2) continue // icon-only or a single glyph: nothing visible to speak
+    const name = words(accName(el))
+    if (name && !name.includes(visibleText)) mismatched.push(`${describe(el)}: visible "${visibleText.slice(0, 32)}"`)
+  }
+  add('label-in-name', 'The accessible name contains the visible label', 'WCAG 2.5.3 (A)', 'A', mismatched)
+
+  // Target size. Rectangles are read once: the spacing checks compare every pair.
+  const rects = new Map<HTMLElement, DOMRect>()
+  const rectOf = (el: HTMLElement) => rects.get(el) ?? (rects.set(el, el.getBoundingClientRect()), rects.get(el)!)
   // Tiny/clipped elements are visually hidden helpers, not targets
   const sized = targets.filter((el) => !isInlineLink(el))
   const size = (el: HTMLElement) => {
-    const r = el.getBoundingClientRect()
+    const r = rectOf(el)
     const labelled = (el as HTMLInputElement).labels?.[0]?.getBoundingClientRect()
     return labelled ? Math.min(Math.max(r.width, labelled.width), Math.max(r.height, labelled.height)) : Math.min(r.width, r.height)
   }
-  add('target-aa', 'Targets are at least 24x24 CSS px', 'WCAG 2.5.8 (AA)', 'AA', sized.filter((el) => size(el) < 24).map((el) => `${describe(el)} ${Math.round(size(el))}px`))
+  const related = (a: HTMLElement, b: HTMLElement) =>
+    a.contains(b) || b.contains(a) || Boolean((a as HTMLInputElement).labels?.[0]?.contains(b)) || Boolean((b as HTMLInputElement).labels?.[0]?.contains(a))
+  const centre = (r: DOMRect) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
+  const distanceToRect = (p: { x: number; y: number }, r: DOMRect) => Math.hypot(Math.max(0, r.left - p.x, p.x - r.right), Math.max(0, r.top - p.y, p.y - r.bottom))
+  // 2.5.8 spacing exception: an undersized target passes when a 24px circle centred on it overlaps no other target
+  // and no other undersized target's circle
+  const undersized = sized.filter((el) => size(el) < 24)
+  const crowded = undersized.filter((el) => {
+    const c = centre(rectOf(el))
+    return sized.some((other) => {
+      if (other === el || related(el, other)) return false
+      const r = rectOf(other)
+      return undersized.includes(other) ? Math.hypot(c.x - centre(r).x, c.y - centre(r).y) < 24 : distanceToRect(c, r) < 12
+    })
+  })
+  add('target-aa', 'Targets are at least 24x24 CSS px, or spaced as if they were', 'WCAG 2.5.8 (AA)', 'AA', crowded.map((el) => `${describe(el)} ${Math.round(size(el))}px`))
   add('target-44', 'Targets are at least 44x44 CSS px', 'WCAG 2.5.5 (AAA) / SubUX', 'AAA', sized.filter((el) => size(el) < 44).map((el) => `${describe(el)} ${Math.round(size(el))}px`))
 
   const gaps: string[] = []
-  for (let i = 0; i < targets.length; i++) {
-    for (let j = i + 1; j < targets.length; j++) {
-      const a = targets[i]!
-      const b = targets[j]!
-      const small = (r: DOMRect) => Math.min(r.width, r.height) < 44
-      if (!small(a.getBoundingClientRect()) && !small(b.getBoundingClientRect())) continue
-      if (a.contains(b) || b.contains(a) || (a as HTMLInputElement).labels?.[0]?.contains(b) || (b as HTMLInputElement).labels?.[0]?.contains(a)) continue
-      const ra = a.getBoundingClientRect()
-      const rb = b.getBoundingClientRect()
+  const small = targets.filter((el) => Math.min(rectOf(el).width, rectOf(el).height) < 44)
+  for (const a of small) {
+    for (const b of targets) {
+      if (a === b || (small.includes(b) && targets.indexOf(b) < targets.indexOf(a)) || related(a, b)) continue
+      const ra = rectOf(a)
+      const rb = rectOf(b)
       const dx = Math.max(0, ra.left - rb.right, rb.left - ra.right)
       const dy = Math.max(0, ra.top - rb.bottom, rb.top - ra.bottom)
       if (Math.hypot(dx, dy) < 8) gaps.push(`${describe(a)} / ${describe(b)}`)
@@ -342,12 +392,59 @@ function genericChecks(ctx: Ctx, add: Add): void {
   const slow = parseFloat(getComputedStyle(ctx.host).getPropertyValue('--sub-duration-slow'))
   const ms = Number.isFinite(slow) ? (getComputedStyle(ctx.host).getPropertyValue('--sub-duration-slow').trim().endsWith('ms') ? slow : slow * 1000) : 0
   add('motion-duration', 'UI animation lasts at most 300ms and honours reduced motion', 'SubUX / WCAG 2.3.3', 'best', ms > 500 ? [`--sub-duration-slow is ${ms}ms`] : [])
+
+  add('text-spacing', 'No text is cut off with more line, letter, word and paragraph spacing', 'WCAG 1.4.12 (AA)', 'AA', textSpacingClipping(ctx))
+}
+
+/** The spacing WCAG 1.4.12 says content must tolerate (the "text spacing bookmarklet") */
+const TEXT_SPACING = `*, *::before, *::after { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; }
+p { margin-block-end: 2em !important; }`
+
+/** Inside a component that truncates on purpose, with a way to read everything (<sub-truncate>) */
+function deliberatelyTruncated(el: Element): boolean {
+  for (let n: Element | null = el; n; n = parentOf(n)) if (n.localName === 'sub-truncate') return true
+  return false
+}
+
+/**
+ * Elements that hide text behind `overflow: hidden | clip` once the WCAG 1.4.12 spacing is applied, and did not
+ * before. The override goes into the document and every shadow root for ONE synchronous measurement (no frame is
+ * painted in between, so nothing flickers) and is removed in `finally`. Scrollable overflow is fine: the text is
+ * still reachable. Deliberate truncation (ellipsis, line clamp, <sub-truncate>) is left out.
+ */
+function textSpacingClipping(ctx: Ctx): string[] {
+  if (typeof CSSStyleSheet === 'undefined' || !('adoptedStyleSheets' in Document.prototype)) return []
+  const clips = (v: string) => v === 'hidden' || v === 'clip'
+  const candidates = ctx.visible.filter((el) => {
+    const s = getComputedStyle(el)
+    if (!clips(s.overflowX) && !clips(s.overflowY)) return false
+    if (s.textOverflow === 'ellipsis' || (s.getPropertyValue('-webkit-line-clamp') || 'none') !== 'none') return false
+    if (deliberatelyTruncated(el) || el.getBoundingClientRect().height < 4) return false // sr-only helpers are 1px
+    return textOf(el).trim().length > 0
+  })
+  if (!candidates.length) return []
+  const cut = (el: HTMLElement) => {
+    const s = getComputedStyle(el)
+    return Math.max(clips(s.overflowY) ? el.scrollHeight - el.clientHeight : 0, clips(s.overflowX) ? el.scrollWidth - el.clientWidth : 0)
+  }
+  const before = new Map(candidates.map((el) => [el, cut(el)]))
+  const roots = new Set<Document | ShadowRoot>([document])
+  for (const el of ctx.all) if (el.shadowRoot) roots.add(el.shadowRoot)
+  const sheet = new CSSStyleSheet()
+  sheet.replaceSync(TEXT_SPACING)
+  for (const root of roots) root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet]
+  try {
+    return candidates.filter((el) => cut(el) > before.get(el)! + 1).map((el) => `${describe(el)} cuts ${Math.round(cut(el))}px`)
+  } finally {
+    for (const root of roots) root.adoptedStyleSheets = root.adoptedStyleSheets.filter((s) => s !== sheet)
+  }
 }
 
 /** Focus indicator, measured on the real element while focused */
 function focusChecks(ctx: Ctx, add: Add): void {
   const present: string[] = []
   const weak: string[] = []
+  const hidden: string[] = []
   let unverifiable = 0
   // Deep: inside a shadow root `document.activeElement` is only the host
   const previous = deepActiveElement()
@@ -367,6 +464,7 @@ function focusChecks(ctx: Ctx, add: Add): void {
       unverifiable++
       continue
     }
+    if (entirelyObscured(el)) hidden.push(describe(el))
     // Tree items own the focus but draw the ring on their row (not around the whole subtree)
     const s = getComputedStyle(el.matches('[role="treeitem"]') ? (el.querySelector(':scope > .row') ?? el) : el)
     const bg = backdrop(parentOf(el) ?? el) ?? WHITE
@@ -389,7 +487,56 @@ function focusChecks(ctx: Ctx, add: Add): void {
   restoreFocus(previous)
   auditState.running = false
   add('focus-visible', 'Keyboard focus is visible', 'WCAG 2.4.7 (AA)', 'AA', present, unverifiable ? { manual: `${unverifiable} element(s): :focus-visible could not be forced in this browser` } : undefined)
-  add('focus-appearance', 'Focus indicator is at least 2px thick and 3:1 against the background', 'WCAG 2.4.11 / 2.4.13', 'AA', weak)
+  add('focus-appearance', 'Focus indicator is at least 2px thick and 3:1 against the background', 'WCAG 2.4.13 (AAA)', 'AAA', weak)
+  add('focus-not-obscured', 'A focused control is not entirely hidden by other content (sticky bars, banners)', 'WCAG 2.4.11 (AA)', 'AA', hidden)
+}
+
+/** True when `inner` is `outer` or inside it, across shadow roots and slots */
+function composedContains(outer: Element, inner: Element): boolean {
+  for (let n: Element | null = inner; n; n = parentOf(n)) if (n === outer) return true
+  return false
+}
+
+/** The topmost element at a point, through open shadow roots */
+function deepElementFromPoint(x: number, y: number): Element | null {
+  let found = document.elementFromPoint(x, y)
+  while (found?.shadowRoot) {
+    const inner = found.shadowRoot.elementFromPoint(x, y)
+    if (!inner || inner === found) break
+    found = inner
+  }
+  return found
+}
+
+/**
+ * WCAG 2.4.11: the focused element, where it is on screen, is not ENTIRELY covered by other content. Sampled at its
+ * centre and near its four corners; elements off screen are skipped (the browser scrolls them in when you tab).
+ */
+function entirelyObscured(el: HTMLElement): boolean {
+  const r = el.getBoundingClientRect()
+  if (r.width < 1 || r.height < 1 || r.bottom <= 0 || r.right <= 0 || r.top >= innerHeight || r.left >= innerWidth) return false
+  // Scrolled out of sight inside a scroll container: tabbing to it scrolls it in, nothing covers it
+  for (let n = parentOf(el); n && n !== document.documentElement; n = parentOf(n)) {
+    const s = getComputedStyle(n)
+    if (s.overflowX === 'visible' && s.overflowY === 'visible') continue
+    const c = n.getBoundingClientRect()
+    if (r.bottom <= c.top || r.top >= c.bottom || r.right <= c.left || r.left >= c.right) return false
+  }
+  const clampX = (x: number) => Math.min(innerWidth - 1, Math.max(0, x))
+  const clampY = (y: number) => Math.min(innerHeight - 1, Math.max(0, y))
+  const inset = Math.min(3, r.width / 4, r.height / 4)
+  const points: Array<[number, number]> = [
+    [r.left + r.width / 2, r.top + r.height / 2],
+    [r.left + inset, r.top + inset],
+    [r.right - inset, r.top + inset],
+    [r.left + inset, r.bottom - inset],
+    [r.right - inset, r.bottom - inset],
+  ]
+  return points.every(([x, y]) => {
+    const top = deepElementFromPoint(clampX(x), clampY(y))
+    // the element itself, something inside it, or an ancestor (pointer-events: none on it) is not "covering"
+    return top !== null && !composedContains(el, top) && !composedContains(top, el)
+  })
 }
 
 /** Put focus back EXACTLY where it was (the audit moves it to measure each focus ring) */
@@ -554,14 +701,20 @@ export function audit(host: Element): A11yReport {
   const checks: A11yCheck[] = []
 
   const add: Add = (id, title, ref, level, failures, extra) => {
-    checks.push({ id, title, ref, level, status: failures.length ? 'fail' : 'pass', detail: failures.length ? failures.slice(0, 4).join('; ') : undefined, nodes: failures.length ? failures : undefined })
-    if (extra?.manual) checks.push({ id: `${id}-manual`, title: `${title} (verify by hand)`, ref, level, status: 'manual', detail: extra.manual })
+    const url = referenceUrl(ref)
+    checks.push({ id, title, ref, level, status: failures.length ? 'fail' : 'pass', detail: failures.length ? failures.slice(0, 4).join('; ') : undefined, nodes: failures.length ? failures : undefined, url })
+    if (extra?.manual) checks.push({ id: `${id}-manual`, title: `${title} (verify by hand)`, ref, level, status: 'manual', detail: extra.manual, url })
   }
 
-  genericChecks(ctx, add)
-  focusChecks(ctx, add)
-  SPECIFIC[el.localName]?.(ctx, shadowQ(el), add)
-  for (const [id, title, ref] of MANUAL[el.localName] ?? []) checks.push({ id, title, ref, level: 'A', status: 'manual' })
+  backdrops = new Map()
+  try {
+    genericChecks(ctx, add)
+    focusChecks(ctx, add)
+    SPECIFIC[el.localName]?.(ctx, shadowQ(el), add)
+  } finally {
+    backdrops = null
+  }
+  for (const [id, title, ref] of MANUAL[el.localName] ?? []) checks.push({ id, title, ref, level: 'A', status: 'manual', url: referenceUrl(ref) })
 
   const auto = checks.filter((c) => c.status !== 'manual')
   const total = auto.reduce((t, c) => t + WEIGHT[c.level], 0)

@@ -9,11 +9,15 @@
   "scripts": {
     "dev": "pnpm --filter @sub/playground dev",
     "build": "pnpm -r build",
-    "check": "pnpm build && tsc -p playground && pnpm --filter @sub/tokens check && pnpm --filter @sub/tokens check:usage && pnpm --filter @sub/core test:unit",
+    "check": "pnpm build && tsc -p playground && pnpm --filter @sub/tokens check && pnpm --filter @sub/tokens check:usage && pnpm --filter @sub/core test:unit && node scripts/size.mjs",
     "test": "pnpm build && playwright test",
     "generate": "node scripts/gen-frameworks.mjs",
     "test:frameworks": "pnpm build && playwright test -c examples/playwright.config.ts",
-    "test:snippets": "pnpm build && playwright test -c playwright.snippets.config.ts"
+    "test:snippets": "pnpm build && playwright test -c playwright.snippets.config.ts",
+    "web": "pnpm --filter @sub/web dev",
+    "web:build": "pnpm --filter @sub/web build:site",
+    "test:web": "pnpm build && pnpm web:build && playwright test -c web/playwright.config.ts",
+    "size": "node scripts/size.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

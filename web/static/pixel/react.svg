@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-labelledby="react-title">
+  <title id="react-title">React</title>
+  <defs>
+    <pattern id="tile-relief" width="2" height="2" patternUnits="userSpaceOnUse">
+      <g transform="scale(.125)">
+        <rect width="12" height="12" x="2" y="2" fill="#000" opacity=".08"/>
+        <rect width="6" height="6" x="2" y="2" fill="#000" opacity=".08"/>
+      </g>
+    </pattern>
+    <linearGradient id="react-atom" x1="0" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#61dafb"/><stop offset="1" stop-color="#1fa6cf"/></linearGradient>
+    <clipPath id="react-outline" clipPathUnits="userSpaceOnUse">
+      <path clip-rule="evenodd" d="M11 2L13.2 2Q14 2 14 2.8L14 4L18 4L18 2.8Q18 2 18.8 2L23.2 2Q24 2 24 2.8L24 4L25.2 4Q26 4 26 4.8L26 12L29.2 12Q30 12 30 12.8L30 14L31.2 14Q32 14 32 14.8L32 17.2Q32 18 31.2 18L30 18L30 19.2Q30 20 29.2 20L26 20L26 27.2Q26 28 25.2 28L24 28L24 29.2Q24 30 23.2 30L18.8 30Q18 30 18 29.2L18 28L14 28L14 29.2Q14 30 13.2 30L8.8 30Q8 30 8 29.2L8 28L6.8 28Q6 28 6 27.2L6 20L2.8 20Q2 20 2 19.2L2 18L0.8 18Q0 18 0 17.2L0 14.8Q0 14 0.8 14L2 14L2 12.8Q2 12 2.8 12L6 12L6 4.8Q6 4 6.8 4L8 4L8 2.8Q8 2 8.8 2ZM11 4L10 4L10 5.2Q10 6 9.2 6L8 6L8 10L12 10L12 8.8Q12 8 12.8 8L14 8L14 6L12.8 6Q12 6 12 5.2L12 4ZM21 4L20 4L20 5.2Q20 6 19.2 6L18 6L18 8L19.2 8Q20 8 20 8.8L20 10L24 10L24 6L22.8 6Q22 6 22 5.2L22 4ZM14 13L14 13.2Q14 14 13.2 14L12 14L12 18L13.2 18Q14 18 14 18.8L14 20L18 20L18 18.8Q18 18 18.8 18L20 18L20 14L18.8 14Q18 14 18 13.2L18 12L14 12ZM4 16L4 18L8 18L8 14L4 14ZM24 16L24 18L28 18L28 14L24 14ZM16 14L17.2 14Q18 14 18 14.8L18 17.2Q18 18 17.2 18L14.8 18Q14 18 14 17.2L14 14.8Q14 14 14.8 14ZM8 24L8 26L9.2 26Q10 26 10 26.8L10 28L12 28L12 26.8Q12 26 12.8 26L14 26L14 24L12.8 24Q12 24 12 23.2L12 22L8 22ZM20 23L20 23.2Q20 24 19.2 24L18 24L18 26L19.2 26Q20 26 20 26.8L20 28L22 28L22 26.8Q22 26 22.8 26L24 26L24 22L20 22Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#react-outline)">
+    <path d="M8 2h6v2h-6zM18 2h6v2h-6zM6 4h4v2h-4zM12 4h8v2h-8zM22 4h4v2h-4zM6 6h2v2h-2zM14 6h4v2h-4zM24 6h2v2h-2zM6 8h2v2h-2zM12 8h8v2h-8zM24 8h2v2h-2zM6 10h20v2h-20zM2 12h12v2h-12zM18 12h12v2h-12zM0 14h4v2h-4zM8 14h4v2h-4zM20 14h4v2h-4zM28 14h4v2h-4zM0 16h4v2h-4zM8 16h4v2h-4zM20 16h4v2h-4zM28 16h4v2h-4zM2 18h12v2h-12zM18 18h12v2h-12zM6 20h20v2h-20zM6 22h2v2h-2zM12 22h8v2h-8zM24 22h2v2h-2zM6 24h2v2h-2zM14 24h4v2h-4zM24 24h2v2h-2zM6 26h4v2h-4zM12 26h8v2h-8zM22 26h4v2h-4zM8 28h6v2h-6zM18 28h6v2h-6z" fill="url(#react-atom)"/>
+    <path d="M8 2h6v2h-6zM18 2h6v2h-6zM6 4h4v2h-4zM12 4h8v2h-8zM22 4h4v2h-4zM6 6h2v2h-2zM14 6h4v2h-4zM24 6h2v2h-2zM6 8h2v2h-2zM12 8h8v2h-8zM24 8h2v2h-2zM6 10h20v2h-20zM2 12h12v2h-12zM18 12h12v2h-12zM0 14h4v2h-4zM8 14h4v2h-4zM20 14h4v2h-4zM28 14h4v2h-4zM0 16h4v2h-4zM8 16h4v2h-4zM20 16h4v2h-4zM28 16h4v2h-4zM2 18h12v2h-12zM18 18h12v2h-12zM6 20h20v2h-20zM6 22h2v2h-2zM12 22h8v2h-8zM24 22h2v2h-2zM6 24h2v2h-2zM14 24h4v2h-4zM24 24h2v2h-2zM6 26h4v2h-4zM12 26h8v2h-8zM22 26h4v2h-4zM8 28h6v2h-6zM18 28h6v2h-6z" fill="url(#tile-relief)"/>
+    <path d="M14 14h4v2h-4zM14 16h4v2h-4z" fill="url(#react-atom)"/>
+    <path d="M14 14h4v2h-4zM14 16h4v2h-4z" fill="url(#tile-relief)"/>
+  </g>
+</svg>

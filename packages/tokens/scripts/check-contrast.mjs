@@ -2,6 +2,7 @@
 // Run: pnpm --filter @sub/tokens check   (exits 1 on any failure)
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { styles } from './styles.mjs'
 
 const read = (f) => readFileSync(fileURLToPath(new URL(`../${f}`, import.meta.url)), 'utf8')
 
@@ -16,6 +17,12 @@ const palette = declarations(read('palette.css'))
 const themes = {
   light: { ...palette, ...declarations(read('themes/light.css')) },
   dark: { ...palette, ...declarations(read('themes/light.css')), ...declarations(read('themes/dark.css')) },
+}
+// Style packs (scripts/styles.mjs) carry their own colours: checked with the same pairs
+const colours = (map) => Object.fromEntries(Object.entries(map).map(([k, v]) => [`--sub-color-${k}`, v]))
+for (const style of styles) {
+  themes[`${style.name}-light`] = { ...themes.light, ...colours(style.light) }
+  themes[`${style.name}-dark`] = { ...themes.dark, ...colours(style.dark) }
 }
 
 function resolve(vars, name, seen = new Set()) {

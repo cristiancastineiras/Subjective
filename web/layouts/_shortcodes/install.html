@@ -1,0 +1,3 @@
+{{- /* {{< install >}} or {{< install packages="@sub/react" >}}: how to install SUB, from npm or from the repository
+       (site.Params.npm decides). */ -}}
+{{ partial "install.html" (dict "packages" (.Get "packages") "page" .Page) }}

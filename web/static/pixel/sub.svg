@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-labelledby="sub-title">
+  <title id="sub-title">SUB</title>
+  <defs>
+    <pattern id="tile-relief" width="2" height="2" patternUnits="userSpaceOnUse">
+      <g transform="scale(.125)">
+        <rect width="12" height="12" x="2" y="2" fill="#000" opacity=".08"/>
+        <rect width="6" height="6" x="2" y="2" fill="#000" opacity=".08"/>
+      </g>
+    </pattern>
+    <linearGradient id="sub-blue" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3d93df"/><stop offset="0.55" stop-color="#1d70b8"/><stop offset="1" stop-color="#14569a"/></linearGradient>
+    <linearGradient id="sub-shadow" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0f4a86"/><stop offset="1" stop-color="#003078"/></linearGradient>
+    <linearGradient id="sub-white" x1="0" y1="8" x2="0" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dce9f6"/></linearGradient>
+    <linearGradient id="sub-yellow" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff27a"/><stop offset="0.5" stop-color="#ffdd00"/><stop offset="1" stop-color="#f2c100"/></linearGradient>
+    <clipPath id="sub-outline" clipPathUnits="userSpaceOnUse">
+      <path clip-rule="evenodd" d="M16 0L29.2 0Q30 0 30 0.8L30 2L31.2 2Q32 2 32 2.8L32 29.2Q32 30 31.2 30L30 30L30 31.2Q30 32 29.2 32L2.8 32Q2 32 2 31.2L2 30L0.8 30Q0 30 0 29.2L0 2.8Q0 2 0.8 2L2 2L2 0.8Q2 0 2.8 0Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#sub-outline)">
+    <path d="M2 0h28v2h-28zM0 2h2v2h-2zM30 2h2v2h-2zM0 4h2v2h-2zM30 4h2v2h-2zM0 6h2v2h-2zM30 6h2v2h-2zM0 8h2v2h-2zM30 8h2v2h-2zM0 10h2v2h-2zM30 10h2v2h-2zM0 12h2v2h-2zM30 12h2v2h-2zM0 14h2v2h-2zM30 14h2v2h-2zM0 16h2v2h-2zM30 16h2v2h-2zM0 18h2v2h-2zM30 18h2v2h-2zM0 20h2v2h-2zM30 20h2v2h-2zM0 22h2v2h-2zM30 22h2v2h-2zM0 24h2v2h-2zM30 24h2v2h-2zM0 26h2v2h-2zM30 26h2v2h-2zM0 28h2v2h-2zM30 28h2v2h-2zM2 30h28v2h-28z" fill="url(#sub-yellow)"/>
+    <path d="M2 0h28v2h-28zM0 2h2v2h-2zM30 2h2v2h-2zM0 4h2v2h-2zM30 4h2v2h-2zM0 6h2v2h-2zM30 6h2v2h-2zM0 8h2v2h-2zM30 8h2v2h-2zM0 10h2v2h-2zM30 10h2v2h-2zM0 12h2v2h-2zM30 12h2v2h-2zM0 14h2v2h-2zM30 14h2v2h-2zM0 16h2v2h-2zM30 16h2v2h-2zM0 18h2v2h-2zM30 18h2v2h-2zM0 20h2v2h-2zM30 20h2v2h-2zM0 22h2v2h-2zM30 22h2v2h-2zM0 24h2v2h-2zM30 24h2v2h-2zM0 26h2v2h-2zM30 26h2v2h-2zM0 28h2v2h-2zM30 28h2v2h-2zM2 30h28v2h-28z" fill="url(#tile-relief)"/>
+    <path d="M2 2h28v2h-28zM2 4h2v2h-2zM28 4h2v2h-2zM2 6h2v2h-2zM28 6h2v2h-2zM2 8h2v2h-2zM28 8h2v2h-2zM2 10h2v2h-2zM28 10h2v2h-2zM2 12h2v2h-2zM28 12h2v2h-2zM2 14h2v2h-2zM28 14h2v2h-2zM2 16h2v2h-2zM28 16h2v2h-2zM2 18h2v2h-2zM28 18h2v2h-2zM2 20h2v2h-2zM28 20h2v2h-2zM2 22h2v2h-2zM28 22h2v2h-2zM2 24h2v2h-2zM28 24h2v2h-2zM2 26h2v2h-2zM28 26h2v2h-2zM2 28h28v2h-28z" fill="#0b0c0c"/>
+    <path d="M2 2h28v2h-28zM2 4h2v2h-2zM28 4h2v2h-2zM2 6h2v2h-2zM28 6h2v2h-2zM2 8h2v2h-2zM28 8h2v2h-2zM2 10h2v2h-2zM28 10h2v2h-2zM2 12h2v2h-2zM28 12h2v2h-2zM2 14h2v2h-2zM28 14h2v2h-2zM2 16h2v2h-2zM28 16h2v2h-2zM2 18h2v2h-2zM28 18h2v2h-2zM2 20h2v2h-2zM28 20h2v2h-2zM2 22h2v2h-2zM28 22h2v2h-2zM2 24h2v2h-2zM28 24h2v2h-2zM2 26h2v2h-2zM28 26h2v2h-2zM2 28h28v2h-28z" fill="url(#tile-relief)"/>
+    <path d="M4 4h24v2h-24zM4 6h24v2h-24zM4 8h8v2h-8zM22 8h6v2h-6zM4 10h6v2h-6zM24 10h4v2h-4zM4 12h6v2h-6zM24 12h4v2h-4zM4 14h6v2h-6zM20 14h8v2h-8zM4 16h8v2h-8zM22 16h6v2h-6zM4 18h10v2h-10zM24 18h4v2h-4zM4 20h6v2h-6zM24 20h4v2h-4zM4 22h6v2h-6zM24 22h4v2h-4zM4 24h8v2h-8zM22 24h6v2h-6zM4 26h24v2h-24z" fill="url(#sub-blue)"/>
+    <path d="M4 4h24v2h-24zM4 6h24v2h-24zM4 8h8v2h-8zM22 8h6v2h-6zM4 10h6v2h-6zM24 10h4v2h-4zM4 12h6v2h-6zM24 12h4v2h-4zM4 14h6v2h-6zM20 14h8v2h-8zM4 16h8v2h-8zM22 16h6v2h-6zM4 18h10v2h-10zM24 18h4v2h-4zM4 20h6v2h-6zM24 20h4v2h-4zM4 22h6v2h-6zM24 22h4v2h-4zM4 24h8v2h-8zM22 24h6v2h-6zM4 26h24v2h-24z" fill="url(#tile-relief)"/>
+    <path d="M22 10h2v2h-2zM14 12h10v2h-10zM14 18h4v2h-4zM22 18h2v2h-2zM22 20h2v2h-2zM20 22h4v2h-4zM12 24h10v2h-10z" fill="url(#sub-shadow)"/>
+    <path d="M22 10h2v2h-2zM14 12h10v2h-10zM14 18h4v2h-4zM22 18h2v2h-2zM22 20h2v2h-2zM20 22h4v2h-4zM12 24h10v2h-10z" fill="url(#tile-relief)"/>
+    <path d="M12 8h10v2h-10zM10 10h12v2h-12zM10 12h4v2h-4zM10 14h10v2h-10zM12 16h10v2h-10zM18 18h4v2h-4zM10 20h12v2h-12zM10 22h10v2h-10z" fill="url(#sub-white)"/>
+    <path d="M12 8h10v2h-10zM10 10h12v2h-12zM10 12h4v2h-4zM10 14h10v2h-10zM12 16h10v2h-10zM18 18h4v2h-4zM10 20h12v2h-12zM10 22h10v2h-10z" fill="url(#tile-relief)"/>
+  </g>
+</svg>

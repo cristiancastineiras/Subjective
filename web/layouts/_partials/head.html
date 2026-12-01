@@ -1,0 +1,70 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- /* Light or dark before the first frame: the visitor's choice (main.js stores it) or the system's. */}}
+<script>(function(d){var t;try{t=localStorage.getItem("sub-site-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-sub-theme",t);d.className+=" js"})(document.documentElement)</script>
+{{- $desc := .Description | default (i18n "footer_tagline") }}
+{{- $og := printf "img/og-%s.png" site.Language.Lang | absURL }}
+{{- $locale := dict "en" "en_US" "es" "es_ES" }}
+<title>{{ if .IsHome }}{{ .Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ $desc }}">
+{{- if eq .Kind "404" }}
+<meta name="robots" content="noindex">
+{{- else }}
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{- if eq .Language.Lang site.Params.defaultLang }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
+{{- end }}
+{{- with site.Params.googleVerification }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end }}
+{{- with site.Params.bingVerification }}
+<meta name="msvalidate.01" content="{{ . }}">
+{{- end }}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c0c" media="(prefers-color-scheme: dark)">
+
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $og }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ i18n "og_alt" }}">
+<meta property="og:locale" content="{{ index $locale site.Language.Lang }}">
+{{- range .AllTranslations }}{{ if ne .Language.Lang site.Language.Lang }}
+<meta property="og:locale:alternate" content="{{ index $locale .Language.Lang }}">
+{{- end }}{{ end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ .Title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $og }}">
+
+<link rel="icon" href="{{ "pixel/sub.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "favicon-32x32.png" | relURL }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+
+{{- /* SUB: tokens + Atkinson Hyperlegible (built by scripts/build-sub.mjs). The fonts it points at are published
+       next to it; the two the first screen needs are preloaded. */}}
+{{- $sub := resources.Get "sub/site.css" }}
+{{- if not $sub }}{{ errorf "assets/sub/site.css is missing: run `pnpm --filter @sub/web build:sub` (or `pnpm web`), after `pnpm build`." }}{{ end }}
+{{- range resources.Match "sub/fonts/*" }}{{ $_ := .Publish }}{{ end }}
+{{- range slice "400" "700" }}
+{{- with index (resources.Match (printf "sub/fonts/atkinson-hyperlegible-next-latin-%s-normal-*.woff2" .)) 0 }}
+<link rel="preload" href="{{ .RelPermalink }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
+{{- end }}
+{{- with $sub | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+{{- with resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+{{ partial "schema.html" . }}

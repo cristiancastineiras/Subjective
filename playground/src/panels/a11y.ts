@@ -82,7 +82,7 @@ export function mountA11y(host: HTMLElement, preview: HTMLElement): { run(): voi
                 .map((c) => {
                   const [word, cls] = STATUS[c.status]
                   return `<tr data-status="${c.status}" data-check="${c.id}"><td><strong class="tag tag--${cls}">${word}</strong></td>
-                    <td>${esc(c.title)}${c.detail ? `<br><span class="cfg-hint">${esc(c.detail)}</span>` : ''}</td><td>${c.level === 'best' ? 'Best practice' : c.level}</td><td>${esc(c.ref)}</td></tr>`
+                    <td>${esc(c.title)}${c.detail ? `<br><span class="cfg-hint">${esc(c.detail)}</span>` : ''}</td><td>${c.level === 'best' ? 'Best practice' : c.level}</td><td>${c.url ? `<a href="${esc(c.url)}" rel="noopener">${esc(c.ref)}</a>` : esc(c.ref)}</td></tr>`
                 })
                 .join('')}</tbody></table></div>
           </details>`

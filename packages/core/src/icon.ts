@@ -1,9 +1,9 @@
 import { LitElement, css, html, nothing } from 'lit'
-import { iconNames, iconPath, isDirectional, registerIcon } from './shared/icons'
+import { iconNames, iconPath, iconsLoaded, isDirectional, loadIcons, registerIcon } from './shared/icons'
 import { baseStyles } from './shared/styles'
 import { define, warn } from './shared/utils'
 
-export { registerIcon, iconNames }
+export { registerIcon, iconNames, loadIcons }
 
 /**
  * Icon from Material Symbols (https://fonts.google.com/icons), inline SVG. DECORATIVE by default
@@ -56,8 +56,15 @@ export class SubIcon extends LitElement {
     `,
   ]
 
+  protected override willUpdate(): void {
+    // the catalogue of named icons is its own chunk: ask for it, draw the icon when it is there
+    if (!iconsLoaded()) void loadIcons().then(() => this.requestUpdate())
+  }
+
   protected override firstUpdated(): void {
-    if (this.name && !iconPath(this.name)) warn(`<sub-icon name="${this.name}"> is not shipped. Add it to icons.config.json (or registerIcon). Known: ${iconNames().join(', ')}`)
+    void loadIcons().then(() => {
+      if (this.name && !iconPath(this.name)) warn(`<sub-icon name="${this.name}"> is not shipped. Add it to icons.config.json (or registerIcon). Known: ${iconNames().join(', ')}`)
+    })
   }
 
   protected override render() {

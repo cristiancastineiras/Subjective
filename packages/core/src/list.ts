@@ -1,6 +1,6 @@
 import { LitElement, css, html } from 'lit'
 import { baseStyles } from './shared/styles'
-import { define, warn } from './shared/utils'
+import { define, markSlotted, warn } from './shared/utils'
 
 /**
  * Item of <sub-list>: `slot="start"` (avatar, icon), default content (title + description) and
@@ -33,8 +33,8 @@ export class SubListItem extends LitElement {
         min-inline-size: 0;
       }
 
-      .start:not(:has(::slotted(*))),
-      .end:not(:has(::slotted(*))) {
+      :host(:not([has-start])) .start,
+      :host(:not([has-end])) .end {
         display: none;
       }
 
@@ -54,9 +54,9 @@ export class SubListItem extends LitElement {
 
   protected override render() {
     return html`<div class="item" part="item">
-      <div class="start"><slot name="start"></slot></div>
+      <div class="start"><slot name="start" @slotchange=${markSlotted}></slot></div>
       <div class="main"><slot></slot></div>
-      <div class="end"><slot name="end"></slot></div>
+      <div class="end"><slot name="end" @slotchange=${markSlotted}></slot></div>
     </div>`
   }
 }

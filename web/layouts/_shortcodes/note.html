@@ -1,0 +1,2 @@
+{{- /* {{< note >}}Markdown{{< /note >}} or {{< note variant="warning" heading="…" >}}…{{< /note >}}: a <sub-alert>. */ -}}
+<sub-alert class="note-box" variant="{{ .Get "variant" | default "info" }}"{{ with .Get "heading" }} heading="{{ . }}"{{ end }}>{{ .Inner | .Page.RenderString }}</sub-alert>

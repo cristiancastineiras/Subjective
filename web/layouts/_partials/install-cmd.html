@@ -1,0 +1,7 @@
+{{- /* The command that adds SUB packages to an app (a slice of names such as "@sub/core"): `npm install` once they
+       are on the registry (site.Params.npm), else `pnpm add link:` to the packages built from the repository. */ -}}
+{{- $specs := slice }}
+{{- range . }}
+{{- if site.Params.npm }}{{ $specs = $specs | append . }}{{ else }}{{ $specs = $specs | append (printf "link:../Subjective/packages/%s" (strings.TrimPrefix "@sub/" .)) }}{{ end }}
+{{- end }}
+{{- if site.Params.npm }}npm install {{ delimit $specs " " }}{{ else }}pnpm add {{ delimit $specs " " }}{{ end -}}

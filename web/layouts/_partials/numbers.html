@@ -1,0 +1,16 @@
+{{- /* Figures read from the sources by scripts/sync-catalog.mjs (data/catalog.json), shown with <sub-statistic>. */ -}}
+{{- $n := hugo.Data.catalog.numbers }}
+<section class="numbers" aria-labelledby="numbers-title">
+  <div class="wrap">
+    <div class="numbers-panel">
+      <h2 class="numbers-title" id="numbers-title">{{ i18n "numbers_title" }}</h2>
+      <div class="numbers-grid">
+        <sub-statistic label="{{ i18n "numbers_components" }}" value="{{ $n.components }}"></sub-statistic>
+        <sub-statistic label="{{ i18n "numbers_elements" }}" value="{{ $n.elements }}"></sub-statistic>
+        <sub-statistic label="{{ i18n "numbers_frameworks" }}" value="{{ add $n.frameworks 1 }}"></sub-statistic>
+        <sub-statistic label="{{ i18n "numbers_target" }}" value="44" suffix="px"></sub-statistic>
+      </div>
+      <p class="note">{{ i18n "numbers_note" }}</p>
+    </div>
+  </div>
+</section>

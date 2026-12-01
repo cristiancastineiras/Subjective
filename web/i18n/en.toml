@@ -1,0 +1,277 @@
+[skip]
+other = "Skip to content"
+[brand_label]
+other = "SUB Web Components, home page"
+[brand_sub]
+other = "Web Components"
+
+[nav_main]
+other = "Main"
+[nav_menu]
+other = "Menu"
+[nav_features]
+other = "Features"
+[nav_playground]
+other = "Playground"
+[nav_faq]
+other = "FAQ"
+[nav_language]
+other = "Language"
+[nav_start]
+other = "Get started"
+[github]
+other = "SUB on GitHub"
+[theme_dark]
+other = "Dark theme"
+[theme_dark_on]
+other = "Dark theme on"
+[theme_dark_off]
+other = "Dark theme off"
+[new_tab]
+other = "(opens in a new tab)"
+
+[btn_start]
+other = "Get started"
+[btn_playground]
+other = "Open the playground"
+[btn_copy_code]
+other = "Copy code"
+[btn_copied]
+other = "Copied to clipboard"
+[btn_back_home]
+other = "Back to the home page"
+[how_more]
+other = "Every step, in detail"
+[switch_on]
+other = "On"
+[switch_off]
+other = "Off"
+[feature_more]
+other = "In the guide"
+[catalog_all]
+other = "The whole catalogue, with what each one does"
+[catalog_groups]
+other = "Groups"
+[on_this_page]
+other = "On this page"
+[back_top]
+other = "Back to top"
+[breadcrumb_home]
+other = "Home"
+
+[install_clone_file]
+other = "Once: get SUB and build it"
+[install_app_file]
+other = "In your app, next to the Subjective folder"
+[install_not_npm_title]
+other = "Not on npm yet"
+[install_not_npm_text]
+other = "Until the packages are published, your app links to the ones you built. With Vite, let the dev server read that folder: `server: { fs: { allow: ['..'] } }`."
+
+[fw_logos]
+other = "Plain HTML and six frameworks"
+[fw_tabs]
+other = "The same example in each framework"
+[fw_add]
+other = "Add it:"
+
+[demo_label]
+other = "Live demo: SUB components, themed and audited in your browser"
+[demo_title]
+other = "Theme: {theme}"
+[demo_preset_raw]
+other = "Raw"
+[demo_preset_ocean]
+other = "Ocean"
+[demo_preset_minimal]
+other = "Minimal"
+[demo_heading]
+other = "New project"
+[demo_name]
+other = "Project name"
+[demo_name_value]
+other = "Pixel shop"
+[demo_framework]
+other = "Framework"
+[demo_density]
+other = "Compact density"
+[demo_create]
+other = "Create project"
+[demo_reset]
+other = "Reset"
+[demo_done]
+other = "“{project}” is ready, with {framework}. (It is a demo: nothing was created.)"
+[demo_theme]
+other = "Theme preset"
+[demo_ok]
+other = "WCAG 2.2 AA"
+[demo_ko]
+other = "Check it"
+[demo_pass]
+other = "audit() score {score}/100 · {passed} automated checks pass"
+[demo_fail]
+other = "audit() score {score}/100 · {failed} checks fail"
+[demo_review]
+other = "to review: {checks}"
+[demo_wait]
+other = "audit() measures this demo when the page is idle"
+
+[numbers_title]
+other = "SUB in numbers, read from its source"
+[numbers_components]
+other = "components, one page each in the playground"
+[numbers_elements]
+other = "custom elements in the contract"
+[numbers_frameworks]
+other = "ways to write them: HTML and six frameworks"
+[numbers_target]
+other = "default target size (WCAG 2.5.5 AAA)"
+[numbers_note]
+other = "Counted from the playground pages and packages/core/custom-elements.json every time the site is built."
+
+[ex_density]
+other = "Density"
+[ex_density_comfortable]
+other = "Comfortable"
+[ex_density_compact]
+other = "Compact"
+[ex_open]
+other = "Open in the playground"
+[ex_email]
+other = "Email"
+[ex_email_hint]
+other = "We only use it to send the release notes."
+[ex_framework]
+other = "Framework"
+[ex_framework_placeholder]
+other = "Choose one"
+[ex_notes]
+other = "Send me the release notes"
+[ex_submit]
+other = "Sign up"
+[ex_clear]
+other = "Clear"
+[ex_sent_title]
+other = "You are signed up"
+[ex_sent_text]
+other = "It is a demo: nothing left your browser."
+[ex_alert_title]
+other = "Your trial ends in 3 days"
+[ex_alert_text]
+other = "Add a payment method to keep your projects."
+[ex_badge_paid]
+other = "Paid"
+[ex_badge_pending]
+other = "Pending"
+[ex_badge_overdue]
+other = "Overdue"
+[ex_badge_new]
+other = "New"
+[ex_badge_draft]
+other = "Draft"
+[ex_progress]
+other = "Uploading report.pdf"
+[ex_date]
+other = "Start date"
+[ex_date_hint]
+other = "Type it or pick it in the calendar."
+[ex_modal_trigger]
+other = "Edit profile"
+[ex_modal_title]
+other = "Edit profile"
+[ex_modal_text]
+other = "Changes are saved to your public profile."
+[ex_modal_field]
+other = "Display name"
+[ex_modal_cancel]
+other = "Cancel"
+[ex_modal_save]
+other = "Save changes"
+[ex_settings]
+other = "Settings"
+[ex_notifications]
+other = "Notifications"
+[ex_tabs]
+other = "Plan settings"
+[ex_tab_rate]
+other = "Rating"
+[ex_tab_seats]
+other = "Seats"
+[ex_tab_security]
+other = "Security"
+[ex_rate]
+other = "How much do you like it?"
+[ex_slider]
+other = "Seats"
+[ex_switch]
+other = "Single sign-on"
+
+[group_examples]
+other = "Examples"
+[examples_lead]
+other = "Whole screens made only of SUB components, in the playground: open one, switch to the Minimal style or to dark, and read the audit."
+[ref_pattern]
+other = "Pattern"
+[group_actions]
+other = "Actions"
+[group_forms]
+other = "Forms"
+[group_navigation]
+other = "Navigation"
+[group_disclosure]
+other = "Disclosure and overlays"
+[group_feedback]
+other = "Feedback"
+[group_data]
+other = "Data display"
+[group_content]
+other = "Content"
+[group_layout]
+other = "Layout"
+[group_patterns]
+other = "Patterns"
+[group_utilities]
+other = "Utilities"
+
+[footer_tagline]
+other = "Web Components that are accessible by default, and measure it."
+[footer_docs]
+other = "Documentation"
+[footer_project]
+other = "Project"
+[footer_source]
+other = "Source code"
+[footer_frameworks_doc]
+other = "Framework integration study (Spanish)"
+[footer_issues]
+other = "Report an issue"
+[footer_support]
+other = "Support the project"
+[footer_legal]
+other = "SUB is an independent project. React, Vue, Angular, Svelte, Solid and Preact are trademarks of their owners; their logos, redrawn in pixels, only say that SUB works with them. Icons: Material Symbols by Google (Apache License 2.0). Fonts: Atkinson Hyperlegible Next and Mono by the Braille Institute (SIL Open Font License)."
+[footer_analytics]
+other = "This site uses <a href=\"https://www.goatcounter.com/\" rel=\"noopener\">GoatCounter</a> for anonymous visit statistics: no cookies and no personal data. The star counter is read from the GitHub API in your browser."
+[footer_no_analytics]
+other = "No cookies and no analytics. The star counter is read from the GitHub API in your browser, and your light or dark choice stays in it."
+
+[og_alt]
+other = "SUB: accessible Web Components, in pixel art"
+[nf_title]
+other = "Page not found"
+[nf_text]
+other = "The page you were looking for does not exist or has moved."
+
+[schema_subcategory]
+other = "Accessible Web Components library"
+[schema_keywords]
+other = "Web Components, custom elements, accessibility, a11y, WCAG 2.2, WAI-ARIA, design system, design tokens, Lit, React, Vue, Angular, Svelte, Solid, Preact, dark mode"
+[llms_frameworks]
+other = "Frameworks"
+[llms_components]
+other = "Components"
+[llms_docs]
+other = "Documentation"
+[llms_playground]
+other = "Every component live, with its tokens, its accessibility audit and its code for each framework"
+[llms_contract]
+other = "Component contract (custom-elements.json)"

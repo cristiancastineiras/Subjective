@@ -1,0 +1,77 @@
+{{ define "main" }}
+{{- $es := cond (eq site.Language.Lang "es") hugo.Data.catalog_es dict }}
+{{- $pg := site.Params.playground }}
+{{- $groups := hugo.Data.catalog.groups }}
+<div class="wrap doc">
+  {{ partial "px-scatter.html" (dict "seed" 41 "count" 30 "w" 36 "h" 12 "prefix" "pxp" "n" 8 "class" "doc-px") }}
+  <header class="doc-head">
+    {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ replace (.Params.heading | default .Title) "{n}" (string hugo.Data.catalog.numbers.components) }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  <div class="doc-body">
+    <aside class="toc">
+      <sub-anchor label="{{ i18n "catalog_groups" }}">
+        {{- with hugo.Data.catalog.examples }}
+        <a href="#group-examples">{{ i18n "group_examples" }}</a>
+        {{- end }}
+        {{- range $groups }}
+        <a href="#group-{{ .key }}">{{ i18n (printf "group_%s" .key) }}</a>
+        {{- end }}
+      </sub-anchor>
+    </aside>
+    <div class="catalog">
+      <div class="prose">{{ .Content }}</div>
+      {{- with hugo.Data.catalog.examples }}
+      <section class="cat-group" id="group-examples" aria-labelledby="group-examples-title">
+        <h2 id="group-examples-title">{{ i18n "group_examples" }} <span class="group-count">{{ len . }}</span></h2>
+        <p class="cat-lead">{{ i18n "examples_lead" }}</p>
+        <ul class="cat-list">
+          {{- range . }}
+          {{- $tr := index $es .id }}
+          {{- $id := .id }}
+          {{- $title := $tr.title | default .title }}
+          <li class="cat-item" id="{{ .id }}">
+            <h3>{{ $title }}</h3>
+            <p>{{ $tr.description | default .description }}</p>
+            {{- with $pg }}
+            <a class="link-arrow cat-link" href="{{ . | relURL }}?c={{ $id }}">{{ i18n "ex_open" }}<span class="sr">: {{ $title }}</span> <sub-icon name="arrow_forward"></sub-icon></a>
+            {{- end }}
+          </li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+      {{- range $groups }}
+      <section class="cat-group" id="group-{{ .key }}" aria-labelledby="group-{{ .key }}-title">
+        <h2 id="group-{{ .key }}-title">{{ i18n (printf "group_%s" .key) }} <span class="group-count">{{ len .items }}</span></h2>
+        <ul class="cat-list">
+          {{- range .items }}
+          {{- $tr := index $es .id }}
+          {{- $id := .id }}
+          {{- $title := $tr.title | default .title }}
+          <li class="cat-item" id="{{ .id }}">
+            <h3>{{ $title }}</h3>
+            <p>{{ $tr.description | default .description }}</p>
+            {{- with .tags }}
+            <p class="cat-tags">{{ range . }}<code>&lt;{{ . }}&gt;</code> {{ end }}</p>
+            {{- end }}
+            {{- if or .pattern .wcag }}
+            <dl class="cat-refs">
+              {{- with .pattern }}<dt>{{ i18n "ref_pattern" }}</dt><dd><a href="{{ .url }}" rel="noopener">{{ .title }}</a></dd>{{ end }}
+              {{- with .wcag }}<dt>WCAG 2.2</dt><dd>{{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ $c.url }}" rel="noopener">{{ $c.sc }}<span class="sr"> {{ $c.title }}</span></a>{{ end }}</dd>{{ end }}
+            </dl>
+            {{- end }}
+            {{- with $pg }}
+            <a class="link-arrow cat-link" href="{{ . | relURL }}?c={{ $id }}">{{ i18n "ex_open" }}<span class="sr">: {{ $title }}</span> <sub-icon name="arrow_forward"></sub-icon></a>
+            {{- end }}
+          </li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </div>
+  </div>
+  <sub-float-button back-top label="{{ i18n "back_top" }}"></sub-float-button>
+</div>
+{{ end }}

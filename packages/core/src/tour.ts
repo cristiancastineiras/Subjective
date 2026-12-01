@@ -152,7 +152,8 @@ export class SubTour extends LitElement {
         inline-size: min(var(--sub-tour-width), calc(100vw - 1rem));
         max-block-size: calc(100dvh - 1rem);
         overflow: auto;
-        border: var(--sub-tour-border-width) solid var(--sub-color-border);
+        border: var(--sub-tour-border-width) solid var(--sub-popup-border-color, var(--sub-color-border));
+        box-shadow: var(--sub-shadow-popup, none);
         border-radius: var(--sub-tour-radius);
         background: var(--sub-color-surface-raised);
         color: var(--sub-color-text);

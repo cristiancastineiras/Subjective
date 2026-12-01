@@ -1,5 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit'
-import { iconPath, renderIcon } from './shared/icons'
+import { iconPath, iconsLoaded, loadIcons, renderIcon } from './shared/icons'
 import { baseStyles, focusStyles, iconStyles } from './shared/styles'
 import { define, warn } from './shared/utils'
 import { defineTooltip } from './tooltip'
@@ -148,9 +148,18 @@ export class SubIconButton extends LitElement {
         aria-pressed=${this.toggle ? String(this.pressed) : nothing}
         ?disabled=${this.disabled}
       >
-        ${this.icon && iconPath(this.icon) ? renderIcon(this.icon) : html`<slot @slotchange=${this.#hideSlottedIcons}></slot>`}
+        ${this.icon && iconPath(this.icon)
+          ? renderIcon(this.icon)
+          : this.icon && !iconsLoaded()
+            ? html`<span class="icon" aria-hidden="true"></span>`
+            : html`<slot @slotchange=${this.#hideSlottedIcons}></slot>`}
       </button>
       ${this.disabled ? nothing : html`<sub-tooltip for="btn" decorative>${tip}</sub-tooltip>`}`
+  }
+
+  protected override willUpdate(): void {
+    // named icons come from a chunk loaded on demand: keep the icon's size until it arrives, then draw it
+    if (this.icon && !iconsLoaded()) void loadIcons().then(() => this.requestUpdate())
   }
 
   override connectedCallback(): void {

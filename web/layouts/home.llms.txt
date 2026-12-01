@@ -1,0 +1,54 @@
+{{- /* llms.txt (https://llmstxt.org): the project summary in Markdown for AI assistants. It comes from the same
+       content as the home page and the catalogue, so nobody maintains it by hand. */ -}}
+{{- $p := .Params -}}
+{{- $repo := printf "https://github.com/%s" site.Params.repo -}}
+{{- $es := cond (eq site.Language.Lang "es") hugo.Data.catalog_es dict -}}
+# SUB
+
+> {{ .Description }}
+
+{{ $p.hero.lead | plainify }}
+
+## {{ $p.how.title }}
+{{ range $i, $step := $p.how.steps }}
+{{ add $i 1 }}. **{{ $step.title }}**: {{ cond (and site.Params.npm $step.textNpm) $step.textNpm $step.text }}
+{{- end }}
+
+## {{ $p.features.title }}
+{{ range $p.features.items }}
+- **{{ .title }}**: {{ .text }}
+{{- end }}
+
+## {{ i18n "llms_frameworks" }}
+{{ range hugo.Data.frameworks }}
+- {{ .label }}{{ with .package }}: `{{ . }}`{{ else }}: `@sub/core` + `@sub/tokens`{{ end }}
+{{- end }}
+
+## {{ i18n "llms_components" }}
+{{ range hugo.Data.catalog.groups }}
+### {{ i18n (printf "group_%s" .key) }}
+{{ range .items }}
+{{- $tr := index $es .id }}
+- **{{ $tr.title | default .title }}**{{ with .tags }} ({{ range $i, $t := . }}{{ if $i }}, {{ end }}`{{ $t }}`{{ end }}){{ end }}: {{ $tr.description | default .description }}
+{{- end }}
+{{ end }}
+## {{ $p.faq.title }}
+{{ range $p.faq.items }}
+### {{ .q }}
+
+{{ cond (and site.Params.npm .aNpm) .aNpm .a }}
+{{ end }}
+## {{ i18n "llms_docs" }}
+
+{{ with site.GetPage "start" }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{ end -}}
+{{ with site.GetPage "guide" }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{ end -}}
+{{ with site.GetPage "components" }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{ end -}}
+{{ with site.Params.playground }}- [{{ i18n "nav_playground" }}]({{ . | absURL }}): {{ i18n "llms_playground" }}
+{{ end -}}
+- [README](https://raw.githubusercontent.com/{{ site.Params.repo }}/main/README.md)
+{{ with resources.Get "sub/custom-elements.json" }}- [{{ i18n "llms_contract" }}]({{ .Permalink }})
+{{ end -}}
+- [{{ i18n "footer_source" }}]({{ $repo }})

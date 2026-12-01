@@ -1,0 +1,277 @@
+[skip]
+other = "Saltar al contenido"
+[brand_label]
+other = "SUB Web Components, página de inicio"
+[brand_sub]
+other = "Web Components"
+
+[nav_main]
+other = "Principal"
+[nav_menu]
+other = "Menú"
+[nav_features]
+other = "Funciones"
+[nav_playground]
+other = "Playground"
+[nav_faq]
+other = "Preguntas"
+[nav_language]
+other = "Idioma"
+[nav_start]
+other = "Empezar"
+[github]
+other = "SUB en GitHub"
+[theme_dark]
+other = "Tema oscuro"
+[theme_dark_on]
+other = "Tema oscuro activado"
+[theme_dark_off]
+other = "Tema oscuro desactivado"
+[new_tab]
+other = "(se abre en una pestaña nueva)"
+
+[btn_start]
+other = "Empezar"
+[btn_playground]
+other = "Abrir el playground"
+[btn_copy_code]
+other = "Copiar código"
+[btn_copied]
+other = "Copiado al portapapeles"
+[btn_back_home]
+other = "Volver al inicio"
+[how_more]
+other = "Cada paso, en detalle"
+[switch_on]
+other = "Sí"
+[switch_off]
+other = "No"
+[feature_more]
+other = "En la guía"
+[catalog_all]
+other = "El catálogo completo, con lo que hace cada uno"
+[catalog_groups]
+other = "Grupos"
+[on_this_page]
+other = "En esta página"
+[back_top]
+other = "Volver arriba"
+[breadcrumb_home]
+other = "Inicio"
+
+[install_clone_file]
+other = "Una vez: descarga SUB y compílalo"
+[install_app_file]
+other = "En tu app, junto a la carpeta Subjective"
+[install_not_npm_title]
+other = "Aún no está en npm"
+[install_not_npm_text]
+other = "Hasta que se publiquen los paquetes, tu app enlaza los que has compilado. Con Vite, deja que el servidor de desarrollo lea esa carpeta: `server: { fs: { allow: ['..'] } }`."
+
+[fw_logos]
+other = "HTML y seis frameworks"
+[fw_tabs]
+other = "El mismo ejemplo en cada framework"
+[fw_add]
+other = "Añádelo:"
+
+[demo_label]
+other = "Demo en vivo: componentes de SUB, tematizados y auditados en tu navegador"
+[demo_title]
+other = "Tema: {theme}"
+[demo_preset_raw]
+other = "Crudo"
+[demo_preset_ocean]
+other = "Océano"
+[demo_preset_minimal]
+other = "Minimal"
+[demo_heading]
+other = "Proyecto nuevo"
+[demo_name]
+other = "Nombre del proyecto"
+[demo_name_value]
+other = "Tienda píxel"
+[demo_framework]
+other = "Framework"
+[demo_density]
+other = "Densidad compacta"
+[demo_create]
+other = "Crear proyecto"
+[demo_reset]
+other = "Reiniciar"
+[demo_done]
+other = "«{project}» está listo, con {framework}. (Es una demo: no se ha creado nada)."
+[demo_theme]
+other = "Tema predefinido"
+[demo_ok]
+other = "WCAG 2.2 AA"
+[demo_ko]
+other = "Revísalo"
+[demo_pass]
+other = "Puntuación de audit() {score}/100 · pasan {passed} comprobaciones automáticas"
+[demo_fail]
+other = "Puntuación de audit() {score}/100 · fallan {failed} comprobaciones"
+[demo_review]
+other = "a revisar: {checks}"
+[demo_wait]
+other = "audit() mide esta demo cuando la página queda libre"
+
+[numbers_title]
+other = "SUB en cifras, leídas de su código"
+[numbers_components]
+other = "componentes, cada uno con su página en el playground"
+[numbers_elements]
+other = "custom elements en el contrato"
+[numbers_frameworks]
+other = "formas de escribirlos: HTML y seis frameworks"
+[numbers_target]
+other = "tamaño de objetivo por defecto (WCAG 2.5.5 AAA)"
+[numbers_note]
+other = "Contadas a partir de las páginas del playground y de packages/core/custom-elements.json cada vez que se genera la web."
+
+[ex_density]
+other = "Densidad"
+[ex_density_comfortable]
+other = "Cómoda"
+[ex_density_compact]
+other = "Compacta"
+[ex_open]
+other = "Abrir en el playground"
+[ex_email]
+other = "Correo electrónico"
+[ex_email_hint]
+other = "Solo lo usamos para enviarte las notas de versión."
+[ex_framework]
+other = "Framework"
+[ex_framework_placeholder]
+other = "Elige uno"
+[ex_notes]
+other = "Enviadme las notas de versión"
+[ex_submit]
+other = "Apuntarme"
+[ex_clear]
+other = "Vaciar"
+[ex_sent_title]
+other = "Te has apuntado"
+[ex_sent_text]
+other = "Es una demo: nada ha salido de tu navegador."
+[ex_alert_title]
+other = "Tu prueba acaba en 3 días"
+[ex_alert_text]
+other = "Añade un método de pago para conservar tus proyectos."
+[ex_badge_paid]
+other = "Pagada"
+[ex_badge_pending]
+other = "Pendiente"
+[ex_badge_overdue]
+other = "Vencida"
+[ex_badge_new]
+other = "Nueva"
+[ex_badge_draft]
+other = "Borrador"
+[ex_progress]
+other = "Subiendo informe.pdf"
+[ex_date]
+other = "Fecha de inicio"
+[ex_date_hint]
+other = "Escríbela o elígela en el calendario."
+[ex_modal_trigger]
+other = "Editar perfil"
+[ex_modal_title]
+other = "Editar perfil"
+[ex_modal_text]
+other = "Los cambios se guardan en tu perfil público."
+[ex_modal_field]
+other = "Nombre visible"
+[ex_modal_cancel]
+other = "Cancelar"
+[ex_modal_save]
+other = "Guardar cambios"
+[ex_settings]
+other = "Ajustes"
+[ex_notifications]
+other = "Notificaciones"
+[ex_tabs]
+other = "Ajustes del plan"
+[ex_tab_rate]
+other = "Valoración"
+[ex_tab_seats]
+other = "Puestos"
+[ex_tab_security]
+other = "Seguridad"
+[ex_rate]
+other = "¿Cuánto te gusta?"
+[ex_slider]
+other = "Puestos"
+[ex_switch]
+other = "Inicio de sesión único"
+
+[group_examples]
+other = "Ejemplos"
+[examples_lead]
+other = "Pantallas completas hechas solo con componentes de SUB, en el playground: abre una, cambia al estilo Minimal o a oscuro y lee la auditoría."
+[ref_pattern]
+other = "Patrón"
+[group_actions]
+other = "Acciones"
+[group_forms]
+other = "Formularios"
+[group_navigation]
+other = "Navegación"
+[group_disclosure]
+other = "Despliegues y capas"
+[group_feedback]
+other = "Respuesta"
+[group_data]
+other = "Datos"
+[group_content]
+other = "Contenido"
+[group_layout]
+other = "Maquetación"
+[group_patterns]
+other = "Patrones"
+[group_utilities]
+other = "Utilidades"
+
+[footer_tagline]
+other = "Web Components accesibles por defecto, y que lo miden."
+[footer_docs]
+other = "Documentación"
+[footer_project]
+other = "Proyecto"
+[footer_source]
+other = "Código fuente"
+[footer_frameworks_doc]
+other = "Estudio de integración con frameworks"
+[footer_issues]
+other = "Avisar de un fallo"
+[footer_support]
+other = "Apoya el proyecto"
+[footer_legal]
+other = "SUB es un proyecto independiente. React, Vue, Angular, Svelte, Solid y Preact son marcas de sus propietarios; sus logos, redibujados en píxeles, solo indican que SUB funciona con ellos. Iconos: Material Symbols de Google (licencia Apache 2.0). Fuentes: Atkinson Hyperlegible Next y Mono del Braille Institute (SIL Open Font License)."
+[footer_analytics]
+other = "Esta web usa <a href=\"https://www.goatcounter.com/\" rel=\"noopener\">GoatCounter</a> para estadísticas de visitas anónimas: sin cookies ni datos personales. El contador de estrellas se lee de la API de GitHub desde tu navegador."
+[footer_no_analytics]
+other = "Sin cookies ni analítica. El contador de estrellas se lee de la API de GitHub desde tu navegador, y tu elección de tema claro u oscuro se queda en él."
+
+[og_alt]
+other = "SUB: Web Components accesibles, en pixel art"
+[nf_title]
+other = "Página no encontrada"
+[nf_text]
+other = "La página que buscas no existe o se ha movido."
+
+[schema_subcategory]
+other = "Biblioteca de Web Components accesibles"
+[schema_keywords]
+other = "Web Components, custom elements, accesibilidad, a11y, WCAG 2.2, WAI-ARIA, sistema de diseño, design tokens, Lit, React, Vue, Angular, Svelte, Solid, Preact, modo oscuro"
+[llms_frameworks]
+other = "Frameworks"
+[llms_components]
+other = "Componentes"
+[llms_docs]
+other = "Documentación"
+[llms_playground]
+other = "Cada componente en vivo, con sus tokens, su auditoría de accesibilidad y su código para cada framework"
+[llms_contract]
+other = "Contrato de los componentes (custom-elements.json)"

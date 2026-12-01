@@ -1,0 +1,85 @@
+# Publishes the website (web/, Hugo) with the playground under /playground/ to GitHub Pages, on every push to main
+# that touches them. Before the first run: repository Settings → Pages → Source: "GitHub Actions".
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - web/**
+      - packages/**
+      - playground/**
+      - scripts/**
+      - pnpm-lock.yaml
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits instead of cancelling one halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # enableGitInfo: each page's date is its last commit, so the whole history is needed
+          fetch-depth: 0
+
+      # pnpm's version comes from "packageManager" in package.json
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      # strict-dep-builds=false: the dependencies whose build scripts are not approved keep them skipped (as on a
+      # developer's machine) instead of failing the install
+      - run: pnpm install --frozen-lockfile --config.strict-dep-builds=false
+
+      # tokens, core (dist + custom-elements.json), framework packages
+      - run: pnpm build
+
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.169.0'
+          extended: true
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build the website
+        run: |
+          pnpm --filter @sub/web build:sub
+          cd web && hugo --gc --minify --cleanDestinationDir --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Add the playground under /playground/
+        run: pnpm --filter @sub/playground exec vite build --base ./ --outDir ../web/public/playground --emptyOutDir
+
+      - name: Test the website
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright test -c web/playwright.config.ts
+        env:
+          CI: true
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: web/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,25 @@
+{{ define "main" }}
+<div class="wrap doc">
+  {{ partial "px-scatter.html" (dict "seed" 41 "count" 30 "w" 36 "h" 12 "prefix" "pxp" "n" 8 "class" "doc-px") }}
+  <header class="doc-head">
+    {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Params.heading | default .Title }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  </header>
+  <div class="doc-body">
+    {{- /* "On this page": the h2 of the page, from Hugo's table of contents, as <sub-anchor> links. */}}
+    {{- $links := findRE `<a href="#[^"]+">.*?</a>` .TableOfContents }}
+    {{- if $links }}
+    <aside class="toc">
+      <sub-anchor label="{{ i18n "on_this_page" }}">
+        {{ delimit $links "" | safeHTML }}
+      </sub-anchor>
+    </aside>
+    {{- end }}
+    <article class="prose">
+      {{ .Content }}
+    </article>
+  </div>
+  <sub-float-button back-top label="{{ i18n "back_top" }}"></sub-float-button>
+</div>
+{{ end }}

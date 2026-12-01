@@ -9,6 +9,17 @@ let counter = 0
 /** Unique id, only needed when one element must reference another across the light DOM. */
 export const uid = (prefix = 'sub'): string => `${prefix}-${++counter}`
 
+/**
+ * `@slotchange` handler: mirrors whether a named slot has content as `has-<name>` on its host, so the CSS can drop
+ * empty parts with `:host(:not([has-actions])) .actions`. (`:has(::slotted(*))` would read better but is not valid
+ * CSS: `:has()` takes no pseudo-elements, so the whole rule is dropped and empty parts keep their gaps and borders.)
+ */
+export function markSlotted(event: Event): void {
+  const slot = event.target as HTMLSlotElement
+  const host = (slot.getRootNode() as ShadowRoot).host
+  host?.toggleAttribute(`has-${slot.name || 'default'}`, slot.assignedNodes({ flatten: true }).some((n) => n.nodeType === Node.ELEMENT_NODE || Boolean(n.textContent?.trim())))
+}
+
 /** Register a custom element once (safe to call from several `defineX`). */
 export function define(tag: string, ctor: CustomElementConstructor): void {
   if (!customElements.get(tag)) customElements.define(tag, ctor)

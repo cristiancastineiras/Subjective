@@ -1,0 +1,189 @@
+# The same small example (a plan picker and a save button) in each way of writing SUB, for the "every framework"
+# tabs. Each one follows its framework's example app in examples/<framework>, which the conformance suite tests.
+# `package` is what you install besides @sub/core and @sub/tokens.
+- id: html
+  label: HTML
+  package: ""
+  blocks:
+    - file: main.js
+      lang: js
+      code: |
+        import '@sub/tokens/fonts.css'
+        import '@sub/tokens/theme.css'
+        import { defineButton } from '@sub/core/button'
+        import { defineSelect } from '@sub/core/select'
+
+        defineButton()
+        defineSelect()
+    - file: index.html
+      lang: html
+      code: |
+        <sub-select label="Plan" name="plan" value="free">
+          <sub-option value="free">Free</sub-option>
+          <sub-option value="pro">Pro</sub-option>
+        </sub-select>
+        <sub-button>Save changes</sub-button>
+
+- id: react
+  label: React
+  package: "@sub/react"
+  blocks:
+    - file: Plan.tsx
+      lang: tsx
+      code: |
+        import '@sub/tokens/theme.css'
+        import { useState } from 'react'
+        import { SubButton, SubOption, SubSelect } from '@sub/react'
+
+        export function Plan() {
+          const [plan, setPlan] = useState('free')
+          const save = () => console.log(plan)
+          return (
+            <>
+              <SubSelect label="Plan" value={plan} onSubSelect={(e) => setPlan(e.detail.value)}>
+                <SubOption value="free">Free</SubOption>
+                <SubOption value="pro">Pro</SubOption>
+              </SubSelect>
+              <SubButton onClick={save}>Save changes</SubButton>
+            </>
+          )
+        }
+
+- id: vue
+  label: Vue
+  package: "@sub/vue"
+  blocks:
+    - file: Plan.vue
+      lang: vue
+      code: |
+        <script setup lang="ts">
+        import '@sub/tokens/theme.css'
+        import { ref } from 'vue'
+        import { SubButton, SubOption, SubSelect } from '@sub/vue'
+
+        const plan = ref('free')
+        const save = () => console.log(plan.value)
+        </script>
+
+        <template>
+          <SubSelect v-model="plan" label="Plan">
+            <SubOption value="free">Free</SubOption>
+            <SubOption value="pro">Pro</SubOption>
+          </SubSelect>
+          <SubButton @click="save">Save changes</SubButton>
+        </template>
+
+- id: angular
+  label: Angular
+  package: "@sub/angular"
+  blocks:
+    - file: plan.component.ts
+      lang: ts
+      code: |
+        // angular.json: "styles": ["@sub/tokens/theme.css"]
+        import { CUSTOM_ELEMENTS_SCHEMA, Component } from '@angular/core'
+        import { FormsModule } from '@angular/forms'
+        import { SUB } from '@sub/angular'
+
+        @Component({
+          selector: 'app-plan',
+          imports: [SUB, FormsModule],
+          schemas: [CUSTOM_ELEMENTS_SCHEMA],
+          template: `
+            <sub-select label="Plan" [(ngModel)]="plan">
+              <sub-option value="free">Free</sub-option>
+              <sub-option value="pro">Pro</sub-option>
+            </sub-select>
+            <sub-button (click)="save()">Save changes</sub-button>
+          `,
+        })
+        export class PlanComponent {
+          plan = 'free'
+          save() {
+            console.log(this.plan)
+          }
+        }
+
+- id: svelte
+  label: Svelte
+  package: "@sub/svelte"
+  blocks:
+    - file: main.ts
+      lang: ts
+      code: |
+        import '@sub/tokens/theme.css'
+        import { registerAll } from '@sub/svelte'
+
+        registerAll()
+    - file: Plan.svelte
+      lang: svelte
+      code: |
+        <script lang="ts">
+          let plan = $state('free')
+          const save = () => console.log(plan)
+        </script>
+
+        <sub-select label="Plan" value={plan} onsub-select={(e) => (plan = e.detail.value)}>
+          <sub-option value="free">Free</sub-option>
+          <sub-option value="pro">Pro</sub-option>
+        </sub-select>
+        <sub-button onclick={save}>Save changes</sub-button>
+
+- id: solid
+  label: Solid
+  package: "@sub/solid"
+  blocks:
+    - file: main.tsx
+      lang: tsx
+      code: |
+        import '@sub/tokens/theme.css'
+        import { registerAll } from '@sub/solid'
+
+        registerAll()
+    - file: Plan.tsx
+      lang: tsx
+      code: |
+        import { createSignal } from 'solid-js'
+
+        export function Plan() {
+          const [plan, setPlan] = createSignal('free')
+          const pick = (e: Event) => setPlan((e.currentTarget as HTMLElement & { value: string }).value)
+          return (
+            <>
+              <sub-select label="Plan" prop:value={plan()} on:change={pick}>
+                <sub-option value="free">Free</sub-option>
+                <sub-option value="pro">Pro</sub-option>
+              </sub-select>
+              <sub-button on:click={() => console.log(plan())}>Save changes</sub-button>
+            </>
+          )
+        }
+
+- id: preact
+  label: Preact
+  package: "@sub/preact"
+  blocks:
+    - file: main.tsx
+      lang: tsx
+      code: |
+        import '@sub/tokens/theme.css'
+        import { registerAll } from '@sub/preact'
+
+        registerAll()
+    - file: Plan.tsx
+      lang: tsx
+      code: |
+        import { useState } from 'preact/hooks'
+
+        export function Plan() {
+          const [plan, setPlan] = useState('free')
+          return (
+            <>
+              <sub-select label="Plan" value={plan} onsub-select={(e) => setPlan(e.detail.value)}>
+                <sub-option value="free">Free</sub-option>
+                <sub-option value="pro">Pro</sub-option>
+              </sub-select>
+              <sub-button onClick={() => console.log(plan)}>Save changes</sub-button>
+            </>
+          )
+        }

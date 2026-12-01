@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-labelledby="svelte-title">
+  <title id="svelte-title">Svelte</title>
+  <defs>
+    <pattern id="tile-relief" width="2" height="2" patternUnits="userSpaceOnUse">
+      <g transform="scale(.125)">
+        <rect width="12" height="12" x="2" y="2" fill="#000" opacity=".08"/>
+        <rect width="6" height="6" x="2" y="2" fill="#000" opacity=".08"/>
+      </g>
+    </pattern>
+    <linearGradient id="svelte-body" x1="4" y1="0" x2="28" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff6a33"/><stop offset="1" stop-color="#e83600"/></linearGradient>
+    <clipPath id="svelte-outline" clipPathUnits="userSpaceOnUse">
+      <path clip-rule="evenodd" d="M20 0L23.2 0Q24 0 24 0.8L24 2L25.2 2Q26 2 26 2.8L26 4L27.2 4Q28 4 28 4.8L28 6L29.2 6Q30 6 30 6.8L30 11.2Q30 12 29.2 12L28 12L28 23.2Q28 24 27.2 24L26 24L26 25.2Q26 26 25.2 26L24 26L24 27.2Q24 28 23.2 28L20 28L20 29.2Q20 30 19.2 30L16 30L16 31.2Q16 32 15.2 32L8.8 32Q8 32 8 31.2L8 30L6.8 30Q6 30 6 29.2L6 28L4.8 28Q4 28 4 27.2L4 26L2.8 26Q2 26 2 25.2L2 20.8Q2 20 2.8 20L4 20L4 8.8Q4 8 4.8 8L6 8L6 6.8Q6 6 6.8 6L8 6L8 4.8Q8 4 8.8 4L12 4L12 2.8Q12 2 12.8 2L16 2L16 0.8Q16 0 16.8 0Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#svelte-outline)">
+    <path d="M16 0h8v2h-8zM12 2h14v2h-14zM8 4h8v2h-8zM24 4h4v2h-4zM6 6h6v2h-6zM26 6h4v2h-4zM4 8h6v2h-6zM16 8h6v2h-6zM26 8h4v2h-4zM4 10h4v2h-4zM14 10h16v2h-16zM4 12h4v2h-4zM12 12h16v2h-16zM4 14h4v2h-4zM22 14h6v2h-6zM4 16h6v2h-6zM24 16h4v2h-4zM4 18h16v2h-16zM26 18h2v2h-2zM2 20h20v2h-20zM26 20h2v2h-2zM2 22h4v2h-4zM10 22h10v2h-10zM24 22h4v2h-4zM2 24h4v2h-4zM22 24h4v2h-4zM4 26h4v2h-4zM20 26h4v2h-4zM6 28h14v2h-14zM8 30h8v2h-8z" fill="url(#svelte-body)"/>
+    <path d="M16 0h8v2h-8zM12 2h14v2h-14zM8 4h8v2h-8zM24 4h4v2h-4zM6 6h6v2h-6zM26 6h4v2h-4zM4 8h6v2h-6zM16 8h6v2h-6zM26 8h4v2h-4zM4 10h4v2h-4zM14 10h16v2h-16zM4 12h4v2h-4zM12 12h16v2h-16zM4 14h4v2h-4zM22 14h6v2h-6zM4 16h6v2h-6zM24 16h4v2h-4zM4 18h16v2h-16zM26 18h2v2h-2zM2 20h20v2h-20zM26 20h2v2h-2zM2 22h4v2h-4zM10 22h10v2h-10zM24 22h4v2h-4zM2 24h4v2h-4zM22 24h4v2h-4zM4 26h4v2h-4zM20 26h4v2h-4zM6 28h14v2h-14zM8 30h8v2h-8z" fill="url(#tile-relief)"/>
+    <path d="M16 4h8v2h-8zM12 6h14v2h-14zM10 8h6v2h-6zM22 8h4v2h-4zM8 10h6v2h-6zM8 12h4v2h-4zM8 14h14v2h-14zM10 16h14v2h-14zM20 18h6v2h-6zM22 20h4v2h-4zM6 22h4v2h-4zM20 22h4v2h-4zM6 24h16v2h-16zM8 26h12v2h-12z" fill="#FFFFFF"/>
+    <path d="M16 4h8v2h-8zM12 6h14v2h-14zM10 8h6v2h-6zM22 8h4v2h-4zM8 10h6v2h-6zM8 12h4v2h-4zM8 14h14v2h-14zM10 16h14v2h-14zM20 18h6v2h-6zM22 20h4v2h-4zM6 22h4v2h-4zM20 22h4v2h-4zM6 24h16v2h-16zM8 26h12v2h-12z" fill="url(#tile-relief)"/>
+  </g>
+</svg>

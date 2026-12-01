@@ -1,0 +1,65 @@
+// Spanish for the strings the components on this site can show (see packages/core/src/shared/messages.ts).
+// The rest stay in English: these pages never show them.
+const lower = (s) => s.toLowerCase()
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
+
+/** @type {Partial<import('@sub/core').Messages>} */
+export const messagesEs = {
+  valueMissing: (c) =>
+    c.kind === 'check' ? `Marca «${c.label}» para continuar` : c.kind === 'choice' ? `Elige una opción en «${c.label}»` : `Rellena «${c.label}»`,
+  typeMismatch: (c) => `Escribe un valor válido en «${c.label}»${c.example ? `; por ejemplo, ${c.example}` : ''}`,
+  patternMismatch: (c) => `Escribe un valor válido en «${c.label}»${c.example ? `; por ejemplo, ${c.example}` : ''}`,
+  badInput: (c) => `Escribe un valor válido en «${c.label}»`,
+  stepMismatch: (c) => `Escribe un valor válido en «${c.label}»`,
+  tooShort: (c) => `«${c.label}» necesita al menos ${plural(c.minLength ?? 0, 'carácter', 'caracteres')}: añade ${(c.minLength ?? 0) - (c.length ?? 0)} más`,
+  tooLong: (c) => `«${c.label}» admite como mucho ${plural(c.maxLength ?? 0, 'carácter', 'caracteres')}: quita ${(c.length ?? 0) - (c.maxLength ?? 0)}`,
+  rangeUnderflow: (c) => (c.max ? `«${c.label}» debe estar entre ${c.min} y ${c.max}` : `«${c.label}» debe ser ${c.min} o más`),
+  rangeOverflow: (c) => (c.min ? `«${c.label}» debe estar entre ${c.min} y ${c.max}` : `«${c.label}» debe ser ${c.max} o menos`),
+
+  optional: 'opcional',
+  showPassword: 'Mostrar contraseña',
+  characterCount: (n, max) => `${n} de ${max} caracteres`,
+
+  close: 'Cerrar',
+  navigationMenu: 'Menú',
+  loading: 'Cargando',
+  cancel: 'Cancelar',
+  expandAll: 'Desplegar todo',
+  collapseAll: 'Plegar todo',
+  errorsToFix: (n) => `Corrige ${n} errores para continuar`,
+  breadcrumb: 'Ruta de navegación',
+  pagination: 'Paginación',
+  previous: 'Anterior',
+  next: 'Siguiente',
+  pageOf: (page, total) => `Página ${page} de ${total}`,
+  stepOf: (step, total) => `Paso ${step} de ${total}`,
+  opensInNewTab: '(se abre en una pestaña nueva)',
+  showMore: 'Mostrar más',
+  showLess: 'Mostrar menos',
+  suggestions: (n) => (n === 1 ? '1 sugerencia disponible' : `${n} sugerencias disponibles`),
+  noSuggestions: 'Sin sugerencias',
+  noResults: 'Sin resultados',
+  results: (n) => (n === 1 ? '1 resultado' : `${n} resultados`),
+  search: (label) => `Buscar en ${lower(label)}`,
+  done: 'Hecho',
+  selectedCount: (n) => (n === 1 ? '1 seleccionada' : `${n} seleccionadas`),
+  removeValue: (name) => `Quitar ${name}`,
+  clearSelection: (label) => `Vaciar ${lower(label)}`,
+  removeFilter: (name) => `Quitar filtro: ${name}`,
+  skipToContent: 'Saltar al contenido',
+
+  decrease: (label) => `Reducir ${lower(label)}`,
+  increase: (label) => `Aumentar ${lower(label)}`,
+  choose: 'Elegir',
+  previousMonth: 'Mes anterior',
+  nextMonth: 'Mes siguiente',
+  chooseDate: 'Elegir fecha',
+  today: 'Hoy',
+  dateFormat: 'aaaa-mm-dd',
+  starsOf: (n, count) => `${n} de ${count} estrellas`,
+  clearRating: 'Quitar valoración',
+  scrollToTop: 'Volver arriba',
+  onThisPage: 'En esta página',
+  copy: 'Copiar',
+  copied: 'Copiado al portapapeles',
+}

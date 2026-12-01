@@ -34,6 +34,9 @@ export class SubFlex extends LitElement {
     baseStyles,
     css`
       :host {
+        /* "align" is also a legacy HTML attribute that browsers map to text-align on the element (and so on all its
+           text): keep the alignment the page had, align="end" lays out the items, it does not right-align their text */
+        text-align: inherit;
         display: flex;
         gap: var(--sub-flex-gap);
       }
@@ -120,6 +123,9 @@ export class SubSpace extends LitElement {
     baseStyles,
     css`
       :host {
+        /* "align" is also a legacy HTML attribute that browsers map to text-align on the element (and so on all its
+           text): keep the alignment the page had, align="end" lays out the items, it does not right-align their text */
+        text-align: inherit;
         display: inline-flex;
         flex-wrap: wrap;
         gap: var(--sub-space-gap);

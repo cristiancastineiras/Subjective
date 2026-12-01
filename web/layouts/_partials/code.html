@@ -1,0 +1,9 @@
+{{- /* A code block in a window frame: file name, Copy (main.js copies the code and announces it) and the code,
+       coloured by Hugo (Chroma classes, coloured in main.css for light and dark). Arguments: code, lang, file. */ -}}
+<div class="code" data-code>
+  <div class="code-head">
+    <span class="code-file">{{ with .file }}{{ . }}{{ else }}{{ .lang }}{{ end }}</span>
+    <sub-icon-button class="code-copy" icon="content_copy" label="{{ i18n "btn_copy_code" }}" data-copy-code data-done="{{ i18n "btn_copied" }}"></sub-icon-button>
+  </div>
+  {{ transform.Highlight (strings.TrimRight "\n" .code) (.lang | default "text") "" }}
+</div>

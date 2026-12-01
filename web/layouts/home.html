@@ -1,0 +1,154 @@
+{{ define "main" }}
+{{- $p := .Params }}
+{{- $repo := printf "https://github.com/%s" site.Params.repo }}
+{{- $start := site.GetPage "/start" }}
+{{- $pg := site.Params.playground }}
+
+<section class="hero">
+  {{ partial "px-scatter.html" (dict "seed" 7 "count" 74 "w" 80 "h" 56 "prefix" "pxp" "n" 8 "class" "hero-px") }}
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ $p.hero.eyebrow }}</p>
+      <h1>{{ $p.hero.title | .RenderString }}</h1>
+      <p class="lead">{{ $p.hero.lead | markdownify }}</p>
+      <div class="actions">
+        {{ with $start }}<sub-button href="{{ .RelPermalink }}" data-goatcounter-click="hero-start">{{ i18n "btn_start" }}</sub-button>{{ end }}
+        {{ with $pg }}<sub-button variant="secondary" href="{{ . | relURL }}" data-goatcounter-click="hero-playground">{{ i18n "btn_playground" }}</sub-button>{{ end }}
+      </div>
+      <p class="note">{{ $p.hero.note }}</p>
+    </div>
+    <div class="hero-visual">
+      {{ partial "hero-demo.html" . }}
+      <img class="sprite sprite-hero-a" src="{{ "pixel/sub.svg" | relURL }}" width="64" height="64" alt="">
+      <img class="sprite sprite-hero-b" src="{{ "pixel/a11y.svg" | relURL }}" width="64" height="64" alt="">
+    </div>
+  </div>
+</section>
+
+{{ partial "numbers.html" . }}
+
+<section class="section alt" id="how" aria-labelledby="how-title">
+  <div class="px-edge" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="how-title">{{ $p.how.title }}</h2>
+      <p class="lead">{{ $p.how.lead }}</p>
+    </header>
+    <div class="how-grid">
+      <ol class="steps">
+        {{- range $p.how.steps }}
+        <li>
+          <h3>{{ .title }}</h3>
+          <p>{{ cond (and site.Params.npm .textNpm) .textNpm .text | markdownify }}</p>
+        </li>
+        {{- end }}
+      </ol>
+      <div class="how-code">
+        {{- with index hugo.Data.frameworks 0 }}
+        {{- range .blocks }}
+        {{ partial "code.html" (dict "code" .code "lang" .lang "file" .file) }}
+        {{- end }}
+        {{- end }}
+        {{ with $start }}<p><a class="link-arrow" href="{{ .RelPermalink }}">{{ i18n "how_more" }} <sub-icon name="arrow_forward"></sub-icon></a></p>{{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ partial "showcase.html" . }}
+
+<section class="section alt" id="features" aria-labelledby="features-title">
+  <div class="px-edge" aria-hidden="true"></div>
+  <div class="wrap feat-wrap">
+    {{ partial "px-scatter.html" (dict "seed" 31 "count" 34 "w" 30 "h" 14 "prefix" "pxp" "n" 8 "class" "feat-px") }}
+    <header class="section-head">
+      <h2 id="features-title">{{ $p.features.title }}</h2>
+      <p class="lead">{{ $p.features.lead }}</p>
+    </header>
+    <ul class="feature-grid">
+      {{- range $p.features.items }}
+      {{- $feature := . }}
+      <li class="feature">
+        <sub-card heading="{{ .title }}" level="3">
+          <span slot="cover" class="feature-cover"><span class="feature-icon"><sub-icon name="{{ .icon }}"></sub-icon></span></span>
+          <p>{{ .text | markdownify }}</p>
+          {{- with site.GetPage "/guide" }}
+          <a slot="footer" class="link-arrow" href="{{ .RelPermalink }}{{ $feature.guide }}">{{ i18n "feature_more" }}<span class="sr">: {{ $feature.title }}</span> <sub-icon name="arrow_forward"></sub-icon></a>
+          {{- end }}
+        </sub-card>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="frameworks" aria-labelledby="frameworks-title">
+  <div class="px-edge" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="frameworks-title">{{ $p.frameworks.title }}</h2>
+      <p class="lead">{{ $p.frameworks.lead | markdownify }}</p>
+    </header>
+    {{ partial "frameworks-tabs.html" . }}
+  </div>
+</section>
+
+<section class="section alt" id="catalog" aria-labelledby="catalog-title">
+  <div class="px-edge" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="catalog-title">{{ replace $p.catalog.title "{n}" (string hugo.Data.catalog.numbers.components) }}</h2>
+      <p class="lead">{{ $p.catalog.lead }}</p>
+    </header>
+    {{ partial "catalog-teaser.html" . }}
+    {{ with site.GetPage "/components" }}<p class="center"><a class="link-arrow" href="{{ .RelPermalink }}">{{ i18n "catalog_all" }} <sub-icon name="arrow_forward"></sub-icon></a></p>{{ end }}
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="px-edge" aria-hidden="true"></div>
+  <div class="wrap narrow">
+    <header class="section-head">
+      <h2 id="faq-title">{{ $p.faq.title }}</h2>
+    </header>
+    <sub-accordion class="faq">
+      {{- range $p.faq.items }}
+      <sub-accordion-item heading="{{ .q }}" level="3">
+        <p>{{ cond (and site.Params.npm .aNpm) .aNpm .a | markdownify }}</p>
+      </sub-accordion-item>
+      {{- end }}
+    </sub-accordion>
+  </div>
+</section>
+
+<section class="section star" id="star" aria-labelledby="star-title">
+  <div class="px-edge" aria-hidden="true"></div>
+  {{ partial "px-scatter.html" (dict "seed" 53 "count" 34 "w" 36 "h" 20 "prefix" "pxy" "n" 3 "class" "star-px star-px-l") }}
+  {{ partial "px-scatter.html" (dict "seed" 59 "count" 34 "w" 36 "h" 20 "prefix" "pxy" "n" 3 "class" "star-px star-px-r") }}
+  <div class="wrap narrow center star-body">
+    <img class="sprite star-sprite" src="{{ "pixel/star.svg" | relURL }}" width="112" height="112" alt="">
+    <h2 id="star-title">{{ $p.star.title }}</h2>
+    <p class="lead">{{ $p.star.text }}</p>
+    <div class="actions center-actions">
+      <a class="btn-star" href="{{ $repo }}" rel="noopener" data-goatcounter-click="star-github">{{ partial "icon.html" "star" }}<span>{{ $p.star.button }}</span><span class="star-count" data-stars hidden></span></a>
+    </div>
+    <p class="note">{{ $p.star.note }}</p>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="px-edge" aria-hidden="true"></div>
+  {{ partial "px-scatter.html" (dict "seed" 5 "count" 40 "w" 32 "h" 24 "prefix" "pxl" "n" 3 "class" "cta-px cta-px-l") }}
+  {{ partial "px-scatter.html" (dict "seed" 19 "count" 40 "w" 32 "h" 24 "prefix" "pxl" "n" 3 "class" "cta-px cta-px-r") }}
+  <img class="sprite sprite-cta sprite-cta-l" src="{{ "pixel/sub.svg" | relURL }}" width="96" height="96" alt="">
+  <img class="sprite sprite-cta sprite-cta-r" src="{{ "pixel/a11y.svg" | relURL }}" width="96" height="96" alt="">
+  <div class="wrap center">
+    <h2 id="cta-title">{{ $p.cta.title }}</h2>
+    <p class="lead">{{ $p.cta.text }}</p>
+    <div class="actions center-actions">
+      {{ with $start }}<sub-button href="{{ .RelPermalink }}" data-goatcounter-click="cta-start">{{ i18n "btn_start" }}</sub-button>{{ end }}
+      {{ with $pg }}<sub-button variant="secondary" href="{{ . | relURL }}" data-goatcounter-click="cta-playground">{{ i18n "btn_playground" }}</sub-button>{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

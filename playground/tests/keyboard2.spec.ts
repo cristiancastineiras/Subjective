@@ -145,7 +145,7 @@ test('carousel: real controls, one visible slide, autoplay can be paused', async
 
 test('nav menu: groups are disclosure buttons; the current page is aria-current', async ({ page }) => {
   await open(page, 'nav-menu')
-  await expect(page.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('link', { name: 'Dashboard', exact: true })).toHaveAttribute('aria-current', 'page')
   const group = page.getByRole('button', { name: 'Reports' })
   await group.focus()
   await expect(group).toHaveAttribute('aria-expanded', 'false')

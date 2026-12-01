@@ -1,6 +1,7 @@
 import type { Demo } from './demo'
 import { mountA11y } from './panels/a11y'
 import { mountConfigure } from './panels/configure'
+import { renderWhy } from './panels/why'
 
 /**
  * A component page: the live example, its keyboard table and code on the left, the accessibility
@@ -21,12 +22,13 @@ const $ = <T extends HTMLElement>(id: string) => {
   return el as T
 }
 
-export function mountWorkbench(demo: Demo, options: { compact: boolean }): Workbench {
+export function mountWorkbench(demo: Demo, options: { compact: boolean; style?: string }): Workbench {
   // A brand-new example element: whatever the previous demo attached to it (listeners, inline tokens) goes with the old one
   const preview = document.createElement('div')
   preview.id = 'preview'
   preview.className = 'samples'
   preview.dataset.subDensity = options.compact ? 'compact' : 'comfortable'
+  if (options.style) preview.dataset.subStyle = options.style
   $('preview').replaceWith(preview)
 
   let alive = true
@@ -51,6 +53,8 @@ export function mountWorkbench(demo: Demo, options: { compact: boolean }): Workb
       return row
     }),
   )
+
+  renderWhy($('why-block'), $('why'), demo, preview)
 
   const a11y = mountA11y($('a11y'), preview)
   const cfg = mountConfigure($('configure'), preview, demo, a11y.run)

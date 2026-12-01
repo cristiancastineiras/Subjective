@@ -162,7 +162,8 @@ export const listboxStyles = css`
     margin: 0;
     padding: var(--sub-listbox-padding);
     overflow: hidden;
-    border: var(--sub-listbox-border-width) solid var(--sub-color-border);
+    border: var(--sub-listbox-border-width) solid var(--sub-popup-border-color, var(--sub-color-border));
+    box-shadow: var(--sub-shadow-popup, none);
     border-radius: var(--sub-listbox-radius);
     background: var(--sub-color-surface-raised);
     color: var(--sub-color-text);
@@ -284,7 +285,8 @@ export const listboxStyles = css`
   }
 
   .box {
-    border: var(--sub-field-border-width) solid var(--sub-color-border);
+    border: var(--sub-field-border-width) solid var(--sub-field-border-color, var(--sub-color-border));
+    box-shadow: var(--sub-shadow-control, none);
     border-radius: min(var(--sub-listbox-item-radius), 0.375rem);
     background: var(--sub-color-surface);
     color: var(--sub-color-on-accent);

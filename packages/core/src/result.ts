@@ -1,7 +1,7 @@
 import { LitElement, css, nothing } from 'lit'
 import { html, unsafeStatic } from 'lit/static-html.js'
 import { baseStyles, iconStyles } from './shared/styles'
-import { define } from './shared/utils'
+import { define, markSlotted } from './shared/utils'
 import { iconCheckCircleFill, iconErrorFill, iconInfoFill, iconLock, iconSearchOff, iconWarningFill } from './shared/material-icons'
 
 export type ResultStatus = 'success' | 'info' | 'warning' | 'error' | '403' | '404' | '500'
@@ -89,7 +89,7 @@ export class SubResult extends LitElement {
         justify-content: center;
       }
 
-      .actions:not(:has(::slotted(*))) {
+      :host(:not([has-actions])) .actions {
         display: none;
       }
     `,
@@ -104,7 +104,7 @@ export class SubResult extends LitElement {
       <${tag}>${this.heading}</${tag}>
       ${this.subtitle ? html`<p class="sub">${this.subtitle}</p>` : nothing}
       <slot></slot>
-      <div class="actions"><slot name="actions"></slot></div>
+      <div class="actions"><slot name="actions" @slotchange=${markSlotted}></slot></div>
     </section>`
   }
 }

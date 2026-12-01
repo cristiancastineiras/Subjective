@@ -1,7 +1,7 @@
 import { LitElement, css, html, nothing, type PropertyValues } from 'lit'
 import { messages } from './shared/messages'
 import { baseStyles, focusStyles, iconStyles } from './shared/styles'
-import { define, emit, warn } from './shared/utils'
+import { define, emit, markSlotted, warn } from './shared/utils'
 import { iconClose } from './shared/material-icons'
 
 const supportsClosedBy = typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype
@@ -64,7 +64,8 @@ export class SubDialog extends LitElement {
         inline-size: min(var(--sub-dialog-width), calc(100vw - 2rem));
         max-block-size: calc(100dvh - 2rem);
         padding: 0;
-        border: var(--sub-dialog-border-width) solid var(--sub-color-border);
+        border: var(--sub-dialog-border-width) solid var(--sub-popup-border-color, var(--sub-color-border));
+        box-shadow: var(--sub-shadow-overlay, none);
         border-radius: var(--sub-dialog-radius);
         background: var(--sub-color-surface-raised);
         color: var(--sub-color-text);
@@ -183,7 +184,7 @@ export class SubDialog extends LitElement {
         padding: var(--sub-space-4) var(--sub-dialog-padding) var(--sub-dialog-padding);
       }
 
-      footer:not(:has(::slotted(*))) {
+      :host(:not([has-actions])) footer {
         display: none;
       }
 
@@ -344,7 +345,7 @@ export class SubDialog extends LitElement {
           ${this.description ? html`<p id="desc" class="desc">${this.description}</p>` : nothing}
           <slot></slot>
         </div>
-        <footer><slot name="actions"></slot></footer>
+        <footer><slot name="actions" @slotchange=${markSlotted}></slot></footer>
       </div>
     </dialog>`
   }

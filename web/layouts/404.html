@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="nf">
+  {{ partial "px-scatter.html" (dict "seed" 13 "count" 70 "w" 64 "h" 28 "prefix" "pxp" "n" 8 "class" "nf-px") }}
+  <div class="wrap narrow center nf-body">
+    <div class="nf-sprites" aria-hidden="true">
+      <img class="sprite" src="{{ "pixel/sub.svg" | relURL }}" width="96" height="96" alt="">
+      <img class="sprite" src="{{ "pixel/a11y.svg" | relURL }}" width="96" height="96" alt="">
+    </div>
+    <sub-result status="404" heading="{{ i18n "nf_title" }}" subtitle="{{ i18n "nf_text" }}" level="1">
+      <sub-button slot="actions" href="{{ site.Home.RelPermalink }}">{{ i18n "btn_back_home" }}</sub-button>
+      {{ with site.GetPage "/components" }}<sub-button slot="actions" variant="secondary" href="{{ .RelPermalink }}">{{ .LinkTitle }}</sub-button>{{ end }}
+    </sub-result>
+    <noscript><h1>{{ i18n "nf_title" }}</h1><p class="lead">{{ i18n "nf_text" }}</p><p><a href="{{ site.Home.RelPermalink }}">{{ i18n "btn_back_home" }}</a></p></noscript>
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,20 @@
+{{- /* The same example in plain HTML and in each framework (data/frameworks.yaml), as <sub-tabs>. Without
+       JavaScript every panel shows, one after the other, each with its name (main.css). */ -}}
+<div class="fw">
+  <ul class="fw-logos" aria-label="{{ i18n "fw_logos" }}">
+    {{- range hugo.Data.frameworks }}
+    <li><img src="{{ printf "pixel/%s.svg" .id | relURL }}" width="48" height="48" alt="" loading="lazy"><span>{{ .label }}</span></li>
+    {{- end }}
+  </ul>
+  <sub-tabs class="fw-tabs" label="{{ i18n "fw_tabs" }}">
+    {{- range hugo.Data.frameworks }}
+    {{- $packages := cond (eq .package "") (slice "@sub/core" "@sub/tokens") (slice "@sub/tokens" .package) }}
+    <sub-tab-panel label="{{ .label }}">
+      <p class="fw-install"><span>{{ i18n "fw_add" }}</span> <sub-text code copyable>{{ partial "install-cmd.html" $packages }}</sub-text></p>
+      {{- range .blocks }}
+      {{ partial "code.html" (dict "code" .code "lang" .lang "file" .file) }}
+      {{- end }}
+    </sub-tab-panel>
+    {{- end }}
+  </sub-tabs>
+</div>

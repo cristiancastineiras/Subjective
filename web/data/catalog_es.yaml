@@ -1,0 +1,295 @@
+# Spanish titles and descriptions of the catalogue (web/data/catalog.json is the English, generated from the
+# playground pages). One entry per playground page id. A page missing here shows its English text;
+# `node web/scripts/sync-catalog.mjs` lists the missing ones.
+
+# Actions
+button:
+  title: Botón
+  description: Lanza una acción con un botón nativo. Un principal por vista; secundario y terciario para el resto; peligro nombra su consecuencia.
+button-group:
+  title: Grupo de botones
+  description: Acciones relacionadas con un nombre de grupo. form-actions pone Cancelar a la izquierda y el principal a la derecha en escritorio, y apila con el principal arriba en contenedores estrechos.
+dropdown:
+  title: Desplegable
+  description: Botón de menú para acciones (el Dropdown de SUB). El mismo menú accesible que el botón de menú.
+float-button:
+  title: Botón flotante
+  description: Acción flotante de solo icono. La etiqueta es obligatoria; «volver arriba» lleva el foco al título de la página.
+icon-button:
+  title: Botón de icono
+  description: Acción de solo icono. La etiqueta es obligatoria; es el nombre accesible y el tooltip (300 ms al pasar el ratón, inmediato con el foco). Solo para iconos universales.
+link:
+  title: Enlace
+  description: Navegación. Siempre subrayado, visitado distinto y texto con sentido fuera de contexto. Los enlaces externos dicen que abren otra pestaña.
+menu:
+  title: Botón de menú
+  description: Acciones secundarias poco frecuentes. Nunca pongas aquí la acción principal.
+
+# Forms
+autocomplete:
+  title: Autocompletar
+  description: Combobox ARIA. El cursor se queda en el campo, nada se selecciona solo, una opción solo se confirma con Intro o un clic, y se admite texto libre.
+cascader:
+  title: Selector en cascada
+  description: Elección jerárquica como selects encadenados (país > región > ciudad).
+checkbox:
+  title: Casilla
+  description: Elección no exclusiva. Etiqueta visible a la derecha y toda la fila es el objetivo. Los grupos usan fieldset + legend y pueden añadir «seleccionar todo» con estado indeterminado.
+color-picker:
+  title: Selector de color
+  description: Selector de color nativo con un valor hexadecimal editable y colores predefinidos con nombre.
+date-picker:
+  title: Selector de fecha
+  description: Un campo aaaa-mm-dd que se puede escribir más un calendario emergente; Esc vuelve al campo.
+error-summary:
+  title: Resumen de errores
+  description: Lista cada error con un enlace que lleva el foco a su campo. Úsalo tal cual para la validación del servidor.
+form:
+  title: Formulario
+  description: Envuelve un form nativo. Todos los errores a la vez y en línea, resumen de errores a partir de 3, el foco donde hay que empezar y sin las burbujas del navegador.
+input:
+  title: Campo de texto
+  description: Campo con etiqueta visible, texto de ayuda y errores amables al salir. Usa el tipo más específico; los tokens de autocomplete ayudan a autorrellenar.
+input-number:
+  title: Campo numérico
+  description: Spinbutton para cantidades reales. Campo numérico nativo con botones +/- etiquetados.
+mentions:
+  title: Menciones
+  description: Un área de texto que sugiere personas al escribir @. El cursor se queda en el texto; la lista es un panel en la capa superior junto al cursor.
+radio-group:
+  title: Grupo de opciones
+  description: Exactamente una opción entre 2 y 6. Radios nativos en un fieldset; Tab entra en el grupo y las flechas se mueven. Una opción desactivada explica por qué.
+rate:
+  title: Valoración
+  description: Un grupo de radios en forma de estrellas, cada una nombrada «3 de 5 estrellas»; en solo lectura es una imagen con texto.
+segmented:
+  title: Segmentado
+  description: Una elección dibujada como una tira (Día / Semana / Mes). Radios nativos; las flechas mueven y seleccionan.
+select:
+  title: Select
+  description: Un select hecho con piezas propias (no el nativo), así el campo y el panel comparten aspecto y tokens. Simple, múltiple, con búsqueda y agrupado; en el móvil, una hoja a pantalla completa.
+slider:
+  title: Deslizador
+  description: Range nativo. Las flechas ajustan, Inicio/Fin saltan a los extremos y el valor siempre se muestra como texto.
+stepper:
+  title: Pasos
+  description: Avance por un formulario de varios pasos «Paso 2 de 3, Perfil». El total nunca se oculta; el avance es texto + marca + posición.
+switch:
+  title: Interruptor
+  description: Ajuste persistente que se aplica al momento. La etiqueta nombra el ajuste, nunca el estado; el estado es posición + texto, no solo color.
+textarea:
+  title: Área de texto
+  description: Texto de varias líneas con la misma etiqueta, ayuda, error y contador en vivo que el campo de texto.
+time-picker:
+  title: Selector de hora
+  description: Campo de hora nativo con la misma etiqueta, ayuda y errores que el campo de texto.
+transfer:
+  title: Transferencia
+  description: Mueve elementos entre dos listas con casillas nativas y botones reales; cada movimiento se anuncia.
+tree-select:
+  title: Select en árbol
+  description: Un campo que abre un árbol (regiones > países > ciudades). Simple o múltiple, con búsqueda, solo hojas; en el móvil, una hoja a pantalla completa.
+upload:
+  title: Subida de archivos
+  description: Un input de archivo real detrás de un botón etiquetado; arrastrar y soltar es solo un extra. Los problemas se escriben y se anuncian.
+
+# Navigation
+anchor:
+  title: Ancla
+  description: «En esta página» marca la sección actual y al saltar también lleva el foco al título.
+breadcrumbs:
+  title: Migas de pan
+  description: Ruta para jerarquías de 3 niveles o más. El último es la página actual. En contenedores estrechos solo se ve el nivel superior.
+load-more:
+  title: Cargar más
+  description: Para galerías y listas filtradas. Dice cuánto hay cargado y cuánto falta, mantiene el foco en el botón y avisa cuando ya está todo.
+nav-menu:
+  title: Menú de navegación
+  description: Navegación del sitio con grupos (patrón disclosure, no el rol menu de ARIA).
+pagination:
+  title: Paginación
+  description: Para contenido estructurado con un objetivo. Siempre dice dónde estás, «Página 3 de 24». Compacta en contenedores estrechos.
+skip-link:
+  title: Enlace de salto
+  description: Primer elemento enfocable de la página. Oculto hasta recibir el foco; luego salta al contenido principal y mueve el foco allí.
+tabs:
+  title: Pestañas
+  description: Contenido paralelo al mismo nivel (2 a 7 pestañas). Tabindex itinerante; las flechas se mueven y Tab entra en el panel. La pestaña elegida va en negrita Y con barra.
+
+# Disclosure
+accordion:
+  title: Acordeón
+  description: Contenido secundario. La cabecera es un botón dentro de un título; el panel es una región que la búsqueda del navegador puede abrir. Nunca escondas información crítica.
+confirm-dialog:
+  title: Diálogo de confirmación
+  description: Confirmación de acciones destructivas. Título y botón concretos, consecuencias explicadas, foco inicial en Cancelar y Esc = Cancelar.
+dialog:
+  title: Diálogo
+  description: Diálogo modal sobre el dialog nativo. Página inerte, foco contenido, y Esc y la vuelta del foco las gestiona el navegador. En el móvil cubre la pantalla (o es una hoja inferior).
+drawer:
+  title: Panel lateral
+  description: Un panel modal pegado a un borde, con el mismo comportamiento nativo que el diálogo.
+modal:
+  title: Modal
+  description: Un modal con su propio botón de apertura, en un solo elemento. En el móvil cubre la pantalla (o es una hoja inferior); en escritorio es una caja centrada.
+popconfirm:
+  title: Confirmación emergente
+  description: Confirmación en línea junto al control; el foco empieza en la acción segura.
+popover:
+  title: Popover
+  description: Panel no modal junto a su disparador. El foco entra; Esc, un clic fuera o salir con Tab lo cierran.
+tooltip:
+  title: Tooltip
+  description: Texto complementario al pasar el ratón (300 ms) y con el foco (inmediato), se cierra con Esc y se puede recorrer con el ratón. Nunca la única forma de saber algo.
+tour:
+  title: Tour
+  description: Un recorrido guiado por la página, un paso no modal cada vez, el objetivo marcado con el anillo de foco, el foco llevado al paso y Esc para salir. En el móvil se pega abajo.
+
+# Feedback
+alert:
+  title: Alerta
+  description: Mensaje en línea. La gravedad es icono + texto + borde, nunca solo color. Los errores se anuncian con urgencia; nada desaparece solo.
+badge:
+  title: Insignia
+  description: Etiqueta de estado. Color + icono + texto, nunca solo color.
+chip:
+  title: Chip
+  description: Etiqueta o filtro activo. El botón de quitar dice qué quita.
+empty-state:
+  title: Estado vacío
+  description: Por qué está vacío y qué hacer después, con una acción principal concreta. Textos distintos para primer uso, sin resultados, filtrado y error de carga.
+progress:
+  title: Progreso
+  description: Determinado con valor, actual/mín./máx. y texto; indeterminado sin valor. Nunca valores inventados.
+result:
+  title: Resultado
+  description: Qué pasó, qué significa y qué hacer después. Icono + título + texto, nunca solo color.
+skeleton:
+  title: Esqueleto
+  description: Marcador que imita el diseño real. Un esqueleto con nombre es un estado «ocupado»; sin nombre es decorativo.
+spinner:
+  title: Indicador de carga
+  description: Actividad indeterminada. Di qué está pasando; usa progreso cuando se conoce la cantidad.
+toast:
+  title: Toast
+  description: Confirmaciones breves y ventanas para Deshacer en una región viva cortés. Los temporizadores se pausan con el ratón y con el foco; los errores nunca desaparecen solos.
+watermark:
+  title: Marca de agua
+  description: Texto repetido sobre el contenido. Solo visual; nunca bloquea la interacción ni oculta el texto.
+
+# Data
+avatar:
+  title: Avatar
+  description: Persona o entidad. Siempre con nombre; si la imagen falla, muestra las iniciales.
+calendar:
+  title: Calendario
+  description: Cuadrícula de fechas ARIA. Una sola parada de tabulación, flechas por día y semana, RePág/AvPág por mes.
+card:
+  title: Tarjeta
+  description: Un bloque de contenido independiente (un article) con título, acciones extra y pie.
+carousel:
+  title: Carrusel
+  description: Carrusel ARIA. Diapositivas etiquetadas, controles reales, reproducción automática desactivada por defecto y siempre con pausa.
+descriptions:
+  title: Descripciones
+  description: Pares etiqueta/valor de solo lectura sobre una lista de definiciones real.
+list:
+  title: Lista
+  description: Lista de elementos con huecos al principio y al final. Las acciones dentro son controles reales con nombre.
+qrcode:
+  title: Código QR
+  description: SVG en línea con nombre Y el valor codificado como texto, para que nadie dependa de escanearlo.
+statistic:
+  title: Estadística
+  description: Una cifra clave con su etiqueta y una comparación en palabras; la tendencia es flecha + texto, nunca solo color.
+table:
+  title: Tabla
+  description: Tabla de datos accesible. Caption, cabeceras con scope, columnas ordenables (aria-sort), filas seleccionables, subfilas desplegables y desplazamiento con el teclado.
+timeline:
+  title: Línea de tiempo
+  description: Lista cronológica sobre una lista ordenada. El estado es icono + una palabra oculta.
+tree:
+  title: Árbol
+  description: Árbol ARIA. Una sola parada de tabulación; las flechas mueven, despliegan y pliegan, y escribir salta al elemento.
+
+# Content
+border-beam:
+  title: Haz de borde
+  description: Una luz que recorre el borde de lo que envuelve. Solo decorativo; se detiene con movimiento reducido, con las animaciones desactivadas y en colores forzados.
+heading:
+  title: Título
+  description: El nivel semántico y el tamaño visual son independientes, así el esquema sigue siendo correcto aunque cambie el aspecto.
+icon:
+  title: Icono
+  description: Material Symbols como SVG en línea. Decorativo por defecto; con una etiqueta pasa a ser una imagen con nombre.
+image:
+  title: Imagen
+  description: Una imagen no sale sin una decisión sobre su texto. Describe su propósito o márcala como decorativa.
+text:
+  title: Texto
+  description: Texto en línea con el elemento adecuado (code, mark, del). El tono nunca es la única señal.
+truncate:
+  title: Truncar
+  description: Texto que no cabe, con una forma de leerlo entero. El texto completo sigue en el DOM; solo se recorta lo que se ve.
+
+# Layout
+affix:
+  title: Fijado
+  description: Mantiene contenido visible al desplazarse (position sticky) y avisa cuando queda fijado.
+divider:
+  title: Separador
+  description: Separa grupos. Semántico por defecto, decorativo si se pide, con etiqueta opcional.
+flex:
+  title: Flex y espacio
+  description: Contenedor flexbox y un grupo en línea con separaciones constantes (al menos 8 px entre objetivos).
+grid:
+  title: Rejilla
+  description: Rejilla adaptable que se reorganiza sola (auto-fit) o con un número fijo de columnas.
+layout:
+  title: Maquetación
+  description: Contenedor, pila y prosa. Ancho de página acotado, espaciado de la escala de 4/8 px y una columna de lectura de 45 a 75 caracteres.
+masonry:
+  title: Mosaico
+  description: Elementos desiguales en columnas, solo con CSS. El orden del DOM es el orden de lectura.
+shell:
+  title: Estructura de app
+  description: Cabecera, barra lateral, contenido y pie. Regiones reales (o ninguna cuando va incrustada).
+splitter:
+  title: Divisor de paneles
+  description: Dos paneles redimensionables. El tirador es un separador enfocable con una alternativa completa por teclado.
+
+# Patterns
+chat:
+  title: Chat con IA
+  description: Primero dice que es una IA y qué puede hacer; propone ejemplos en vez de una pantalla en blanco, registro en vivo, parar la generación y una persona a un clic.
+sortable-list:
+  title: Lista reordenable
+  description: Reordena con el puntero, O con el teclado, O con botones visibles de subir y bajar. Cada paso se anuncia y el foco sigue al elemento.
+
+# Utilities
+a11y-tools:
+  title: Herramientas de desarrollo
+  description: Ayudas para construir de forma accesible. tabOrder(), accessibleName(), checkContrast(), targetSize(), lintA11y(), getPreferences(), además de trapFocus(), lockScroll(), Typeahead y utilidades de teclado.
+app:
+  title: App y configuración
+  description: Proveedor de configuración para su subárbol. Tema, modo, idioma, dirección, mensajes y una región de toasts compartida.
+focus:
+  title: Foco y anuncios
+  description: Ayudas de accesibilidad a nivel de página. announce(), moveFocus(), afterNavigation(), rememberFocus(), focusFirstInvalid().
+
+# Examples (whole screens made only of SUB components)
+example-checkout:
+  title: Checkout
+  description: Un checkout de una sola página al estilo de las pasarelas de pago. El resumen del pedido junto al formulario, campos de tarjeta con los tokens de autocompletado y el teclado numérico correctos, y un resultado que dice qué ha pasado.
+example-dashboard:
+  title: Resumen de pagos
+  description: Un panel de pagos. Un periodo que actualiza todas las cifras, indicadores cuya tendencia es flecha y palabras, una tabla ordenable de pagos recientes con estados legibles, un objetivo mensual y una exportación que se confirma sola.
+example-navbar:
+  title: Barra de navegación
+  description: La parte de arriba de un producto. Marca, navegación con un grupo desplegable (no un menú ARIA), búsqueda, notificaciones con el número en el nombre, menú de cuenta, migas de pan y las pestañas de la página.
+example-pricing:
+  title: Precios
+  description: Una página de precios. Precios mensuales o anuales que cambian en todos los planes (y lo anuncian), tres planes como tarjetas con sus funciones en listas reales, el recomendado indicado con palabras y las preguntas que se hacen antes de pagar.
+example-sign-in:
+  title: Inicio de sesión SaaS
+  description: El acceso a un producto. Inicio de sesión único primero, correo y contraseña con tokens de autocompletado, mostrar contraseña, recordarme, un estado de carga y un error de contraseña que dice qué hacer.

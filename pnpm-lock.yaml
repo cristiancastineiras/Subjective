@@ -504,6 +504,19 @@ importers:
         specifier: 3.3.3
         version: 3.3.3
 
+  web:
+    dependencies:
+      '@sub/core':
+        specifier: workspace:*
+        version: link:../packages/core
+      '@sub/tokens':
+        specifier: workspace:*
+        version: link:../packages/tokens
+    devDependencies:
+      vite:
+        specifier: 8.4.0
+        version: 8.4.0(@types/node@22.20.6)(esbuild@0.28.2)(sass-embedded@1.108.2)(sass@1.108.2)
+
 packages:
 
   '@ampproject/remapping@2.3.0':

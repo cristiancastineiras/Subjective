@@ -73,8 +73,12 @@ export const fieldStyles = css`
     inline-size: 100%;
     min-block-size: var(--sub-field-min-size);
     padding: var(--sub-field-padding-block) var(--sub-field-padding-inline);
-    border: var(--sub-field-border-width) solid var(--sub-color-border);
+    border: var(--sub-field-border-width) solid var(--sub-field-border-color, var(--sub-color-border));
     border-radius: var(--sub-field-radius);
+    /* style hook: elevation (unset = flat) */
+    box-shadow: var(--sub-shadow-control, none);
+    /* border only: box-shadow carries the focus ring, which must appear at once */
+    transition: border-color var(--sub-duration-fast) var(--sub-ease-standard);
     background: var(--sub-color-surface);
     color: var(--sub-color-text);
     font: var(--sub-weight-regular) var(--sub-field-font-size) / var(--sub-leading-normal) var(--sub-font-sans);
