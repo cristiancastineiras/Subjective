@@ -55,6 +55,7 @@ export class SubSkeleton extends LitElement {
         block-size: var(--sub-skeleton-size, 3rem);
         margin: 0;
         border-radius: 50%;
+        corner-shape: round; /* a circle stays a circle, whatever --sub-corner-shape says */
       }
 
       :host([variant='block']) .bar {

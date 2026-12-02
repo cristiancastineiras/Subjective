@@ -4,7 +4,7 @@ import { rememberFocus } from './focus'
 import { isSheet, supportsPopover } from './shared/listbox'
 import { messages } from './shared/messages'
 import { autoUpdate, placeNear, type Placement } from './shared/position'
-import { baseStyles, focusStyles, iconStyles } from './shared/styles'
+import { baseStyles, focusStyles, iconStyles, nestedRadius } from './shared/styles'
 import { define, emit, warn } from './shared/utils'
 import { iconClose } from './shared/material-icons'
 
@@ -234,7 +234,7 @@ export class SubTour extends LitElement {
         margin: calc(var(--sub-space-2) * -1) calc(var(--sub-space-2) * -1) 0 0;
         padding: 0;
         border: 0;
-        border-radius: var(--sub-control-radius);
+        border-radius: ${nestedRadius('var(--sub-tour-radius)', 'var(--sub-tour-border-width) - var(--sub-tour-padding) + var(--sub-space-2)')};
         background: transparent;
         color: inherit;
         cursor: pointer;

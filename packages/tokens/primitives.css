@@ -40,13 +40,15 @@
   --sub-space-16: 4rem;
   --sub-space-24: 6rem;
 
-  /* Shape scale (components pick from it through their own tokens) */
-  --sub-radius-none: 0px;
-  --sub-radius-sm: 0.25rem;
-  --sub-radius-md: 0.5rem;
-  --sub-radius-lg: 0.75rem;
-  --sub-radius-xl: 1rem;
-  --sub-radius-full: 9999px;
+  /* Shape scale (components pick from it through the corner tiers in semantic.css). Bigger element, bigger step. */
+  --sub-radius-none: 0px; /* the raw style, full-bleed media */
+  --sub-radius-xs: 0.125rem; /* 2px: hairline rounding */
+  --sub-radius-sm: 0.25rem; /* 4px: badges, code, tooltips, the floor of a nested corner */
+  --sub-radius-md: 0.5rem; /* 8px: buttons, fields, chips */
+  --sub-radius-lg: 0.75rem; /* 12px: cards, menus, popovers */
+  --sub-radius-xl: 1rem; /* 16px: large cards, panels */
+  --sub-radius-2xl: 1.5rem; /* 24px: dialogs, sheets, drawers */
+  --sub-radius-full: 9999px; /* pills, avatars, switches */
   --sub-border-width-thin: 1px;
   --sub-border-width-base: 2px;
   --sub-border-width-thick: 4px;

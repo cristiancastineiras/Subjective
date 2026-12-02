@@ -39,6 +39,7 @@ export const editorHtml = /* html */ `
     </sub-select>
     <sub-switch id="ed-tint" label="Tint the neutrals with the brand colour"></sub-switch>
     <sub-switch id="ed-pill" label="Fully rounded controls" hint="Buttons and fields become pills; panels, menus and options keep a safe corner."></sub-switch>
+    <sub-switch id="ed-squircle" label="Squircle corners" hint="Continuous curvature (Apple-like) where the browser supports it; round elsewhere."></sub-switch>
     <sub-switch id="ed-motion" label="Animations" hint="Off removes every transition (this is also what reduced-motion users get)." checked></sub-switch>
   </div>
 </section>
@@ -100,6 +101,7 @@ export function mountEditor(host: HTMLElement, app: SubApp, appRoot: HTMLElement
     $<Ctl>('ed-primary').value = seed.primary
     $<Ctl>('ed-radius').value = String(seed.radius === 'full' ? 0 : (seed.radius ?? 0))
     $<Ctl>('ed-pill').checked = seed.radius === 'full'
+    $<Ctl>('ed-squircle').checked = seed.corners === 'squircle'
     $<Ctl>('ed-motion').checked = seed.motion !== 'off'
     $<Ctl>('ed-border').value = String(seed.borderWidth ?? 2)
     $<Ctl>('ed-density').value = seed.density ?? 'comfortable'
@@ -145,7 +147,7 @@ export function mountEditor(host: HTMLElement, app: SubApp, appRoot: HTMLElement
     const name = (e.target as Element).closest('[data-preset]')?.getAttribute('data-preset')
     const found = presetSeeds.find((p) => p.name === name)
     if (!found) return
-    Object.assign(seed, { radius: 0, borderWidth: 2, tinted: false, density: 'comfortable', font: 'atkinson', motion: 'auto' }, found)
+    Object.assign(seed, { radius: 0, borderWidth: 2, tinted: false, density: 'comfortable', font: 'atkinson', motion: 'auto', corners: 'round' }, found)
     active = found.name!
     sync()
     commit()
@@ -160,6 +162,7 @@ export function mountEditor(host: HTMLElement, app: SubApp, appRoot: HTMLElement
   bind('ed-primary', 'input', (el) => /^#[0-9a-fA-F]{6}$/.test(el.value) && (seed.primary = el.value))
   bind('ed-radius', 'input', (el) => (seed.radius = Number(el.value)))
   bind('ed-pill', 'change', (el) => (seed.radius = el.checked ? 'full' : Number($<Ctl>('ed-radius').value)))
+  bind('ed-squircle', 'change', (el) => (seed.corners = el.checked ? 'squircle' : 'round'))
   bind('ed-motion', 'change', (el) => (seed.motion = el.checked ? 'auto' : 'off'))
   bind('ed-border', 'input', (el) => (seed.borderWidth = Number(el.value)))
   bind('ed-density', 'change', (el) => (seed.density = el.value as ThemeSeed['density']))
@@ -212,7 +215,7 @@ export function mountEditor(host: HTMLElement, app: SubApp, appRoot: HTMLElement
     }
   })
   $('ed-reset').addEventListener('click', () => {
-    Object.assign(seed, { radius: 0, borderWidth: 2, tinted: false, density: 'comfortable', font: 'atkinson', motion: 'auto' }, presetSeeds[0])
+    Object.assign(seed, { radius: 0, borderWidth: 2, tinted: false, density: 'comfortable', font: 'atkinson', motion: 'auto', corners: 'round' }, presetSeeds[0])
     active = presetSeeds[0]!.name!
     themeStorage.clear()
     $<Ctl>('ed-persist').checked = false

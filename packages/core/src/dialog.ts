@@ -1,6 +1,6 @@
 import { LitElement, css, html, nothing, type PropertyValues } from 'lit'
 import { messages } from './shared/messages'
-import { baseStyles, focusStyles, iconStyles } from './shared/styles'
+import { baseStyles, focusStyles, iconStyles, nestedRadius } from './shared/styles'
 import { define, emit, markSlotted, warn } from './shared/utils'
 import { iconClose } from './shared/material-icons'
 
@@ -154,7 +154,8 @@ export class SubDialog extends LitElement {
         margin: calc(var(--sub-space-2) * -1) calc(var(--sub-space-2) * -1) 0 0;
         padding: 0;
         border: 0;
-        border-radius: var(--sub-control-radius);
+        /* concentric with the dialog's corner (padding minus the margin that pulls it out) */
+        border-radius: ${nestedRadius('var(--sub-dialog-radius)', 'var(--sub-dialog-border-width) - var(--sub-dialog-padding) + var(--sub-space-2)')};
         background: transparent;
         color: inherit;
         cursor: pointer;

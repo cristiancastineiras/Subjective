@@ -14,6 +14,22 @@ function toNumber(raw: string, unit: string): number {
   return n
 }
 
+/**
+ * A length token's current value in the control's unit. Derived tokens are expressions (the corner tiers are
+ * `min(calc(var(--sub-control-radius) * 1.5), ...)`, nested corners `max(..., calc(outer - padding))`): the
+ * browser resolves them on a probe inside the preview, so the field shows the real number.
+ */
+function readLength(scope: HTMLElement, name: string, unit: string): number {
+  const raw = getComputedStyle(scope).getPropertyValue(name).trim()
+  if ((unit !== 'px' && unit !== 'rem') || /^-?\d*\.?\d+(px|rem)?$/.test(raw)) return toNumber(raw, unit)
+  const probe = document.createElement('span')
+  probe.style.cssText = `position: absolute; visibility: hidden; margin-inline-start: var(${name})`
+  scope.append(probe)
+  const px = parseFloat(getComputedStyle(probe).marginInlineStart)
+  probe.remove()
+  return Number.isNaN(px) ? 0 : toNumber(`${px}px`, unit)
+}
+
 function toHex(color: string): string {
   const c = document.createElement('canvas').getContext('2d')!
   c.fillStyle = '#000'
@@ -86,7 +102,7 @@ export function mountConfigure(host: HTMLElement, preview: HTMLElement, demo: De
         <input type="range" aria-label="${t.description} (slider)" min="${t.min}" max="${t.max}" step="${stepOf(t)}" tabindex="-1"></div>`
       const [num, range] = row.querySelectorAll('input') as unknown as [HTMLInputElement, HTMLInputElement]
       const read = () => {
-        const v = toNumber(getComputedStyle(preview).getPropertyValue(t.name), t.unit)
+        const v = readLength(preview, t.name, t.unit)
         num.value = range.value = String(Math.round(v * 100) / 100)
       }
       read()

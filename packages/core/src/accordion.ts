@@ -187,7 +187,7 @@ export class SubAccordion extends LitElement {
         min-block-size: var(--sub-target-size);
         padding: var(--sub-space-2) var(--sub-space-3);
         border: 0;
-        border-radius: var(--sub-radius-md);
+        border-radius: var(--sub-control-radius);
         background: transparent;
         color: var(--sub-color-accent);
         font: var(--sub-weight-semibold) var(--sub-text-md) / var(--sub-leading-normal) var(--sub-font-sans);

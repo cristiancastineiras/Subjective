@@ -1,6 +1,6 @@
 import { LitElement, css, html, nothing } from 'lit'
 import { messages } from './shared/messages'
-import { baseStyles, focusStyles, iconStyles } from './shared/styles'
+import { baseStyles, focusStyles, iconStyles, nestedRadius } from './shared/styles'
 import { define, emit, uid } from './shared/utils'
 import type { AlertVariant } from './alert'
 import { iconClose } from './shared/material-icons'
@@ -89,7 +89,8 @@ export class SubToaster extends LitElement {
         min-block-size: var(--sub-target-size);
         padding: 0 var(--sub-space-3);
         border: 0;
-        border-radius: var(--sub-control-radius);
+        /* concentric with the toast: its actions sit one padding away from the corner */
+        border-radius: ${nestedRadius('var(--sub-toast-radius)', 'var(--sub-toast-border-width) - var(--sub-toast-padding)')};
         background: transparent;
         color: inherit;
         font: var(--sub-weight-semibold) var(--sub-text-md) / 1 var(--sub-font-sans);

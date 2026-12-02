@@ -40,6 +40,7 @@ const R: Record<string, ComponentReferenceData> = {
       'One primary per view; secondary, tertiary and danger make the hierarchy visible without reading every label.',
       'A soft-disabled button keeps focus and says why it is disabled, so nobody is left guessing.',
       'Loading is exposed with aria-busy and the label can change, not just a spinner.',
+      'Buttons side by side share one radius; shape can add to the hierarchy only on purpose (--sub-button-primary-radius), never by accident.',
     ],
   },
   'sub-button-group': {
@@ -68,7 +69,7 @@ const R: Record<string, ComponentReferenceData> = {
     pattern: 'menu-button',
     wcag: ['4.1.2', '2.1.1', '1.3.1'],
     guides: ['Button hierarchy'],
-    why: ['A button with aria-haspopup and aria-expanded opens a real menu of menuitems: arrows move, Esc closes and returns focus.', 'For low-frequency actions only; the primary action is never hidden in a menu.', 'On a phone it becomes an action sheet within thumb reach.'],
+    why: ['A button with aria-haspopup and aria-expanded opens a real menu of menuitems: arrows move, Esc closes and returns focus.', 'For low-frequency actions only; the primary action is never hidden in a menu.', 'On a phone it becomes an action sheet within thumb reach.', 'Its items are concentric with the panel (item corner = panel corner - border - padding), so the two curves never fight.'],
   },
   'sub-dropdown': {
     pattern: 'menu-button',
@@ -212,11 +213,11 @@ const R: Record<string, ComponentReferenceData> = {
     pattern: 'disclosure',
     wcag: ['1.3.1', '2.4.8', '4.1.2'],
     guides: ['Navigation'],
-    why: ['Site navigation is a nav of links with disclosure groups, not the ARIA menu role (which is for application commands).', 'The current page is marked with aria-current="page".'],
+    why: ['Site navigation is a nav of links with disclosure groups, not the ARIA menu role (which is for application commands).', 'The current page is marked with aria-current="page" and drawn as a filled row (vertical) or a short underline (horizontal), always heavier: a shape and a weight, never a stripe or colour alone. In forced colours it is underlined.', 'Horizontal groups open as dropdowns in the top layer (nothing clips them) and close with Esc, focus leaving them or a press elsewhere, as in the APG disclosure navigation example.'],
   },
   'sub-anchor': {
     wcag: ['2.4.3', '2.4.8', '1.4.1'],
-    why: ['"On this page" links mark the section being read with aria-current and a bar, not colour alone.', 'A jump also moves keyboard focus to the heading, which a plain hash link does not.'],
+    why: ['"On this page" links sit on one hairline rail; the section being read lights its own segment of it, turns the text colour and gets heavier (aria-current="location"): a shape and a weight, not colour alone.', 'A jump also moves keyboard focus to the heading, which a plain hash link does not.'],
   },
   'sub-breadcrumbs': {
     pattern: 'breadcrumb',
@@ -238,7 +239,7 @@ const R: Record<string, ComponentReferenceData> = {
     pattern: 'tabs',
     wcag: ['4.1.2', '2.1.1', '1.4.1', '1.3.1'],
     guides: ['Tabs'],
-    why: ['Roving tabindex: arrows move between tabs and Tab goes into the panel.', 'The selected tab is bolder AND has a bar, not just a colour.', 'For 2 to 7 parallel views; steps and page navigation are not tabs.'],
+    why: ['Roving tabindex: arrows move between tabs and Tab goes into the panel.', 'Underline tabs: the selected one is heavier and its 2px bar sits on the line of the list. A shape and a weight, never colour alone, and no fill that competes with the content.', 'For 2 to 7 parallel views; steps and page navigation are not tabs.'],
   },
   'sub-skip-link': {
     wcag: ['2.4.1', '2.4.7'],
@@ -256,7 +257,7 @@ const R: Record<string, ComponentReferenceData> = {
     pattern: 'dialog-modal',
     wcag: ['2.1.2', '2.4.3', '4.1.2', '1.4.10'],
     guides: ['Modals'],
-    why: ['Built on the native <dialog>: inert page, top layer, Esc and focus return are handled by the browser.', 'Named by its heading.', 'Covers the screen on phones (or becomes a bottom sheet), with full-width buttons above the home indicator.'],
+    why: ['Built on the native <dialog>: inert page, top layer, Esc and focus return are handled by the browser.', 'Named by its heading.', 'Covers the screen on phones (or becomes a bottom sheet), with full-width buttons above the home indicator.', 'The largest element gets the roundest corner (the sheet tier), and a bottom sheet rounds only its top edge; the close button is concentric with that corner.'],
   },
   'sub-modal': {
     pattern: 'dialog-modal',
@@ -301,7 +302,7 @@ const R: Record<string, ComponentReferenceData> = {
     pattern: 'alert',
     wcag: ['4.1.3', '1.4.1', '2.2.1'],
     guides: ['Error messages', 'Status messages'],
-    why: ['Severity is icon, text and border, never colour alone.', 'Errors are announced assertively (role="alert"), the rest politely.', 'Nothing auto-dismisses: people read at different speeds.'],
+    why: ['Severity is a different icon per variant plus words (a hidden "Error:" prefix when there is no title), never colour alone, so it needs no coloured stripe: a quiet tinted edge and background group the content.', 'Errors are announced assertively (role="alert"), the rest politely.', 'Nothing auto-dismisses: people read at different speeds.'],
   },
   'sub-toaster': {
     wcag: ['4.1.3', '2.2.1', '2.2.2'],
@@ -360,7 +361,7 @@ const R: Record<string, ComponentReferenceData> = {
   'sub-tree': {
     pattern: 'treeview',
     wcag: ['4.1.2', '2.1.1', '1.3.1'],
-    why: ['One tab stop: arrows move, expand and collapse, typing jumps to an item.'],
+    why: ['One tab stop: arrows move, expand and collapse, typing jumps to an item.', 'The selected item is a filled row and heavier (outlined in forced colours), not a stripe.'],
   },
   'sub-descriptions': {
     wcag: ['1.3.1'],
@@ -386,7 +387,7 @@ const R: Record<string, ComponentReferenceData> = {
   },
   'sub-card': {
     wcag: ['1.3.1', '2.4.6'],
-    why: ['An <article> whose heading level follows the page outline.', 'Never a whole-card click target made with a script: put a real link in the heading or footer.'],
+    why: ['An <article> whose heading level follows the page outline.', 'Never a whole-card click target made with a script: put a real link in the heading or footer.', 'A full-bleed cover is clipped to the inner radius of the card (outer - border), so an image never pokes out of a rounded corner.'],
   },
   'sub-avatar': {
     wcag: ['1.1.1'],

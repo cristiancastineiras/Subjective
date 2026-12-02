@@ -5,6 +5,7 @@ import { defineCheckbox } from '@sub/core/checkbox'
 import { defineDivider } from '@sub/core/divider'
 import { defineFlex } from '@sub/core/flex'
 import { defineForm } from '@sub/core/form'
+import { defineHeading } from '@sub/core/heading'
 import { defineInput } from '@sub/core/input'
 import { defineLayout } from '@sub/core/layout'
 import { defineLink } from '@sub/core/link'
@@ -18,6 +19,7 @@ export default {
   description: "A product sign-in page: single sign-on first, email and password with autofill tokens, show password, remember me, a loading state and a wrong-password error that says what to do.",
   define: () => {
     defineLayout()
+    defineHeading()
     defineCard()
     defineButton()
     defineDivider()
@@ -30,10 +32,15 @@ export default {
     defineText()
   },
   html: `
-<sub-container size="prose" class="wide">
-  <sub-card heading="Sign in to Acme" level="3">
+<sub-flex direction="column" align="center" gap="6" class="wide" style="padding-block: var(--sub-space-8)">
+  <sub-flex direction="column" align="center" gap="3" style="text-align: center">
+    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" style="color: var(--sub-color-text)"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M12 5l6 10.5H6z" style="fill: var(--sub-color-surface)"/></svg>
+    <sub-heading level="3" size="3">Sign in to Acme</sub-heading>
+    <sub-text tone="muted">Welcome back. Use your work account or your email.</sub-text>
+  </sub-flex>
+
+  <sub-card style="inline-size: min(100%, 26rem); --sub-card-padding: var(--sub-space-6)">
     <sub-stack gap="4">
-      <sub-text tone="muted">Welcome back. Use your work account or your email.</sub-text>
       <sub-stack gap="2">
         <sub-button variant="secondary" block data-sso="Google">Continue with Google</sub-button>
         <sub-button variant="secondary" block data-sso="GitHub">Continue with GitHub</sub-button>
@@ -43,22 +50,29 @@ export default {
         <sub-alert variant="error" heading="That email and password do not match">Check them and try again, or reset your password.</sub-alert>
       </div>
       <sub-form>
-        <form id="sign-in" novalidate>
+        <form id="sign-in" novalidate aria-label="Sign in with email">
           <sub-stack gap="4">
             <sub-input type="email" name="email" label="Email" autocomplete="email" example="ada@acme.com" required></sub-input>
-            <sub-input type="password" name="password" label="Password" autocomplete="current-password" hint="Try any password except wrong" required></sub-input>
+            <sub-input type="password" name="password" label="Password" autocomplete="current-password" hint="In this example any password works except “wrong”" required></sub-input>
             <sub-flex justify="between" align="center" gap="2" wrap>
-              <sub-checkbox name="remember" label="Remember me on this device"></sub-checkbox>
-              <sub-link href="#forgot">Forgot your password?</sub-link>
+              <sub-checkbox name="remember" label="Remember me"></sub-checkbox>
+              <sub-text style="font-size: var(--sub-checkbox-label-size)"><sub-link href="#forgot">Forgot password?</sub-link></sub-text>
             </sub-flex>
             <sub-button type="submit" block loading-label="Signing in">Sign in</sub-button>
           </sub-stack>
         </form>
       </sub-form>
-      <sub-text tone="muted" size="sm">New to Acme? <sub-link href="#sign-up">Create an account</sub-link></sub-text>
     </sub-stack>
   </sub-card>
-</sub-container>
+
+  <sub-text tone="muted">New to Acme? <sub-link href="#sign-up">Create an account</sub-link></sub-text>
+  <sub-text tone="muted" size="sm" style="max-inline-size: 26rem; text-align: center">By signing in you agree to our terms of service and privacy policy.</sub-text>
+  <sub-flex justify="center" gap="6" wrap>
+    <sub-text size="sm"><sub-link href="#terms">Terms</sub-link></sub-text>
+    <sub-text size="sm"><sub-link href="#privacy">Privacy</sub-link></sub-text>
+    <sub-text size="sm"><sub-link href="#help">Help</sub-link></sub-text>
+  </sub-flex>
+</sub-flex>
 `,
   tokens: ["button", "field", "card"],
   keyboard: [

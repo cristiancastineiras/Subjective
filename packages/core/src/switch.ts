@@ -78,6 +78,7 @@ export class SubSwitch extends SubFormControl {
         block-size: var(--sub-switch-thumb-size);
         translate: 0 -50%;
         border-radius: 50%;
+        corner-shape: round; /* a circle stays a circle, whatever --sub-corner-shape says */
         background: var(--sub-color-border);
         transition: inset-inline-start var(--sub-duration-fast) var(--sub-ease-standard);
       }

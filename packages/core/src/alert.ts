@@ -1,6 +1,6 @@
 import { LitElement, css, html, nothing } from 'lit'
 import { messages } from './shared/messages'
-import { baseStyles, focusStyles, iconStyles, visuallyHidden } from './shared/styles'
+import { baseStyles, focusStyles, iconStyles, nestedRadius, visuallyHidden } from './shared/styles'
 import { define, emit, markSlotted } from './shared/utils'
 import { iconCheckCircleFill, iconClose, iconErrorFill, iconInfoFill, iconWarningFill } from './shared/material-icons'
 
@@ -48,6 +48,9 @@ export class SubAlert extends LitElement {
         color: var(--sub-color-text);
       }
 
+      /* The severity is told by the icon (a different shape per variant), the hidden "Error:" prefix and the words,
+         never by colour alone (WCAG 1.4.1): so no coloured stripe is needed. The edge is a quiet tint of the
+         variant colour, the tinted background groups the content, and the icon carries the colour (3:1). */
       .alert {
         --_c: var(--sub-color-info);
         --_bg: var(--sub-color-info-subtle);
@@ -56,7 +59,7 @@ export class SubAlert extends LitElement {
         gap: var(--sub-alert-gap);
         align-items: start;
         padding: var(--sub-alert-padding);
-        border: var(--sub-alert-border-width) solid var(--_c);
+        border: var(--sub-alert-border-width) solid var(--sub-alert-border-color, color-mix(in srgb, var(--_c) 32%, var(--_bg)));
         border-inline-start-width: var(--sub-alert-accent-width);
         border-radius: var(--sub-alert-radius);
         background: var(--_bg);
@@ -84,9 +87,10 @@ export class SubAlert extends LitElement {
 
       .heading {
         margin: 0 0 var(--sub-space-1);
-        color: var(--_c);
-        font-size: var(--sub-text-md);
+        color: var(--sub-color-text);
+        font-size: inherit; /* the same size as the message: the weight makes it the title */
         font-weight: var(--sub-weight-semibold);
+        line-height: var(--sub-leading-snug);
       }
 
       .content {
@@ -112,7 +116,7 @@ export class SubAlert extends LitElement {
         margin: calc(var(--sub-space-3) * -1);
         padding: 0;
         border: 0;
-        border-radius: var(--sub-control-radius);
+        border-radius: ${nestedRadius('var(--sub-alert-radius)', 'var(--sub-alert-border-width) - var(--sub-alert-padding) + var(--sub-space-3)')};
         background: transparent;
         color: inherit;
         cursor: pointer;

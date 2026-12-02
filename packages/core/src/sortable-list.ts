@@ -1,7 +1,7 @@
 import { LitElement, css, html } from 'lit'
 import { announce } from './announce'
 import { messages } from './shared/messages'
-import { baseStyles, focusStyles, iconStyles, visuallyHidden } from './shared/styles'
+import { baseStyles, focusStyles, iconStyles, nestedRadius, visuallyHidden } from './shared/styles'
 import { define, emit, warn } from './shared/utils'
 import { iconArrowDownward, iconArrowUpward, iconDragIndicator } from './shared/material-icons'
 
@@ -90,7 +90,8 @@ export class SubSortableItem extends LitElement {
         block-size: var(--sub-sortable-list-min-size);
         padding: 0;
         border: var(--sub-sortable-list-border-width) solid transparent;
-        border-radius: var(--sub-sortable-list-radius);
+        /* concentric with its row */
+        border-radius: ${nestedRadius('var(--sub-sortable-list-radius)', 'var(--sub-sortable-list-border-width) - var(--sub-sortable-list-padding)')};
         background: transparent;
         color: inherit;
         cursor: pointer;

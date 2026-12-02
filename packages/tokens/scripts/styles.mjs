@@ -21,13 +21,13 @@
 export const minimal = {
   name: 'minimal',
   title: 'Minimal',
-  description: 'Neutral zinc palette, 0.5rem corners, 1px borders, soft elevation, 14px controls, 36px targets (WCAG 2.5.8 AA).',
+  description: 'Neutral zinc palette, corners on a size scale (4/8/12/16px), 1px borders, soft elevation, 14px controls, 36px targets (WCAG 2.5.8 AA).',
   shared: {
     '--sub-font-sans': '"Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     '--sub-weight-semibold': '500',
     '--sub-weight-bold': '600',
+    // one master radius: badges 4px, controls 8px, cards and menus 12px, dialogs 16px, nested corners concentric
     '--sub-control-radius': '0.5rem',
-    '--sub-surface-radius-max': '0.75rem',
     '--sub-control-border-width': '1px',
     '--sub-surface-border-width': '1px',
     '--sub-border-width-base': '1px',
@@ -49,8 +49,6 @@ export const minimal = {
     '--sub-button-tertiary-color': 'var(--sub-color-text)',
     '--sub-press-offset': '0px',
     '--sub-press-scale': '0.98',
-    '--sub-card-radius': '0.75rem',
-    '--sub-dialog-radius': '0.75rem',
     '--sub-field-label-size': 'var(--sub-text-sm)',
     '--sub-field-label-weight': '500',
     '--sub-button-font-weight': '500',

@@ -1,13 +1,20 @@
+import { defineBadge } from '@sub/core/badge'
 import { defineBreadcrumbs } from '@sub/core/breadcrumbs'
 import { defineButton } from '@sub/core/button'
-import { defineDivider } from '@sub/core/divider'
+import { defineCard } from '@sub/core/card'
+import { defineDescriptions } from '@sub/core/descriptions'
+import { defineDialog } from '@sub/core/dialog'
 import { defineDropdown } from '@sub/core/dropdown'
 import { defineFlex } from '@sub/core/flex'
+import { defineGrid } from '@sub/core/grid'
 import { defineHeading } from '@sub/core/heading'
 import { defineIconButton } from '@sub/core/icon-button'
 import { defineInput } from '@sub/core/input'
 import { defineLayout } from '@sub/core/layout'
+import { defineList } from '@sub/core/list'
 import { defineNavMenu } from '@sub/core/nav-menu'
+import { defineShell } from '@sub/core/shell'
+import { defineStatistic } from '@sub/core/statistic'
 import { defineTabs } from '@sub/core/tabs'
 import { defineText } from '@sub/core/text'
 import type { Demo } from '../demo'
@@ -16,80 +23,163 @@ export default {
   id: "example-navbar",
   title: "App navbar",
   group: "Examples",
-  description: "The top of a product: brand, navigation with a disclosure group (not an ARIA menu), search, notifications whose count is in the name, an account menu, breadcrumbs and the page's tabs.",
+  description: "The top of a product: brand, navigation whose groups open as dropdowns (disclosure, not an ARIA menu), search in a dialog, notifications whose count is in the name, the account menu, then the page: breadcrumbs, title, status, actions and its tabs.",
   define: () => {
+    defineShell()
     defineLayout()
     defineFlex()
+    defineGrid()
     defineNavMenu()
-    defineInput()
     defineIconButton()
     defineDropdown()
-    defineDivider()
     defineBreadcrumbs()
     defineHeading()
     defineText()
+    defineBadge()
     defineButton()
     defineTabs()
+    defineCard()
+    defineStatistic()
+    defineList()
+    defineDescriptions()
+    defineDialog()
+    defineInput()
   },
   html: `
-<sub-stack gap="4" class="wide">
-  <sub-flex justify="between" align="end" gap="4" wrap>
-    <sub-flex align="center" gap="6" wrap>
-      <sub-button variant="tertiary" href="#acme">Acme</sub-button>
-      <sub-nav-menu label="Acme" orientation="horizontal">
-        <a href="#overview" aria-current="page">Overview</a>
-        <sub-nav-group label="Products"><a href="#analytics">Analytics</a><a href="#billing">Billing</a><a href="#automation">Automation</a></sub-nav-group>
-        <a href="#customers">Customers</a>
+<sub-layout embedded class="wide" style="border: var(--sub-border-width-thin) solid var(--sub-color-border-subtle); border-radius: var(--sub-surface-radius); overflow: clip; --sub-shell-padding: var(--sub-space-6)">
+  <sub-flex slot="header" justify="between" align="center" gap="4" wrap style="flex: 1">
+    <sub-flex align="center" gap="4" wrap>
+      <sub-button variant="tertiary" href="#home" style="flex: none; --sub-button-tertiary-color: var(--sub-color-text); --sub-button-font-size: var(--sub-text-lg)">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="vertical-align: middle; margin-inline-end: var(--sub-space-1)"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M12 5l6 10.5H6z" style="fill: var(--sub-color-surface)"/></svg>
+        Acme
+      </sub-button>
+      <sub-nav-menu label="Main" orientation="horizontal">
+        <a href="#projects" aria-current="page">Projects</a>
+        <sub-nav-group label="Products"><a href="#hosting">Hosting</a><a href="#analytics">Analytics</a><a href="#storage">Storage</a></sub-nav-group>
+        <a href="#team">Team</a>
         <a href="#docs">Docs</a>
       </sub-nav-menu>
     </sub-flex>
-    <sub-flex align="end" gap="2" wrap>
-      <sub-input type="search" name="q" label="Search" autocomplete="off" no-indicator></sub-input>
+    <sub-flex align="center" gap="2">
+      <sub-icon-button icon="search" label="Search" id="open-search"></sub-icon-button>
       <sub-icon-button icon="notifications" label="Notifications, 3 unread"></sub-icon-button>
       <sub-dropdown label="Ada Lovelace">
         <sub-option value="profile">Profile</sub-option>
-        <sub-option value="settings">Settings</sub-option>
+        <sub-option value="settings">Account settings</sub-option>
         <sub-option value="sign-out">Sign out</sub-option>
       </sub-dropdown>
     </sub-flex>
   </sub-flex>
-  <sub-divider decorative></sub-divider>
-  <sub-breadcrumbs label="You are here"><a href="#home">Home</a><a href="#projects">Projects</a><span>Atlas</span></sub-breadcrumbs>
-  <sub-flex justify="between" align="center" gap="4" wrap>
-    <sub-stack gap="1">
-      <sub-heading level="3" size="3">Atlas</sub-heading>
-      <sub-text tone="muted">Production · deployed 12 minutes ago</sub-text>
-    </sub-stack>
-    <sub-flex gap="2" wrap>
-      <sub-button variant="secondary">Share</sub-button>
-      <sub-button>New deployment</sub-button>
+
+  <sub-stack gap="6">
+    <sub-breadcrumbs label="You are here"><a href="#projects">Projects</a><span>Atlas</span></sub-breadcrumbs>
+    <sub-flex justify="between" align="center" gap="4" wrap>
+      <sub-stack gap="1">
+        <sub-flex align="center" gap="3" wrap>
+          <sub-heading level="3" size="3">Atlas</sub-heading>
+          <sub-badge variant="success">Production</sub-badge>
+        </sub-flex>
+        <sub-text tone="muted">Deployed 12 minutes ago by Ada Lovelace from main</sub-text>
+      </sub-stack>
+      <sub-flex gap="2" wrap>
+        <sub-button variant="secondary" id="share">Share</sub-button>
+        <sub-button id="deploy" loading-label="Deploying">Deploy</sub-button>
+      </sub-flex>
     </sub-flex>
-  </sub-flex>
-  <sub-tabs label="Atlas">
-    <sub-tab-panel label="Overview"><sub-text>Traffic is normal. 3 deployments this week, all healthy.</sub-text></sub-tab-panel>
-    <sub-tab-panel label="Deployments"><sub-text>The latest deployment finished in 48 seconds.</sub-text></sub-tab-panel>
-    <sub-tab-panel label="Settings"><sub-text>Domains, environment variables and team access.</sub-text></sub-tab-panel>
-  </sub-tabs>
-</sub-stack>
+
+    <sub-tabs label="Atlas">
+      <sub-tab-panel label="Overview">
+        <sub-stack gap="6">
+          <sub-grid style="--sub-grid-min: 12rem">
+            <sub-card><sub-statistic label="Requests, last 24 hours" value="1284000" trend="up" trend-text="+6.4%"></sub-statistic></sub-card>
+            <sub-card><sub-statistic label="Error rate" value="0.02" suffix="%" raw trend="flat" trend-text="No change"></sub-statistic></sub-card>
+            <sub-card><sub-statistic label="Uptime, 30 days" value="99.98" suffix="%" raw trend="flat" trend-text="Within target"></sub-statistic></sub-card>
+          </sub-grid>
+          <sub-card heading="Recent deployments" level="4">
+            <sub-list label="Recent deployments">
+              <sub-list-item>
+                <sub-stack gap="1">
+                  <sub-text strong>Speed up the image pipeline</sub-text>
+                  <sub-text tone="muted" size="sm">main · 4f2c1a9 · Ada Lovelace</sub-text>
+                </sub-stack>
+                <sub-flex slot="end" align="center" gap="4"><sub-text tone="muted" size="sm">12 min ago</sub-text><sub-badge variant="success">Ready</sub-badge></sub-flex>
+              </sub-list-item>
+              <sub-list-item>
+                <sub-stack gap="1">
+                  <sub-text strong>Fix the invoice totals rounding</sub-text>
+                  <sub-text tone="muted" size="sm">main · 9b81e07 · Alan Turing</sub-text>
+                </sub-stack>
+                <sub-flex slot="end" align="center" gap="4"><sub-text tone="muted" size="sm">3 h ago</sub-text><sub-badge variant="success">Ready</sub-badge></sub-flex>
+              </sub-list-item>
+              <sub-list-item>
+                <sub-stack gap="1">
+                  <sub-text strong>Upgrade the database driver</sub-text>
+                  <sub-text tone="muted" size="sm">deps/db · 31d6a52 · Grace Hopper</sub-text>
+                </sub-stack>
+                <sub-flex slot="end" align="center" gap="4"><sub-text tone="muted" size="sm">Yesterday</sub-text><sub-badge variant="danger">Failed</sub-badge></sub-flex>
+              </sub-list-item>
+            </sub-list>
+          </sub-card>
+        </sub-stack>
+      </sub-tab-panel>
+      <sub-tab-panel label="Deployments">
+        <sub-text>142 deployments this month, 98.6% of them healthy on the first try. The latest finished in 48 seconds.</sub-text>
+      </sub-tab-panel>
+      <sub-tab-panel label="Settings">
+        <sub-descriptions heading="Project" level="4">
+          <sub-desc label="Domain">atlas.acme.app</sub-desc>
+          <sub-desc label="Region">Frankfurt (eu-central)</sub-desc>
+          <sub-desc label="Framework">Vite</sub-desc>
+          <sub-desc label="Node.js">22.x</sub-desc>
+        </sub-descriptions>
+      </sub-tab-panel>
+    </sub-tabs>
+  </sub-stack>
+
+  <sub-dialog id="search" heading="Search" description="Projects, deployments and documentation." dismiss="any">
+    <sub-stack gap="4">
+      <sub-input type="search" name="q" label="Search Acme" autocomplete="off" no-indicator></sub-input>
+      <sub-list label="Recent">
+        <sub-list-item><a href="#atlas">Atlas</a><sub-text tone="muted" size="sm">Project · Production</sub-text></sub-list-item>
+        <sub-list-item><a href="#billing-api">Billing API</a><sub-text tone="muted" size="sm">Project · Preview</sub-text></sub-list-item>
+        <sub-list-item><a href="#docs-domains">Custom domains</a><sub-text tone="muted" size="sm">Documentation</sub-text></sub-list-item>
+      </sub-list>
+    </sub-stack>
+  </sub-dialog>
+</sub-layout>
 `,
-  tokens: ["nav-menu", "tabs", "button"],
+  tokens: ["shell", "nav-menu", "tabs", "button"],
   keyboard: [
-    ["Tab", "Brand, each link, the Products group, search, notifications, account"],
+    ["Tab", "Brand, each link, the Products group, search, notifications, account, then the page"],
     ["Enter, Space", "Open the Products group or the account menu"],
+    ["Esc", "Close the open group (focus goes back to its button) or the search dialog"],
     ["Arrow keys", "Move inside the account menu and between tabs"],
   ],
   setup(preview, log) {
     const nav = preview.querySelector('sub-nav-menu')
-    // A real app routes these links; here they mark themselves current, as a router would
-    nav?.addEventListener('click', (event) => {
-      const link = (event.target as Element).closest?.('a')
-      if (!link) return
+    // A real app routes these links (configure({ navigate }) or this event); here they mark themselves current
+    nav?.addEventListener('sub-navigate', (event) => {
       event.preventDefault()
+      const { href } = (event as CustomEvent<{ href: string }>).detail
       for (const a of nav.querySelectorAll('a')) a.removeAttribute('aria-current')
-      link.setAttribute('aria-current', 'page')
-      log(`Navigated to ${link.textContent}`)
+      const link = nav.querySelector(`a[href="${href}"]`)
+      link?.setAttribute('aria-current', 'page')
+      log(`Navigated to ${link?.textContent}`)
     })
+    const search = preview.querySelector<HTMLElementTagNameMap['sub-dialog']>('#search')
+    preview.querySelector('#open-search')?.addEventListener('click', () => {
+      search?.show()
+      log('Search opened in a dialog; Esc or a click outside closes it')
+    })
+    const deploy = preview.querySelector<HTMLElementTagNameMap['sub-button']>('#deploy')
+    deploy?.addEventListener('click', () => {
+      deploy.loading = true
+      setTimeout(() => {
+        deploy.loading = false
+        log('Deployment started')
+      }, 900)
+    })
+    preview.querySelector('#share')?.addEventListener('click', () => log('Share: copy a link or invite people'))
     preview.querySelector('sub-dropdown')?.addEventListener('sub-select', (event) => log(`Account: ${(event as CustomEvent<{ value: string }>).detail.value}`))
-    preview.querySelector('sub-input')?.addEventListener('change', (event) => log(`Search: ${(event.target as HTMLElement & { value: string }).value}`))
   },
 } satisfies Demo

@@ -63,7 +63,8 @@ export class SubLayout extends LitElement {
         gap: var(--sub-space-3) var(--sub-space-6);
         min-block-size: var(--sub-shell-header-height);
         padding-inline: var(--sub-shell-padding);
-        border-block-end: var(--sub-shell-border-width) solid var(--sub-color-border);
+        /* a quiet edge, like the sider's and the footer's: the header is a region, not a control */
+        border-block-end: var(--sub-shell-border-width) solid var(--sub-color-border-subtle);
         background: var(--sub-color-surface);
       }
 
@@ -73,11 +74,13 @@ export class SubLayout extends LitElement {
         min-block-size: 0;
       }
 
-      :host(:not([sider-open])) .body {
+      :host(:not([sider-open])) .body,
+      .body.no-sider {
         grid-template-columns: minmax(0, 1fr);
       }
 
-      :host(:not([sider-open])) .sider {
+      :host(:not([sider-open])) .sider,
+      .no-sider .sider {
         display: none;
       }
 
@@ -188,7 +191,7 @@ export class SubLayout extends LitElement {
         </button>
         <slot name="header" @slotchange=${markSlotted}></slot>
       </${header}>
-      <div class="body">
+      <div class="body ${this._hasSider ? '' : 'no-sider'}">
         <div class="sider" id="sider" part="sider" ?data-open=${this._navOpen} @click=${this.#onSiderClick} @keydown=${this.#onSiderKey}>
           <slot name="sider" @slotchange=${this.#onSiderSlot}></slot>
         </div>

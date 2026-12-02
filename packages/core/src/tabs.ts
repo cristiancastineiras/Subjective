@@ -89,9 +89,13 @@ export class SubTabs extends LitElement {
         display: flex;
         gap: var(--sub-tabs-gap);
         overflow-x: auto;
-        border-block-end: var(--sub-tabs-border-width) solid var(--sub-color-border-subtle);
+        /* the list's line is an inset shadow, so each tab's bar paints over it without overflowing the scroller */
+        box-shadow: inset 0 calc(var(--sub-tabs-border-width) * -1) 0 var(--sub-color-border-subtle);
         scrollbar-width: thin;
       }
+
+      /* Underline tabs: the selected one is the text colour, heavier, and its bar sits ON the list's line.
+         No fill: a shape (the bar) and a weight, never colour alone. */
 
       [role='tab'] {
         flex: none;
@@ -102,6 +106,9 @@ export class SubTabs extends LitElement {
         border-radius: var(--sub-tabs-radius) var(--sub-tabs-radius) 0 0;
         background: transparent;
         color: var(--sub-color-muted);
+        transition:
+          color var(--sub-duration-fast) var(--sub-ease-standard),
+          border-color var(--sub-duration-fast) var(--sub-ease-standard);
         font: var(--sub-weight-medium) var(--sub-tabs-font-size) / var(--sub-leading-normal) var(--sub-font-sans);
         white-space: nowrap;
         cursor: pointer;
@@ -110,14 +117,13 @@ export class SubTabs extends LitElement {
 
       [role='tab'][aria-selected='true'] {
         border-block-end-color: var(--sub-color-accent);
-        background: var(--sub-color-accent-subtle);
-        color: var(--sub-color-on-accent-subtle);
+        color: var(--sub-color-text);
         font-weight: var(--sub-tabs-selected-weight);
       }
 
       @media (hover: hover) {
         [role='tab'][aria-selected='false']:hover {
-          background: var(--sub-color-surface-hover);
+          border-block-end-color: var(--sub-color-border-subtle);
           color: var(--sub-color-text);
         }
       }

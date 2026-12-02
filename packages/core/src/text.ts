@@ -24,7 +24,8 @@ export class SubText extends LitElement {
   }
 
   declare tone: TextTone
-  declare size: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+  /** `2xl` and `3xl` are display sizes for a figure (a price, a total), so it need not be a heading */
+  declare size: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'
   declare strong: boolean
   declare code: boolean
   declare mark: boolean
@@ -65,6 +66,18 @@ export class SubText extends LitElement {
       }
       :host([size='xl']) {
         font-size: var(--sub-text-xl);
+      }
+      :host([size='2xl']),
+      :host([size='3xl']) {
+        line-height: var(--sub-leading-tight);
+        letter-spacing: -0.01em;
+        font-variant-numeric: tabular-nums;
+      }
+      :host([size='2xl']) {
+        font-size: var(--sub-text-2xl);
+      }
+      :host([size='3xl']) {
+        font-size: var(--sub-text-3xl);
       }
       :host([strong]) {
         font-weight: var(--sub-weight-bold);

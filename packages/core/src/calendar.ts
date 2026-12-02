@@ -70,11 +70,11 @@ export class SubCalendar extends LitElement {
       }
 
       .cal {
-        inline-size: calc(7 * var(--sub-calendar-cell-size) + 8 * var(--sub-calendar-gap) + 2 * var(--sub-space-3) + 2 * var(--sub-calendar-border-width));
+        inline-size: calc(7 * var(--sub-calendar-cell-size) + 8 * var(--sub-calendar-gap) + 2 * var(--sub-calendar-padding) + 2 * var(--sub-calendar-border-width));
         max-inline-size: 100%;
         display: grid;
         gap: var(--sub-space-2);
-        padding: var(--sub-space-3);
+        padding: var(--sub-calendar-padding);
         border: var(--sub-calendar-border-width) solid var(--sub-color-border);
         border-radius: var(--sub-calendar-radius);
         background: var(--sub-color-surface);

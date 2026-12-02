@@ -77,7 +77,7 @@ export class SubTree extends LitElement {
         align-items: center;
         min-block-size: var(--sub-tree-min-size);
         padding-inline: var(--sub-space-2);
-        border-inline-start: 4px solid transparent;
+        border-radius: var(--sub-item-radius);
         cursor: pointer;
       }
 
@@ -85,11 +85,18 @@ export class SubTree extends LitElement {
         background: var(--sub-color-surface-hover);
       }
 
+      /* selected: a filled row and a heavier weight (a shape and a weight, not colour alone); no stripe */
       li[aria-selected='true'] > .row {
-        border-inline-start-color: var(--sub-color-accent);
         background: var(--sub-color-accent-subtle);
         color: var(--sub-color-on-accent-subtle);
-        font-weight: var(--sub-weight-bold);
+        font-weight: var(--sub-weight-semibold);
+      }
+
+      @media (forced-colors: active) {
+        li[aria-selected='true'] > .row {
+          outline: 2px solid Highlight;
+          outline-offset: -2px;
+        }
       }
 
       li[aria-disabled='true'] > .row {

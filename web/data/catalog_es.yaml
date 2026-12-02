@@ -280,16 +280,16 @@ focus:
 # Examples (whole screens made only of SUB components)
 example-checkout:
   title: Checkout
-  description: Un checkout de una sola página al estilo de las pasarelas de pago. El resumen del pedido junto al formulario, campos de tarjeta con los tokens de autocompletado y el teclado numérico correctos, y un resultado que dice qué ha pasado.
+  description: Un checkout de una sola página al estilo de las pasarelas de pago. Qué pagas y cuándo a la izquierda, el formulario de pago a la derecha, campos de tarjeta con los tokens de autocompletado y el teclado numérico correctos, y un resultado que dice qué ha pasado.
 example-dashboard:
   title: Resumen de pagos
-  description: Un panel de pagos. Un periodo que actualiza todas las cifras, indicadores cuya tendencia es flecha y palabras, una tabla ordenable de pagos recientes con estados legibles, un objetivo mensual y una exportación que se confirma sola.
+  description: Un panel de pagos dentro de un shell de aplicación real. Navegación lateral con iconos, cabecera con búsqueda, notificaciones y cuenta, cifras clave que siguen al periodo, el objetivo mensual, el próximo pago y una tabla ordenable de pagos recientes.
 example-navbar:
   title: Barra de navegación
-  description: La parte de arriba de un producto. Marca, navegación con un grupo desplegable (no un menú ARIA), búsqueda, notificaciones con el número en el nombre, menú de cuenta, migas de pan y las pestañas de la página.
+  description: La parte de arriba de un producto. Marca, navegación cuyos grupos se abren como desplegables (divulgación, no un menú ARIA), búsqueda en un diálogo, notificaciones con el número en el nombre, el menú de cuenta y, después, la página. Migas de pan, título, estado, acciones y sus pestañas.
 example-pricing:
   title: Precios
-  description: Una página de precios. Precios mensuales o anuales que cambian en todos los planes (y lo anuncian), tres planes como tarjetas con sus funciones en listas reales, el recomendado indicado con palabras y las preguntas que se hacen antes de pagar.
+  description: Una página de precios. Precios mensuales o anuales que cambian en todos los planes (y lo anuncian), tres planes de igual altura con el recomendado indicado con palabras y por su borde, las funciones en listas reales y las preguntas que se hacen antes de pagar.
 example-sign-in:
   title: Inicio de sesión SaaS
   description: El acceso a un producto. Inicio de sesión único primero, correo y contraseña con tokens de autocompletado, mostrar contraseña, recordarme, un estado de carga y un error de contraseña que dice qué hacer.

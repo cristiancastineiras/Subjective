@@ -56,6 +56,7 @@ export class SubImage extends LitElement {
         max-inline-size: 100%;
         block-size: auto;
         border: var(--sub-image-border-width) solid var(--sub-color-border);
+        border-radius: var(--sub-image-radius);
       }
 
       figcaption {

@@ -6,7 +6,7 @@
   --sub-listbox-border-width: var(--sub-surface-border-width); /* @length 0 8 px | Panel border width */
   --sub-listbox-padding: var(--sub-space-1); /* @length 0 1 rem | Panel inner padding */
   --sub-listbox-max-height: 18rem; /* @length 8 40 rem | Maximum panel height before it scrolls */
-  --sub-listbox-item-radius: var(--sub-item-radius); /* @length 0 1 rem | Option corner radius */
+  --sub-listbox-item-radius: max(var(--sub-nested-radius-min), calc(var(--sub-listbox-radius) - var(--sub-listbox-border-width) - var(--sub-listbox-padding))); /* @length 0 1 rem | Option corner radius (concentric with the panel) */
   --sub-listbox-item-padding-block: var(--sub-control-padding-block); /* @length 0 2 rem | Option vertical padding */
   --sub-listbox-item-padding-inline: var(--sub-control-padding-inline); /* @length 0 3 rem | Option horizontal padding */
   --sub-listbox-item-min-size: var(--sub-control-min-size); /* @length 1 4 rem | Option height (2.75rem = 44px) */

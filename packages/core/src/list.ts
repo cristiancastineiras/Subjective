@@ -16,8 +16,11 @@ export class SubListItem extends LitElement {
         color: var(--sub-color-text);
       }
 
+      /* the end part (time, status, actions) moves under the text when the row is too narrow for both, instead of
+         squeezing the text into a column of single words (WCAG 1.4.10) */
       .item {
         display: flex;
+        flex-wrap: wrap;
         gap: var(--sub-list-gap);
         align-items: center;
         padding: var(--sub-list-padding-block) var(--sub-list-padding-inline);
@@ -29,7 +32,7 @@ export class SubListItem extends LitElement {
       }
 
       .main {
-        flex: 1;
+        flex: 1 1 12rem;
         min-inline-size: 0;
       }
 
@@ -41,6 +44,7 @@ export class SubListItem extends LitElement {
       .end {
         display: flex;
         flex-wrap: wrap;
+        margin-inline-start: auto;
         gap: var(--sub-target-gap);
         align-items: center;
       }

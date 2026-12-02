@@ -139,6 +139,20 @@ export class SubButton extends LitElement {
           scale var(--sub-duration-fast) var(--sub-ease-standard);
       }
 
+      /* Hierarchy by shape (optional hooks, unset = every variant shares --sub-button-radius, as siblings should):
+         e.g. --sub-button-primary-radius: var(--sub-radius-full) makes the main action the only pill */
+      :host([variant='primary']) .btn {
+        border-radius: var(--sub-button-primary-radius, var(--sub-button-radius));
+      }
+
+      :host([variant='secondary']) .btn {
+        border-radius: var(--sub-button-secondary-radius, var(--sub-button-radius));
+      }
+
+      :host([variant='tertiary']) .btn {
+        border-radius: var(--sub-button-tertiary-radius, var(--sub-button-radius));
+      }
+
       :host([variant='secondary']) .btn {
         background: var(--sub-color-surface);
         color: var(--sub-color-text);
@@ -210,6 +224,7 @@ export class SubButton extends LitElement {
         border: 2px solid currentColor;
         border-inline-end-color: transparent;
         border-radius: 50%;
+        corner-shape: round;
         animation: spin 0.8s linear infinite;
       }
 

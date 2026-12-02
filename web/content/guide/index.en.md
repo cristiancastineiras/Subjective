@@ -31,7 +31,7 @@ Change a shared token and every component follows; change a component token and 
 ```css {file="your.css"}
 :root {
   --sub-control-radius: 0.5rem;    /* all controls rounded */
-  --sub-tabs-indicator-width: 6px; /* thicker selected-tab bar */
+  --sub-tabs-indicator-width: 3px; /* a bolder selected-tab underline */
   --sub-focus-width: 4px;
 }
 ```
@@ -44,13 +44,46 @@ Component tokens such as `--sub-button-radius` point at `--sub-control-radius`, 
 
 ## Corners
 
-Three tiers, so "fully rounded" never turns a menu into a circle:
+Every corner comes from one master radius, `--sub-control-radius` (0 in the raw style). The rest follows the usual rules of corner design.
 
-| Token | For | Value |
-| --- | --- | --- |
-| `--sub-control-radius` | buttons, fields, chips, tabs | anything, `9999px` for pills |
-| `--sub-surface-radius` | dialogs, drawers, menus, popups, cards, tables | `min(control, --sub-surface-radius-max: 1rem)` |
-| `--sub-item-radius` | options, menu items, nav items, calendar days | `min(control, --sub-item-radius-max: 0.5rem)` |
+**A scale by size.** The bigger the element, the rounder. Every tier is capped, so "fully rounded" never turns a badge, a menu or a dialog into a circle.
+
+| Tier | Token | From the master radius R | For | R = 8px | R = pill |
+| --- | --- | --- | --- | --- | --- |
+| small | `--sub-small-radius` | R × 0.5, at most 12px | badges, code, tooltips, progress, skeletons | 4px | 12px |
+| control | `--sub-control-radius` | R | buttons, fields, chips, tabs, segmented | 8px | pill |
+| surface | `--sub-surface-radius` | R × 1.5, at most 16px | cards, menus, popovers, alerts, toasts, tables | 12px | 16px |
+| sheet | `--sub-sheet-radius` | R × 2, at most 24px | dialogs, drawers, bottom sheets | 16px | 24px |
+| item | `--sub-item-radius` | R, at most 8px | nav items and other items that stand on their own | 8px | 8px |
+
+**Nested corners are concentric.** Inner = outer − border − padding, never below `--sub-nested-radius-min` (0 when square, 2–4px once rounded) and never rounder than a control. This covers menu items, options, calendar days, toast actions, sortable-list handles and the close buttons of dialogs, alerts and tours.
+
+**Full-bleed media is clipped** to the inner radius. A card's `cover` slot clips to card radius − border, and a `<sub-image>` inside it drops its own corner.
+
+**Separate radii where an edge belongs to something else.** Bottom sheets round only the top edge. Attached controls (input-number, the date picker's button) round only their outer corners. Tabs round only the top. A chat bubble tightens the corner under the sender's name.
+
+**Siblings match; hierarchy by shape is opt-in.** `--sub-button-primary-radius`, `--sub-button-secondary-radius` and `--sub-button-tertiary-radius` are unset by default.
+
+```css {file="theme.css"}
+:root {
+  --sub-control-radius: 0.5rem;                    /* the whole library: 4 / 8 / 12 / 16px */
+  --sub-button-primary-radius: var(--sub-radius-full); /* optional: the main action is the only pill */
+  --sub-corner-shape: squircle;                    /* optional: continuous curvature where supported */
+}
+```
+
+**Squircles are one token.** `--sub-corner-shape: squircle` gives continuous curvature wherever the browser supports `corner-shape`, and stays round elsewhere. True circles (switch thumbs, spinners) stay circles. In the Theme SDK use `shape.cornerShape` or `generateTheme({ corners: 'squircle' })`; in the Studio, use *Squircle corners*.
+
+The primitive scale is `--sub-radius-none`, `-xs` (2px), `-sm` (4px), `-md` (8px), `-lg` (12px), `-xl` (16px), `-2xl` (24px) and `-full`.
+
+## State without stripes
+
+State is shown by a shape and a weight, never by colour alone and never by a thick coloured stripe:
+
+- **Alerts** have a tinted background, a quiet tinted edge, a different icon per severity and the words.
+- **Navigation** marks the current page as a filled row (vertical) or a 2px underline (horizontal), always heavier. The groups of a horizontal menu open as dropdowns that close with Esc, when focus leaves them, or on a press elsewhere. `data-icon` gives a link an icon.
+- **Tabs** are underline tabs with no fill. The tree's selection is a filled row. "On this page" lights up its own segment of a hairline rail.
+- **Forced colours**: each indicator turns into a border or an underline, so it never disappears.
 
 ## Themes
 
@@ -85,7 +118,7 @@ The **Studio**, the first page of the playground, is a complete app made only of
 
 ## Style packs
 
-A style pack is a whole look made only of token values, scoped to an attribute. SUB ships **Minimal**: the neutral, softly rounded, lightly elevated look of kits such as shadcn/ui (zinc palette, 0.5rem corners, 1px borders, soft shadows, 14px controls), kept WCAG 2.2 AA:
+A style pack is a whole look made only of token values, scoped to an attribute. SUB ships **Minimal**: the neutral, softly rounded, lightly elevated look of kits such as shadcn/ui (zinc palette, an 8px master radius on the size scale, 1px borders, soft shadows, 14px controls), kept WCAG 2.2 AA:
 
 ```ts {file="main.ts"}
 import '@sub/tokens/theme.css'

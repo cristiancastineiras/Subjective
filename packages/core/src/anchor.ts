@@ -45,29 +45,33 @@ export class SubAnchor extends LitElement {
         margin: 0;
         padding: 0;
         list-style: none;
+        /* one hairline rail for the whole list; the current section lights up its own short segment of it */
+        border-inline-start: var(--sub-border-width-thin) solid var(--sub-color-border-subtle);
       }
 
       a {
         display: flex;
         align-items: center;
         min-block-size: var(--sub-anchor-min-size);
+        margin-inline-start: calc(var(--sub-border-width-thin) * -1);
         padding-inline: var(--sub-anchor-padding-inline);
-        border-inline-start: var(--sub-anchor-indicator-width) solid var(--sub-color-border-subtle);
-        color: var(--sub-color-link);
+        border-inline-start: var(--sub-anchor-indicator-width) solid transparent;
+        color: var(--sub-color-muted);
+        text-decoration: none;
+        transition: color var(--sub-duration-fast) var(--sub-ease-standard);
+      }
+
+      a:hover {
+        color: var(--sub-color-text);
         text-decoration: underline;
         text-underline-offset: 0.2em;
       }
 
-      a:hover {
-        color: var(--sub-color-link-hover);
-        text-decoration-thickness: 2px;
-      }
-
+      /* the section being read: its rail segment, the text colour and a heavier weight (never colour alone) */
       a[aria-current='location'] {
         border-inline-start-color: var(--sub-color-accent);
-        background: var(--sub-color-accent-subtle);
-        color: var(--sub-color-on-accent-subtle);
-        font-weight: var(--sub-weight-bold);
+        color: var(--sub-color-text);
+        font-weight: var(--sub-weight-semibold);
       }
     `,
   ]

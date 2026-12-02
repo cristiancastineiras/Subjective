@@ -6,6 +6,12 @@ export const baseStyles = css`
   *::before,
   *::after {
     box-sizing: border-box;
+    /* round, or squircle (continuous curvature) where the browser supports it: one token for the whole library */
+    corner-shape: var(--sub-corner-shape, round);
+  }
+
+  :host {
+    corner-shape: var(--sub-corner-shape, round);
   }
 
   :host([hidden]),
@@ -28,6 +34,15 @@ export const focusStyles = css`
     box-shadow: 0 0 0 var(--_ring) var(--sub-color-focus-inner);
   }
 `
+
+/**
+ * Corner of a control nested near the corner of a padded surface (close and dismiss buttons, toast actions):
+ * the "golden formula" inner = outer - inset, so both curves share a centre. Never below --sub-nested-radius-min
+ * (0 in the square style, 2-4px once rounded) and never rounder than a control. `outer` and `inset` are CSS
+ * expressions written by us (inset = border + padding - any negative margin), never user input.
+ */
+export const nestedRadius = (outer: string, inset: string): CSSResult =>
+  unsafeCSS(`min(var(--sub-control-radius), max(var(--sub-nested-radius-min), calc(${outer} - ${inset})))`)
 
 /**
  * Same indicator drawn INSIDE the element, for items that sit flush against a clipping container

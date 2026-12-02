@@ -11,7 +11,7 @@
  * Automatic: `<link rel="sub-theme" href="/sub-theme.json">` or `<script type="application/sub-theme+json">`
  * plus `import '@sub/core/auto'` (or a `<sub-app>`) configures the page without any code.
  */
-import { componentTokenDefaults, defaultColors, densityTokens, type ColorKey } from './shared/theme-defaults'
+import { derivedTokenDefaults, defaultColors, densityTokens, type ColorKey } from './shared/theme-defaults'
 
 export type ThemeMode = 'light' | 'dark'
 export type ThemeColors = Record<ColorKey, string>
@@ -23,8 +23,10 @@ export interface SubTheme {
   shape?: {
     /** Corner radius of controls, in rem/px (e.g. "0.5rem") */
     radius?: string
-    /** Corner radius of dialogs, cards, alerts (defaults to `radius`) */
+    /** Corner radius of cards, menus, alerts (defaults to 1.5 x `radius`, at most 16px) */
     surfaceRadius?: string
+    /** `squircle`: continuous-curvature corners where the browser supports them (round elsewhere) */
+    cornerShape?: 'round' | 'squircle'
     /** Control border width (e.g. "2px") */
     borderWidth?: string
     density?: 'comfortable' | 'compact'
@@ -121,7 +123,7 @@ export function deriveTokens(changed: Iterable<string>, skip: ReadonlySet<string
   const out: Record<string, string> = {}
   for (let grew = true; grew; ) {
     grew = false
-    for (const [name, expr] of Object.entries(componentTokenDefaults)) {
+    for (const [name, expr] of Object.entries(derivedTokenDefaults)) {
       if (known.has(name) || skip.has(name)) continue
       if ([...expr.matchAll(/var\((--[\w-]+)/g)].some((m) => known.has(m[1]!))) {
         known.add(name)
@@ -140,12 +142,11 @@ const COLOR_VARS = Object.keys(defaultColors.light).map((k) => `--sub-color-${ke
 export function themeToTokens(theme: SubTheme, mode: ThemeMode): Record<string, string> {
   const t: Record<string, string> = {}
   const { shape, focus, font } = theme
-  if (shape?.radius) {
-    t['--sub-control-radius'] = shape.radius
-    // panels and items never become circles, whatever the control radius (see semantic.css)
-    t['--sub-item-radius'] = `min(${shape.radius}, var(--sub-item-radius-max))`
-  }
-  if (shape?.radius || shape?.surfaceRadius) t['--sub-surface-radius'] = shape.surfaceRadius ?? `min(${shape.radius}, var(--sub-surface-radius-max))`
+  // One master radius: the small, surface, sheet and item tiers (and every nested corner) derive from it, capped so
+  // panels and items never become circles (semantic.css). On a scope, deriveTokens re-declares them there.
+  if (shape?.radius) t['--sub-control-radius'] = shape.radius
+  if (shape?.surfaceRadius) t['--sub-surface-radius'] = shape.surfaceRadius
+  if (shape?.cornerShape) t['--sub-corner-shape'] = shape.cornerShape
   if (shape?.borderWidth) {
     t['--sub-control-border-width'] = shape.borderWidth
     t['--sub-surface-border-width'] = shape.borderWidth
@@ -206,7 +207,9 @@ export function validateTheme(input: unknown): { ok: boolean; errors: string[]; 
   if (t.motion !== undefined && t.motion !== 'auto' && t.motion !== 'off') errors.push('"motion" must be "auto" or "off".')
   for (const [group, obj] of [['shape', t.shape], ['focus', t.focus]] as const) {
     for (const [k, v] of Object.entries(obj ?? {})) {
-      if (k !== 'density' && !(typeof v === 'string' && LENGTH.test(v))) errors.push(`${group}.${k} must be a length such as "0.5rem" or "2px".`)
+      if (k === 'cornerShape') {
+        if (v !== 'round' && v !== 'squircle') errors.push('shape.cornerShape must be "round" or "squircle".')
+      } else if (k !== 'density' && !(typeof v === 'string' && LENGTH.test(v))) errors.push(`${group}.${k} must be a length such as "0.5rem" or "2px".`)
     }
   }
   return errors.length ? { ok: false, errors } : { ok: true, errors, theme: t as SubTheme }
@@ -288,6 +291,8 @@ export interface ThemeSeed {
   primary: string
   /** Corner radius of CONTROLS in rem (0 = square) or `'full'` (pill). Panels and items are capped, never circles. */
   radius?: number | 'full'
+  /** `squircle`: continuous-curvature (Apple-like) corners where supported */
+  corners?: 'round' | 'squircle'
   /** Border width in px */
   borderWidth?: number
   /** Tint the neutrals (page, surfaces, text) with the brand hue */
@@ -377,6 +382,7 @@ export function generateTheme(seed: ThemeSeed): SubTheme {
       radius: seed.radius === 'full' ? '9999px' : `${seed.radius ?? 0}rem`,
       borderWidth: `${seed.borderWidth ?? 2}px`,
       density: seed.density ?? 'comfortable',
+      ...(seed.corners === 'squircle' ? { cornerShape: 'squircle' as const } : {}),
     },
     colors: { light, dark },
   }

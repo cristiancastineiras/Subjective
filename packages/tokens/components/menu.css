@@ -4,7 +4,8 @@
 :root {
   --sub-menu-radius: var(--sub-surface-radius); /* @length 0 2 rem | Corner radius */
   --sub-menu-border-width: var(--sub-surface-border-width); /* @length 0 8 px | Border width */
-  --sub-menu-item-radius: var(--sub-item-radius); /* @length 0 1 rem | Item corner radius */
+  --sub-menu-padding: var(--sub-space-1); /* @length 0 1 rem | Inner padding around the items */
+  --sub-menu-item-radius: max(var(--sub-nested-radius-min), calc(var(--sub-menu-radius) - var(--sub-menu-border-width) - var(--sub-menu-padding))); /* @length 0 1 rem | Item corner radius (concentric with the menu) */
   --sub-menu-item-padding-block: var(--sub-control-padding-block); /* @length 0 2 rem | Item vertical padding */
   --sub-menu-item-padding-inline: var(--sub-control-padding-inline); /* @length 0 3 rem | Item horizontal padding */
   --sub-menu-min-width: 12rem; /* @length 6 30 rem | Minimum menu width */

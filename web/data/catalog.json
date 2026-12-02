@@ -2505,22 +2505,22 @@
     {
       "id": "example-checkout",
       "title": "Checkout",
-      "description": "A one-page checkout in the style of hosted payment pages: the order summary next to the payment form, card fields with the right autofill tokens and number keyboards, and a result that says what happened."
+      "description": "A one-page checkout in the style of hosted payment pages: what you pay and when on the left, the payment form on the right, card fields with the right autofill tokens and number keyboards, and a result that says what happened."
     },
     {
       "id": "example-dashboard",
       "title": "Payments overview",
-      "description": "A payments dashboard: a date range that updates every figure, key figures whose trend is arrow and words, a sortable table of recent payments with readable statuses, a monthly goal and an export that confirms itself."
+      "description": "A payments dashboard in a real app shell: sidebar navigation with icons, a header with search, notifications and the account, key figures that follow the date range, the monthly goal, the next payout and a sortable table of recent payments."
     },
     {
       "id": "example-navbar",
       "title": "App navbar",
-      "description": "The top of a product: brand, navigation with a disclosure group (not an ARIA menu), search, notifications whose count is in the name, an account menu, breadcrumbs and the page's tabs."
+      "description": "The top of a product: brand, navigation whose groups open as dropdowns (disclosure, not an ARIA menu), search in a dialog, notifications whose count is in the name, the account menu, then the page: breadcrumbs, title, status, actions and its tabs."
     },
     {
       "id": "example-pricing",
       "title": "Pricing",
-      "description": "A pricing page: monthly or yearly prices that update every plan (and say so), three plans as cards with their features as real lists, the recommended one marked in words, and the questions people ask before paying."
+      "description": "A pricing page: monthly or yearly prices that update every plan (and say so), three plans of equal height with the recommended one marked in words and by its edge, features as real lists, and the questions people ask before paying."
     },
     {
       "id": "example-sign-in",

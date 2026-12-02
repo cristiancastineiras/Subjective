@@ -42,6 +42,7 @@ export class SubSpinner extends LitElement {
         border: var(--sub-spinner-thickness) solid var(--sub-color-surface-sunken);
         border-block-start-color: var(--sub-color-accent);
         border-radius: 50%;
+        corner-shape: round; /* a circle stays a circle, whatever --sub-corner-shape says */
         animation: spin 0.9s linear infinite;
       }
 

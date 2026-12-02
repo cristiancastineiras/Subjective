@@ -124,7 +124,8 @@ test.describe('select (our own, not the native one)', () => {
     const radius = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).borderTopLeftRadius)
     expect(await radius('sub-select#single .trigger')).toBe('9999px')
     expect(await radius('sub-select#single .panel')).toBe('16px') // --sub-surface-radius-max
-    expect(await radius('sub-select#single .option')).toBe('8px') // --sub-item-radius-max
+    // options are concentric with the panel: 16px - 2px border - 4px padding
+    expect(await radius('sub-select#single .option')).toBe('10px')
   })
 })
 

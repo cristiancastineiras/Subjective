@@ -22,12 +22,30 @@
   --sub-control-min-size: var(--sub-target-size);
   --sub-control-font-size: var(--sub-text-md);
 
-  /* ---- Corner tiers. CONTROLS (buttons, fields, chips) may be a full pill; panels and the items inside
-     them are capped so a "fully rounded" theme never turns a dialog, a menu or an option into a circle. ---- */
-  --sub-surface-radius-max: var(--sub-radius-xl); /* dialogs, drawers, menus, popups, cards, tables */
-  --sub-item-radius-max: var(--sub-radius-md); /* options, menu items, nav items, calendar days */
-  --sub-surface-radius: min(var(--sub-control-radius), var(--sub-surface-radius-max));
+  /* ---- Corner tiers: ONE master radius (--sub-control-radius) and a scale by size, so the whole library
+     changes shape together and stays in proportion. The bigger the element, the rounder; what sits closest to
+     the user (sheets, floating buttons) is the roundest. Controls may be a full pill; everything else is capped,
+     so a "fully rounded" theme never turns a badge, a dialog, a menu or an option into a circle.
+       small    x0.5 (max 12px)  badges, code, tooltips, progress bars, skeletons, swatches
+       control  x1               buttons, fields, chips, tabs, segmented, pagination
+       surface  x1.5 (max 16px)  cards, menus, popovers, listboxes, alerts, toasts, tables, calendars
+       sheet    x2 (max 24px)    dialogs, drawers, bottom sheets
+       item     x1 (max 8px)     nav items and other items that stand on their own
+     Anything NESTED inside a padded surface is concentric: inner = outer - border - padding, never below
+     --sub-nested-radius-min (the "golden formula"; menu items, options, calendar days, close buttons). ---- */
+  --sub-small-radius-max: var(--sub-radius-lg);
+  --sub-surface-radius-max: var(--sub-radius-xl);
+  --sub-sheet-radius-max: var(--sub-radius-2xl);
+  --sub-item-radius-max: var(--sub-radius-md);
+  --sub-small-radius: min(calc(var(--sub-control-radius) * 0.5), var(--sub-small-radius-max));
+  --sub-surface-radius: min(calc(var(--sub-control-radius) * 1.5), var(--sub-surface-radius-max));
+  --sub-sheet-radius: min(calc(var(--sub-control-radius) * 2), var(--sub-sheet-radius-max));
   --sub-item-radius: min(var(--sub-control-radius), var(--sub-item-radius-max));
+  /* floor of a nested corner: 0 when the style is square, 2-4px once it is rounded (never a sharp inner corner) */
+  --sub-nested-radius-min: min(var(--sub-small-radius), var(--sub-radius-sm));
+  /* round | squircle (continuous curvature, where supported: elsewhere it stays round). Set it to squircle for an
+     Apple-like softer corner; give it a slightly larger radius, a squircle reads less round at the same value. */
+  --sub-corner-shape: round;
 
   /* ---- Shared SURFACE shape: dialogs, alerts, menus, cards ---- */
   --sub-surface-border-width: var(--sub-border-width-base);

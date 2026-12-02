@@ -4,4 +4,5 @@
 :root {
   --sub-image-caption-size: var(--sub-text-sm); /* @length 0.75 1.5 rem | Caption text size */
   --sub-image-border-width: 0px; /* @length 0 6 px | Border width */
+  --sub-image-radius: var(--sub-surface-radius); /* @length 0 2 rem | Corner radius (a card cover sets it to 0: the card clips it) */
 }

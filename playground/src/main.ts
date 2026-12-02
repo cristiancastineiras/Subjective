@@ -312,6 +312,8 @@ function render(route: Route) {
     codeDemo = { id: demo.id, html: demo.html }
     codeBlock.open = false
     codePanel?.clear()
+    // an example is a whole screen: it gets the full width, its editor goes underneath
+    $('workbench').dataset.layout = demo.group === 'Examples' ? 'stacked' : 'split'
     workbench = ready.workbench!.mountWorkbench(demo, { compact: density.checked, style: style.checked ? 'minimal' : undefined })
     renderPager(demo.id)
   }

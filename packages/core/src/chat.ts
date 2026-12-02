@@ -165,6 +165,7 @@ export class SubChat extends LitElement {
         inline-size: 0.5rem;
         block-size: 0.5rem;
         border-radius: 50%;
+        corner-shape: round; /* a circle stays a circle, whatever --sub-corner-shape says */
         background: currentColor;
         animation: pulse 1s ease-in-out infinite;
       }

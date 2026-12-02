@@ -66,7 +66,13 @@ export class SubChatMessage extends LitElement {
         overflow-wrap: anywhere;
       }
 
+      /* separate radii: the corner under the sender's name is tighter, so the bubble points at who said it */
+      :host(:not([sender='user'])) .body {
+        border-start-start-radius: var(--sub-small-radius);
+      }
+
       :host([sender='user']) .body {
+        border-start-end-radius: var(--sub-small-radius);
         background: var(--sub-color-accent-subtle);
         color: var(--sub-color-on-accent-subtle);
         border-color: var(--sub-color-accent);

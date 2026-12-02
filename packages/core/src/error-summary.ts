@@ -45,7 +45,8 @@ export class SubErrorSummary extends LitElement {
 
       .summary {
         padding: var(--sub-error-summary-padding);
-        border: var(--sub-error-summary-border-width) solid var(--sub-color-danger);
+        /* like <sub-alert>: a quiet tinted edge; the icon, the heading and the links say it is about errors */
+        border: var(--sub-error-summary-border-width) solid color-mix(in srgb, var(--sub-color-danger) 32%, var(--sub-color-danger-subtle));
         border-radius: var(--sub-error-summary-radius);
         background: var(--sub-color-danger-subtle);
         color: var(--sub-color-text);
@@ -58,6 +59,12 @@ export class SubErrorSummary extends LitElement {
         margin: 0 0 var(--sub-space-2);
         font-size: var(--sub-text-lg);
         font-weight: var(--sub-weight-semibold);
+        line-height: var(--sub-leading-snug);
+        color: var(--sub-color-text);
+      }
+
+      h2 svg {
+        flex: none;
         color: var(--sub-color-danger);
       }
 

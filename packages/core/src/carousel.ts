@@ -93,7 +93,7 @@ export class SubCarousel extends LitElement {
         block-size: var(--sub-carousel-control-size);
         padding: 0 var(--sub-space-2);
         border: var(--sub-carousel-border-width) solid var(--sub-color-border);
-        border-radius: var(--sub-carousel-radius);
+        border-radius: var(--sub-control-radius); /* buttons: the control tier, like every sibling button */
         background: var(--sub-color-surface);
         color: var(--sub-color-text);
         font: var(--sub-weight-semibold) var(--sub-text-md) / 1 var(--sub-font-sans);

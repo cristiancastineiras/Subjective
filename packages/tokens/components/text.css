@@ -3,5 +3,5 @@
  * Each token ends with a trailing comment: @type min max unit | description (read by the playground). */
 :root {
   --sub-text-code-padding-inline: 0.375rem; /* @length 0 1 rem | Code horizontal padding */
-  --sub-text-code-radius: var(--sub-control-radius); /* @length 0 1 rem | Code corner radius */
+  --sub-text-code-radius: var(--sub-small-radius); /* @length 0 1 rem | Code corner radius */
 }

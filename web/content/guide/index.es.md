@@ -31,7 +31,7 @@ Cambia un token compartido y todos los componentes lo siguen; cambia uno de comp
 ```css {file="tu.css"}
 :root {
   --sub-control-radius: 0.5rem;    /* todos los controles redondeados */
-  --sub-tabs-indicator-width: 6px; /* barra de pestaña elegida más gruesa */
+  --sub-tabs-indicator-width: 3px; /* subrayado de pestaña elegida más marcado */
   --sub-focus-width: 4px;
 }
 ```
@@ -44,13 +44,46 @@ Los tokens de componente como `--sub-button-radius` apuntan a `--sub-control-rad
 
 ## Esquinas
 
-Tres niveles, para que «totalmente redondeado» nunca convierta un menú en un círculo:
+Todas las esquinas salen de un único radio maestro, `--sub-control-radius` (0 en el estilo en crudo). El resto sigue las reglas habituales del diseño de esquinas.
 
-| Token | Para | Valor |
-| --- | --- | --- |
-| `--sub-control-radius` | botones, campos, chips, pestañas | cualquiera, `9999px` para píldoras |
-| `--sub-surface-radius` | diálogos, paneles, menús, capas, tarjetas, tablas | `min(control, --sub-surface-radius-max: 1rem)` |
-| `--sub-item-radius` | opciones, elementos de menú y de navegación, días del calendario | `min(control, --sub-item-radius-max: 0.5rem)` |
+**Una escala por tamaño.** Cuanto más grande es el elemento, más redondo. Cada nivel tiene un tope, así que «totalmente redondeado» nunca convierte una insignia, un menú o un diálogo en un círculo.
+
+| Nivel | Token | A partir del radio maestro R | Para | R = 8px | R = píldora |
+| --- | --- | --- | --- | --- | --- |
+| small | `--sub-small-radius` | R × 0,5, máximo 12px | insignias, código, tooltips, progreso, skeletons | 4px | 12px |
+| control | `--sub-control-radius` | R | botones, campos, chips, pestañas, segmentados | 8px | píldora |
+| surface | `--sub-surface-radius` | R × 1,5, máximo 16px | tarjetas, menús, popovers, alertas, toasts, tablas | 12px | 16px |
+| sheet | `--sub-sheet-radius` | R × 2, máximo 24px | diálogos, paneles laterales, hojas inferiores | 16px | 24px |
+| item | `--sub-item-radius` | R, máximo 8px | elementos de navegación y otros elementos sueltos | 8px | 8px |
+
+**Las esquinas anidadas son concéntricas.** Interior = exterior − borde − padding, nunca por debajo de `--sub-nested-radius-min` (0 si es cuadrado, 2–4px en cuanto se redondea) y nunca más redonda que un control. Se aplica a los elementos de menú, las opciones, los días del calendario, las acciones de los toasts, las asas de la lista ordenable y los botones de cerrar de diálogos, alertas y tours.
+
+**Los medios a sangre se recortan** al radio interior. El slot `cover` de una tarjeta recorta a radio de la tarjeta − borde, y un `<sub-image>` dentro quita su propia esquina.
+
+**Radios separados cuando un borde pertenece a otra cosa.** Las hojas inferiores solo redondean el borde superior. Los controles unidos (input-number, el botón del selector de fecha) solo redondean sus esquinas exteriores. Las pestañas solo redondean arriba. Una burbuja de chat estrecha la esquina bajo el nombre de quien habla.
+
+**Los hermanos coinciden; la jerarquía por forma es opcional.** `--sub-button-primary-radius`, `--sub-button-secondary-radius` y `--sub-button-tertiary-radius` no tienen valor por defecto.
+
+```css {file="theme.css"}
+:root {
+  --sub-control-radius: 0.5rem;                    /* toda la librería: 4 / 8 / 12 / 16px */
+  --sub-button-primary-radius: var(--sub-radius-full); /* opcional: la acción principal es la única píldora */
+  --sub-corner-shape: squircle;                    /* opcional: curvatura continua donde se admita */
+}
+```
+
+**Los squircles son un solo token.** `--sub-corner-shape: squircle` da curvatura continua donde el navegador admite `corner-shape`, y se queda redondo en el resto. Los círculos de verdad (el botón del switch, los spinners) siguen siendo círculos. En el Theme SDK usa `shape.cornerShape` o `generateTheme({ corners: 'squircle' })`; en el Studio, usa *Squircle corners*.
+
+La escala primitiva es `--sub-radius-none`, `-xs` (2px), `-sm` (4px), `-md` (8px), `-lg` (12px), `-xl` (16px), `-2xl` (24px) y `-full`.
+
+## Estado sin franjas
+
+El estado se indica con una forma y un peso, nunca solo con color ni con una franja gruesa de color:
+
+- **Las alertas** tienen un fondo teñido, un borde teñido discreto, un icono distinto para cada gravedad y las palabras.
+- **La navegación** marca la página actual con una fila rellena (vertical) o un subrayado de 2px (horizontal), siempre con más peso. Los grupos de un menú horizontal se abren como desplegables que se cierran con Esc, cuando el foco sale de ellos o al pulsar fuera. `data-icon` añade un icono a un enlace.
+- **Las pestañas** son pestañas subrayadas, sin relleno. La selección del árbol es una fila rellena. «En esta página» ilumina su propio tramo de un raíl fino.
+- **Colores forzados**: cada indicador pasa a ser un borde o un subrayado, así que nunca desaparece.
 
 ## Temas
 
@@ -85,7 +118,7 @@ El **Studio**, la primera página del playground, es una app completa hecha solo
 
 ## Style packs
 
-Un style pack es un aspecto completo hecho solo con valores de tokens y limitado a un atributo. SUB incluye **Minimal**: el aspecto neutro, suavemente redondeado y con algo de elevación de kits como shadcn/ui (paleta zinc, esquinas de 0,5rem, bordes de 1px, sombras suaves, controles de 14px), sin dejar de cumplir WCAG 2.2 AA:
+Un style pack es un aspecto completo hecho solo con valores de tokens y limitado a un atributo. SUB incluye **Minimal**: el aspecto neutro, suavemente redondeado y con algo de elevación de kits como shadcn/ui (paleta zinc, radio maestro de 8px sobre la escala por tamaño, bordes de 1px, sombras suaves, controles de 14px), sin dejar de cumplir WCAG 2.2 AA:
 
 ```ts {file="main.ts"}
 import '@sub/tokens/theme.css'

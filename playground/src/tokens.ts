@@ -35,12 +35,14 @@ export const globalTokens: Array<{ group: string; controls: TokenControl[] }> = 
   {
     group: 'Shape (all controls)',
     controls: [
-      L('--sub-control-radius', 'Corner radius of every control', 0, 2, 'rem'),
+      L('--sub-control-radius', 'Master corner radius: controls; every other tier derives from it', 0, 2, 'rem'),
       L('--sub-control-border-width', 'Border width of every control', 0, 8, 'px'),
       L('--sub-control-padding-block', 'Vertical padding of every control', 0, 2, 'rem'),
       L('--sub-control-padding-inline', 'Horizontal padding of every control', 0, 3, 'rem'),
       L('--sub-control-min-size', 'Minimum target size (2.75rem = 44px)', 1, 4, 'rem'),
-      L('--sub-surface-radius', 'Corner radius of dialogs, alerts, menus', 0, 2, 'rem'),
+      L('--sub-small-radius', 'Corner radius of badges, code, tooltips (x0.5)', 0, 1, 'rem'),
+      L('--sub-surface-radius', 'Corner radius of cards, menus, alerts (x1.5)', 0, 2, 'rem'),
+      L('--sub-sheet-radius', 'Corner radius of dialogs, drawers, sheets (x2)', 0, 2, 'rem'),
       L('--sub-surface-border-width', 'Border width of dialogs, alerts, menus', 0, 8, 'px'),
     ],
   },

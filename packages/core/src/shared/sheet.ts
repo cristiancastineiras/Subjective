@@ -99,8 +99,9 @@ export const bottomSheet = (container: string, panel: string): CSSResult =>
       overflow: auto;
       overscroll-behavior: contain;
       border-block-start: var(--sub-surface-border-width) solid var(--sub-color-border);
-      border-start-start-radius: var(--sub-surface-radius);
-      border-start-end-radius: var(--sub-surface-radius);
+      /* a bottom sheet: the largest, closest-to-the-thumb corner, and only on the top edge (the bottom is the screen's) */
+      border-start-start-radius: var(--sub-sheet-radius);
+      border-start-end-radius: var(--sub-sheet-radius);
       background: var(--sub-color-surface-raised);
       padding-block-end: env(safe-area-inset-bottom);
       translate: 0 var(--sub-motion-distance);

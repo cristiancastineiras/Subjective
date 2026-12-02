@@ -287,7 +287,7 @@ export const listboxStyles = css`
   .box {
     border: var(--sub-field-border-width) solid var(--sub-field-border-color, var(--sub-color-border));
     box-shadow: var(--sub-shadow-control, none);
-    border-radius: min(var(--sub-listbox-item-radius), 0.375rem);
+    border-radius: var(--sub-nested-radius-min); /* a small square nested in the option */
     background: var(--sub-color-surface);
     color: var(--sub-color-on-accent);
   }

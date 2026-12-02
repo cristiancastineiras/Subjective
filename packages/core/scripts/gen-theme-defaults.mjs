@@ -21,10 +21,12 @@ const camel = (s) => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
 const keys = Object.keys(decls(read('themes/light.css'))).filter((k) => k.startsWith('--sub-color-') && !k.includes('overlay'))
 const out = (vars) => Object.fromEntries(keys.map((k) => [camel(k.replace('--sub-color-', '')), resolve(vars, k)]))
 
-// Component tokens whose default is an expression over other tokens: `--sub-button-radius: var(--sub-control-radius)`.
+// Tokens whose default is an expression over other tokens: the semantic tiers (`--sub-surface-radius: min(calc(
+// var(--sub-control-radius) * 1.5), ...)`) and the component tokens (`--sub-button-radius: var(--sub-control-radius)`).
 // A custom property is resolved where it is DECLARED, so overriding the shared token on a descendant does not reach
 // these; the SDK re-declares them in the same scope (see deriveTokens).
-const componentDefaults = {}
+const semantic = decls(read('semantic.css'))
+const componentDefaults = Object.fromEntries(Object.entries(semantic).filter(([, v]) => v.includes('var(')))
 const dir = fileURLToPath(new URL('../../tokens/components/', import.meta.url))
 for (const f of readdirSync(dir).filter((f) => f.endsWith('.css') && f !== 'index.css')) {
   for (const [, name, value] of readFileSync(dir + f, 'utf8').matchAll(/(--sub-[\w-]+)\s*:\s*([^;]+);/g)) {
@@ -46,7 +48,6 @@ const compactShared = {
   '--sub-field-gap': 'var(--sub-space-4)',
   '--sub-section-gap': 'var(--sub-space-8)',
 }
-const semantic = decls(read('semantic.css'))
 const comfortableShared = Object.fromEntries(Object.keys(compactShared).map((k) => [k, semantic[k]]))
 for (const [k, v] of Object.entries(comfortableShared)) if (v === undefined) throw new Error(`semantic.css has no ${k}`)
 const known = new Set(Object.keys(compactShared))
@@ -142,7 +143,8 @@ export const defaultColors = {
 
 export type ColorKey = keyof (typeof defaultColors)['light']
 
-export const componentTokenDefaults: Record<string, string> = ${JSON.stringify(componentDefaults, null, 2)}
+/** Every token defined as an expression over other tokens (semantic tiers, then component tokens): deriveTokens */
+export const derivedTokenDefaults: Record<string, string> = ${JSON.stringify(componentDefaults, null, 2)}
 
 /** Shared tokens the compact density changes (the derived component tokens are re-declared by deriveTokens) */
 export const densityTokens: Record<'compact' | 'comfortable', Record<string, string>> = ${JSON.stringify({ compact: compactShared, comfortable: comfortableShared }, null, 2)}
