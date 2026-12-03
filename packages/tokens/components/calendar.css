@@ -7,5 +7,7 @@
   --sub-calendar-radius: var(--sub-surface-radius); /* @length 0 2 rem | Corner radius */
   --sub-calendar-border-width: var(--sub-control-border-width); /* @length 0 8 px | Border width */
   --sub-calendar-padding: var(--sub-space-3); /* @length 0 2 rem | Inner padding */
-  --sub-calendar-gap: 0.25rem; /* @length 0 1 rem | Space between days */
+  --sub-calendar-gap: 0.25rem; /* @length 0 1 rem | Space between weeks (a range band runs unbroken across a week) */
+  --sub-calendar-range-background: var(--sub-color-accent-subtle); /* @color | Band behind the days inside a range */
+  --sub-calendar-today-mark-size: 0.3125rem; /* @length 0.125 0.5 rem | Dot under today's number */
 }

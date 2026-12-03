@@ -3,13 +3,13 @@ import { defineBreadcrumbs } from '@sub/core/breadcrumbs'
 import { defineButton } from '@sub/core/button'
 import { defineCard } from '@sub/core/card'
 import { defineDescriptions } from '@sub/core/descriptions'
-import { defineDialog } from '@sub/core/dialog'
+import { defineAvatar } from '@sub/core/avatar'
+import { defineCommand } from '@sub/core/command'
 import { defineDropdown } from '@sub/core/dropdown'
 import { defineFlex } from '@sub/core/flex'
 import { defineGrid } from '@sub/core/grid'
 import { defineHeading } from '@sub/core/heading'
 import { defineIconButton } from '@sub/core/icon-button'
-import { defineInput } from '@sub/core/input'
 import { defineLayout } from '@sub/core/layout'
 import { defineList } from '@sub/core/list'
 import { defineNavMenu } from '@sub/core/nav-menu'
@@ -23,7 +23,7 @@ export default {
   id: "example-navbar",
   title: "App navbar",
   group: "Examples",
-  description: "The top of a product: brand, navigation whose groups open as dropdowns (disclosure, not an ARIA menu), search in a dialog, notifications whose count is in the name, the account menu, then the page: breadcrumbs, title, status, actions and its tabs.",
+  description: "The top of a product: brand, navigation whose groups open as dropdowns (disclosure, not an ARIA menu), search in a command palette (Ctrl+K), notifications whose count is in the name, the account menu, then the page: breadcrumbs, title, status, actions and its tabs.",
   define: () => {
     defineShell()
     defineLayout()
@@ -42,15 +42,15 @@ export default {
     defineStatistic()
     defineList()
     defineDescriptions()
-    defineDialog()
-    defineInput()
+    defineCommand()
+    defineAvatar()
   },
   html: `
 <sub-layout embedded class="wide" style="border: var(--sub-border-width-thin) solid var(--sub-color-border-subtle); border-radius: var(--sub-surface-radius); overflow: clip; --sub-shell-padding: var(--sub-space-6)">
   <sub-flex slot="header" justify="between" align="center" gap="4" wrap style="flex: 1">
     <sub-flex align="center" gap="4" wrap>
       <sub-button variant="tertiary" href="#home" style="flex: none; --sub-button-tertiary-color: var(--sub-color-text); --sub-button-font-size: var(--sub-text-lg)">
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="vertical-align: middle; margin-inline-end: var(--sub-space-1)"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M12 5l6 10.5H6z" style="fill: var(--sub-color-surface)"/></svg>
+        <svg slot="icon-start" aria-hidden="true" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M12 5l6 10.5H6z" style="fill: var(--sub-color-surface)"/></svg>
         Acme
       </sub-button>
       <sub-nav-menu label="Main" orientation="horizontal">
@@ -61,9 +61,10 @@ export default {
       </sub-nav-menu>
     </sub-flex>
     <sub-flex align="center" gap="2">
-      <sub-icon-button icon="search" label="Search" id="open-search"></sub-icon-button>
-      <sub-icon-button icon="notifications" label="Notifications, 3 unread"></sub-icon-button>
-      <sub-dropdown label="Ada Lovelace">
+      <sub-icon-button icon="search" label="Search" shortcut="Ctrl+K" id="open-search"></sub-icon-button>
+      <sub-icon-button icon="notifications" label="Notifications" badge="3" badge-label="3 unread"></sub-icon-button>
+      <sub-dropdown label="Ada Lovelace" variant="tertiary">
+        <sub-avatar slot="start" name="Ada Lovelace" size="sm" decorative></sub-avatar>
         <sub-option value="profile">Profile</sub-option>
         <sub-option value="settings">Account settings</sub-option>
         <sub-option value="sign-out">Sign out</sub-option>
@@ -136,23 +137,21 @@ export default {
     </sub-tabs>
   </sub-stack>
 
-  <sub-dialog id="search" heading="Search" description="Projects, deployments and documentation." dismiss="any">
-    <sub-stack gap="4">
-      <sub-input type="search" name="q" label="Search Acme" autocomplete="off" no-indicator></sub-input>
-      <sub-list label="Recent">
-        <sub-list-item><a href="#atlas">Atlas</a><sub-text tone="muted" size="sm">Project · Production</sub-text></sub-list-item>
-        <sub-list-item><a href="#billing-api">Billing API</a><sub-text tone="muted" size="sm">Project · Preview</sub-text></sub-list-item>
-        <sub-list-item><a href="#docs-domains">Custom domains</a><sub-text tone="muted" size="sm">Documentation</sub-text></sub-list-item>
-      </sub-list>
-    </sub-stack>
-  </sub-dialog>
+  <sub-command id="search" label="Search Acme" placeholder="Search projects, pages and commands…" shortcut="mod+k">
+    <sub-option href="#atlas" group="Projects" description="Production">Atlas</sub-option>
+    <sub-option href="#billing-api" group="Projects" description="Preview">Billing API</sub-option>
+    <sub-option value="deploy" group="Commands">Deploy Atlas</sub-option>
+    <sub-option value="invite" group="Commands">Invite people</sub-option>
+    <sub-option href="#docs-domains" group="Documentation" description="Point your own domain at a project">Custom domains</sub-option>
+  </sub-command>
 </sub-layout>
 `,
   tokens: ["shell", "nav-menu", "tabs", "button"],
   keyboard: [
     ["Tab", "Brand, each link, the Products group, search, notifications, account, then the page"],
     ["Enter, Space", "Open the Products group or the account menu"],
-    ["Esc", "Close the open group (focus goes back to its button) or the search dialog"],
+    ["Ctrl+K, ⌘K", "Open the command palette"],
+    ["Esc", "Close the open group (focus goes back to its button) or the command palette"],
     ["Arrow keys", "Move inside the account menu and between tabs"],
   ],
   setup(preview, log) {
@@ -166,10 +165,15 @@ export default {
       link?.setAttribute('aria-current', 'page')
       log(`Navigated to ${link?.textContent}`)
     })
-    const search = preview.querySelector<HTMLElementTagNameMap['sub-dialog']>('#search')
+    const search = preview.querySelector<HTMLElementTagNameMap['sub-command']>('#search')
+    search?.addEventListener('sub-select', (event) => log(`Command: ${(event as CustomEvent<{ label: string }>).detail.label}`))
+    search?.addEventListener('sub-navigate', (event) => {
+      event.preventDefault()
+      log(`Go to ${(event as CustomEvent<{ href: string }>).detail.href}`)
+    })
     preview.querySelector('#open-search')?.addEventListener('click', () => {
       search?.show()
-      log('Search opened in a dialog; Esc or a click outside closes it')
+      log('Search opened: a command palette (also Ctrl+K / ⌘K); Esc closes it')
     })
     const deploy = preview.querySelector<HTMLElementTagNameMap['sub-button']>('#deploy')
     deploy?.addEventListener('click', () => {

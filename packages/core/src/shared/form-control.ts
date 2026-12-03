@@ -216,6 +216,10 @@ export abstract class SubFormControl extends LitElement {
   protected customFlags(): ValidityStateFlags {
     return {}
   }
+  /** Message for a `customError` that `customFlags` raised (a rule no standard flag names) */
+  protected customErrorMessage(): string {
+    return ''
+  }
   protected messageContext(): MessageContext {
     return { label: this.label }
   }
@@ -292,6 +296,7 @@ export abstract class SubFormControl extends LitElement {
   private friendlyMessage(flags: ValidityStateFlags, native: NativeControl | null): string {
     const ctx = this.messageContext()
     for (const key of MESSAGE_ORDER) if (flags[key]) return messages[key](ctx)
+    if (flags.customError) return this.customErrorMessage()
     return native?.validationMessage ?? ''
   }
 

@@ -6,4 +6,7 @@
   --sub-carousel-gap: var(--sub-space-2); /* @length 0 2 rem | Space between controls */
   --sub-carousel-radius: var(--sub-surface-radius); /* @length 0 2 rem | Corner radius */
   --sub-carousel-border-width: var(--sub-control-border-width); /* @length 0 8 px | Border width */
+  --sub-carousel-duration: var(--sub-duration-slow); /* @length 0 1000 ms | Slide animation (0 when motion is reduced) */
+  --sub-carousel-dot-size: 0.5rem; /* @length 0.25 1 rem | Size of a slide pip (the current one is three times as long) */
+  --sub-carousel-dot-target: var(--sub-target-size); /* @length 1.5 3 rem | Width of the target around each pip */
 }

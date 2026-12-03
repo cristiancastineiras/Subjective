@@ -25,6 +25,7 @@
   --sub-calendar-cell-size: var(--sub-control-min-size);
   --sub-card-padding: var(--sub-surface-padding);
   --sub-carousel-control-size: var(--sub-control-min-size);
+  --sub-carousel-dot-target: var(--sub-target-size);
   --sub-checkbox-min-size: var(--sub-control-min-size);
   --sub-chip-min-size: var(--sub-control-min-size);
   --sub-color-picker-swatch-size: var(--sub-control-min-size);
@@ -56,6 +57,7 @@
   --sub-tabs-padding-block: var(--sub-control-padding-block);
   --sub-tabs-min-size: var(--sub-control-min-size);
   --sub-tree-min-size: var(--sub-control-min-size);
+  --sub-video-control-size: var(--sub-target-size);
 }
 
 [data-sub-density='comfortable'],
@@ -81,6 +83,7 @@
   --sub-calendar-cell-size: var(--sub-control-min-size);
   --sub-card-padding: var(--sub-surface-padding);
   --sub-carousel-control-size: var(--sub-control-min-size);
+  --sub-carousel-dot-target: var(--sub-target-size);
   --sub-checkbox-min-size: var(--sub-control-min-size);
   --sub-chip-min-size: var(--sub-control-min-size);
   --sub-color-picker-swatch-size: var(--sub-control-min-size);
@@ -112,4 +115,5 @@
   --sub-tabs-padding-block: var(--sub-control-padding-block);
   --sub-tabs-min-size: var(--sub-control-min-size);
   --sub-tree-min-size: var(--sub-control-min-size);
+  --sub-video-control-size: var(--sub-target-size);
 }

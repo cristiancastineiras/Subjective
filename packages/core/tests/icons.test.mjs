@@ -9,7 +9,7 @@ const config = JSON.parse(readFileSync(new URL('../icons.config.json', import.me
 const generated = read('shared/material-icons.ts')
 
 /** Files that take an icon NAME at runtime: the only ones allowed to import the whole catalogue */
-const BY_NAME = new Set(['icon.ts', 'icon-button.ts', 'nav-menu.ts' /* data-icon on its links */])
+const BY_NAME = new Set(['icon.ts', 'icon-button.ts'])
 
 test('only the components that take an icon name import the full catalogue', () => {
   const files = [...readdirSync(src).map((f) => f), ...readdirSync(new URL('shared/', src)).map((f) => `shared/${f}`)].filter((f) => f.endsWith('.ts'))

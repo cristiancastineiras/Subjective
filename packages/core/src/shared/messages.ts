@@ -84,6 +84,10 @@ export const defaultMessages = {
   tourClose: 'Close tour',
   tourFinish: 'Finish',
   results: (n: number) => (n === 1 ? '1 result' : `${n} results`),
+  noResultsFor: (query: string) => `No results for “${query}”`,
+  sparklineSummary: (label: string, first: string, last: string, low: string, high: string) =>
+    `${label ? `${label}: ` : ''}from ${first} to ${last}, lowest ${low}, highest ${high}`,
+  commandHint: 'Up and down arrows to move, Enter to run, Esc to close',
   search: (label: string) => `Search ${label}`,
   done: 'Done',
   selectedCount: (n: number) => (n === 1 ? '1 selected' : `${n} selected`),
@@ -126,6 +130,8 @@ export const defaultMessages = {
   levelN: (n: number) => `Level ${n}`,
   pause: 'Pause',
   play: 'Play',
+  stopSlides: 'Stop automatic slide show',
+  startSlides: 'Start automatic slide show',
   previousSlide: 'Previous slide',
   nextSlide: 'Next slide',
   slideOf: (n: number, total: number) => `${n} of ${total}`,
@@ -154,13 +160,90 @@ export const defaultMessages = {
   chatHint: 'Enter sends, Shift+Enter adds a new line.',
 } as const
 
-export type Messages = {
-  -readonly [K in keyof typeof defaultMessages]: (typeof defaultMessages)[K]
+/**
+ * Strings of the video player. They ship with <sub-video> (registered when it loads), so no other component carries
+ * them; setMessages() translates them like any other, before or after the player loads.
+ */
+export interface MediaMessages {
+  mute: string
+  unmute: string
+  volume: string
+  seek: string
+  back10: string
+  forward10: string
+  replay: string
+  captions: string
+  playbackSpeed: string
+  pictureInPicture: string
+  fullScreen: string
+  exitFullScreen: string
+  transcript: string
+  videoError: string
+  tryAgain: string
+  muted: string
+  unmuted: string
+  paused: string
+  playing: string
+  captionsOn: string
+  captionsOff: string
+  /** "1 minute 23 seconds": how a screen reader should hear a media time */
+  spokenTime: (seconds: number) => string
+  mediaPosition: (current: string, total: string) => string
 }
 
+/**
+ * Strings of the calendar. They ship with <sub-calendar>, registered when it loads; setMessages() translates them like
+ * any other, before or after it loads.
+ */
+export interface CalendarMessages {
+  /** Name of the month drop-down in the caption */
+  month: string
+  /** Name of the year drop-down in the caption */
+  year: string
+  /** Week-number column: short visible header and the word a screen reader hears before each number */
+  weekShort: string
+  week: string
+  /** A day's accessible name: its full date plus what is special about it */
+  dayLabel: (date: string, state: { today: boolean; selected: boolean; unavailable: boolean; info?: string }) => string
+  /** Spoken after the first click of a range */
+  rangeStarted: (start: string) => string
+  /** Spoken when a range is complete */
+  rangeSelected: (start: string, end: string) => string
+  /** Spoken when Esc drops a half-made range */
+  rangeCancelled: string
+  /** Spoken when a day is added to or removed from a multiple selection */
+  datesSelected: (count: number) => string
+}
+
+/** Strings of the date picker's fields (registered by <sub-date-picker>, which loads the calendar only when needed) */
+export interface DateFieldMessages {
+  /** Hidden names of the two fields of a date range picker */
+  startDate: string
+  endDate: string
+  /** Date range picker: the end comes before the start */
+  rangeOrder: (c: MessageContext) => string
+  /** A typed date that the calendar would not let you pick */
+  dateUnavailable: (c: MessageContext) => string
+}
+
+export type Messages = {
+  -readonly [K in keyof typeof defaultMessages]: (typeof defaultMessages)[K]
+} & MediaMessages &
+  CalendarMessages &
+  DateFieldMessages
+
 export const messages: Messages = { ...defaultMessages } as Messages
+
+/** Keys a translation has set: a component's own defaults never overwrite them */
+const translated = new Set<string>()
 
 /** Replace any message (translation or tone). Call once at start-up. */
 export function setMessages(next: Partial<Messages>): void {
   Object.assign(messages, next)
+  for (const key of Object.keys(next)) translated.add(key)
+}
+
+/** A component registers the default strings only it needs, when it loads (never over a translation) */
+export function registerMessages(defaults: Partial<Messages>): void {
+  for (const [key, value] of Object.entries(defaults)) if (!translated.has(key)) (messages as unknown as Record<string, unknown>)[key] = value
 }

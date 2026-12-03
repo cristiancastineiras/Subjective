@@ -15,6 +15,7 @@ import { defineNavMenu } from '@sub/core/nav-menu'
 import { defineProgress } from '@sub/core/progress'
 import { defineSegmented } from '@sub/core/segmented'
 import { defineShell } from '@sub/core/shell'
+import { defineSparkline } from '@sub/core/sparkline'
 import { defineStatistic } from '@sub/core/statistic'
 import { defineTable } from '@sub/core/table'
 import { defineText } from '@sub/core/text'
@@ -29,6 +30,13 @@ const FIGURES: Record<Range, Array<[value: string, trend: Trend, text: string]>>
   '30d': [['48200', 'up', '+12.1%'], ['45910', 'up', '+11.3%'], ['312', 'down', '−4.0%'], ['3.1', 'down', '−0.2 points']],
   '90d': [['139700', 'up', '+21.0%'], ['133050', 'up', '+19.2%'], ['1104', 'up', '+9.1%'], ['3.3', 'up', '+0.3 points']],
 }
+// weekly (7 days: daily) series behind each figure, for its sparkline
+const SERIES: Record<Range, number[][]> = {
+  '7d': [[1610, 1720, 1680, 1790, 1850, 1900, 1930], [1540, 1650, 1610, 1720, 1770, 1810, 1830], [9, 11, 12, 13, 12, 14, 15], [3.3, 3.4, 3.3, 3.5, 3.4, 3.4, 3.4]],
+  '30d': [[9800, 10400, 11900, 11600, 12480], [9300, 9900, 11200, 11100, 11930], [88, 84, 79, 75, 71], [3.4, 3.3, 3.2, 3.2, 3.1]],
+  '90d': [[31200, 33400, 32800, 35100, 36900, 36100, 39800, 41200, 40100, 43900, 46200, 48200], [29800, 31900, 31300, 33500, 35200, 34400, 37900, 39300, 38200, 41800, 44000, 45910], [71, 76, 80, 84, 83, 89, 92, 95, 97, 101, 104, 108], [3.0, 3.1, 3.0, 3.2, 3.2, 3.3, 3.2, 3.3, 3.4, 3.3, 3.3, 3.3]],
+}
+
 const PAYMENTS = [
   { id: 'py_1', customer: 'Ana Ruiz', email: 'ana@northwind.es', amount: 129, method: 'Visa', last4: '4242', status: 'Succeeded', tone: 'success', date: '2026-11-28T14:32' },
   { id: 'py_2', customer: 'Luis Gil', email: 'luis@contoso.fr', amount: 49, method: 'Mastercard', last4: '4444', status: 'Refunded', tone: 'neutral', date: '2026-11-28T09:05' },
@@ -57,6 +65,7 @@ export default {
     defineButton()
     defineMenu()
     defineStatistic()
+    defineSparkline()
     defineCard()
     defineTable()
     defineAvatar()
@@ -68,13 +77,13 @@ export default {
 <sub-layout embedded sider-open class="wide" style="border: var(--sub-border-width-thin) solid var(--sub-color-border-subtle); border-radius: var(--sub-surface-radius); overflow: clip; --sub-shell-sider-width: 15rem; --sub-shell-padding: var(--sub-space-6)">
   <sub-flex slot="header" justify="between" align="center" gap="4" wrap style="flex: 1">
     <sub-button variant="tertiary" href="#home" style="flex: none; --sub-button-tertiary-color: var(--sub-color-text); --sub-button-font-size: var(--sub-text-lg)">
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="vertical-align: middle; margin-inline-end: var(--sub-space-1)"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M12 5l6 10.5H6z" style="fill: var(--sub-color-surface)"/></svg>
+      <svg slot="icon-start" aria-hidden="true" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M12 5l6 10.5H6z" style="fill: var(--sub-color-surface)"/></svg>
       Acme
     </sub-button>
     <sub-flex align="center" gap="2">
-      <sub-icon-button icon="search" label="Search payments"></sub-icon-button>
-      <sub-icon-button icon="notifications" label="Notifications, 2 unread"></sub-icon-button>
-      <sub-dropdown label="Ada Lovelace">
+      <sub-icon-button icon="notifications" label="Notifications" badge="" badge-label="2 unread"></sub-icon-button>
+      <sub-dropdown label="Ada Lovelace" variant="tertiary">
+        <sub-avatar slot="start" name="Ada Lovelace" size="sm" decorative></sub-avatar>
         <sub-option value="profile">Profile</sub-option>
         <sub-option value="team">Team and billing</sub-option>
         <sub-option value="sign-out">Sign out</sub-option>
@@ -103,7 +112,7 @@ export default {
           <sub-option value="30d">30 days</sub-option>
           <sub-option value="90d">90 days</sub-option>
         </sub-segmented>
-        <sub-button variant="secondary" id="export">Export CSV</sub-button>
+        <sub-button variant="secondary" icon="download" id="export">Export CSV</sub-button>
         <sub-menu label="More actions" icon-only>
           <sub-option value="schedule">Schedule a report</sub-option>
           <sub-option value="share">Share dashboard</sub-option>
@@ -112,10 +121,10 @@ export default {
     </sub-flex>
 
     <sub-grid style="--sub-grid-min: 10rem" id="figures">
-      <sub-card><sub-statistic label="Gross volume" prefix="€"></sub-statistic></sub-card>
-      <sub-card><sub-statistic label="Net revenue" prefix="€"></sub-statistic></sub-card>
-      <sub-card><sub-statistic label="New customers"></sub-statistic></sub-card>
-      <sub-card><sub-statistic label="Conversion rate" suffix="%" raw></sub-statistic></sub-card>
+      <sub-card><sub-stack gap="3"><sub-statistic label="Gross volume" prefix="€"></sub-statistic><sub-sparkline label="Gross volume over the period, in euros" area></sub-sparkline></sub-stack></sub-card>
+      <sub-card><sub-stack gap="3"><sub-statistic label="Net revenue" prefix="€"></sub-statistic><sub-sparkline label="Net revenue over the period, in euros" area></sub-sparkline></sub-stack></sub-card>
+      <sub-card><sub-stack gap="3"><sub-statistic label="New customers"></sub-statistic><sub-sparkline label="New customers over the period" area></sub-sparkline></sub-stack></sub-card>
+      <sub-card><sub-stack gap="3"><sub-statistic label="Conversion rate" suffix="%" raw></sub-statistic><sub-sparkline label="Conversion rate over the period, in percent" area></sub-sparkline></sub-stack></sub-card>
     </sub-grid>
 
     <sub-grid style="--sub-grid-min: 20rem">
@@ -152,6 +161,7 @@ export default {
     const table = preview.querySelector<HTMLElementTagNameMap['sub-table']>('#payments')
     const toaster = preview.querySelector<HTMLElementTagNameMap['sub-toaster']>('sub-toaster')
     const figures = [...preview.querySelectorAll<HTMLElementTagNameMap['sub-statistic']>('#figures sub-statistic')]
+    const lines = [...preview.querySelectorAll<HTMLElementTagNameMap['sub-sparkline']>('#figures sub-sparkline')]
     if (!range || !table || !toaster) return
 
     const show = (value: Range) => {
@@ -161,6 +171,8 @@ export default {
         figure.value = v
         figure.trend = trend
         figure.trendText = text
+        const line = lines[i]
+        if (line) line.data = SERIES[value][i]
       })
     }
     show('30d')

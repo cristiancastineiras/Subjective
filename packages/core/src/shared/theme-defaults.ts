@@ -141,6 +141,7 @@ export const derivedTokenDefaults: Record<string, string> = {
   "--sub-calendar-radius": "var(--sub-surface-radius)",
   "--sub-calendar-border-width": "var(--sub-control-border-width)",
   "--sub-calendar-padding": "var(--sub-space-3)",
+  "--sub-calendar-range-background": "var(--sub-color-accent-subtle)",
   "--sub-card-radius": "var(--sub-surface-radius)",
   "--sub-card-border-width": "var(--sub-surface-border-width)",
   "--sub-card-padding": "var(--sub-surface-padding)",
@@ -149,6 +150,8 @@ export const derivedTokenDefaults: Record<string, string> = {
   "--sub-carousel-gap": "var(--sub-space-2)",
   "--sub-carousel-radius": "var(--sub-surface-radius)",
   "--sub-carousel-border-width": "var(--sub-control-border-width)",
+  "--sub-carousel-duration": "var(--sub-duration-slow)",
+  "--sub-carousel-dot-target": "var(--sub-target-size)",
   "--sub-cascader-gap": "var(--sub-space-3)",
   "--sub-chat-radius": "var(--sub-surface-radius)",
   "--sub-chat-border-width": "var(--sub-surface-border-width)",
@@ -169,6 +172,8 @@ export const derivedTokenDefaults: Record<string, string> = {
   "--sub-color-picker-border-width": "var(--sub-control-border-width)",
   "--sub-color-picker-gap": "var(--sub-space-2)",
   "--sub-color-picker-preset-size": "var(--sub-control-min-size)",
+  "--sub-command-radius": "var(--sub-sheet-radius)",
+  "--sub-command-border-width": "var(--sub-surface-border-width)",
   "--sub-descriptions-gap": "var(--sub-space-3)",
   "--sub-descriptions-border-width": "var(--sub-border-width-thin)",
   "--sub-dialog-radius": "var(--sub-sheet-radius)",
@@ -280,6 +285,7 @@ export const derivedTokenDefaults: Record<string, string> = {
   "--sub-sortable-list-padding": "var(--sub-space-2)",
   "--sub-sortable-list-min-size": "var(--sub-control-min-size)",
   "--sub-space-gap": "var(--sub-space-2)",
+  "--sub-sparkline-color": "var(--sub-color-accent)",
   "--sub-spinner-size": "var(--sub-icon-lg)",
   "--sub-splitter-handle-size": "var(--sub-control-min-size)",
   "--sub-statistic-value-size": "var(--sub-text-2xl)",
@@ -331,7 +337,9 @@ export const derivedTokenDefaults: Record<string, string> = {
   "--sub-upload-radius": "var(--sub-surface-radius)",
   "--sub-upload-border-width": "var(--sub-control-border-width)",
   "--sub-upload-padding": "var(--sub-space-6)",
-  "--sub-upload-gap": "var(--sub-space-3)"
+  "--sub-upload-gap": "var(--sub-space-3)",
+  "--sub-video-radius": "var(--sub-surface-radius)",
+  "--sub-video-control-size": "var(--sub-target-size)"
 }
 
 /** Shared tokens the compact density changes (the derived component tokens are re-declared by deriveTokens) */

@@ -38,6 +38,9 @@ await build({
     emptyOutDir: !watch,
     target: 'es2022',
     modulePreload: false,
+    // one stylesheet for the whole site, tied to no chunk: what loads later (a date picker's calendar) must not try
+    // to preload site.css by that name, since Hugo serves it fingerprinted under another one
+    cssCodeSplit: false,
     reportCompressedSize: !watch,
     watch: watch ? { include: ['src/**', '../packages/core/dist/**', '../packages/tokens/**/*.css'] } : null,
     rolldownOptions: {
@@ -47,7 +50,8 @@ await build({
         // (while watching, fixed names: the files are rewritten in place and Hugo reloads the page)
         entryFileNames: watch ? '[name]-dev.js' : '[name]-[hash].js',
         chunkFileNames: watch ? 'chunks/[name].js' : 'chunks/[name]-[hash].js',
-        assetFileNames: ({ names }) => (/\.(woff2?|ttf|otf)$/.test(names?.[0] ?? '') ? 'fonts/[name]-[hash][extname]' : '[name][extname]'),
+        assetFileNames: ({ names }) =>
+          /\.(woff2?|ttf|otf)$/.test(names?.[0] ?? '') ? 'fonts/[name]-[hash][extname]' : /\.css$/.test(names?.[0] ?? '') ? 'site.css' : '[name][extname]',
       },
     },
   },

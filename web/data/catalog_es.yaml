@@ -40,7 +40,7 @@ color-picker:
   description: Selector de color nativo con un valor hexadecimal editable y colores predefinidos con nombre.
 date-picker:
   title: Selector de fecha
-  description: Un campo aaaa-mm-dd que se puede escribir más un calendario emergente; Esc vuelve al campo.
+  description: Un campo aaaa-mm-dd que se puede escribir más un calendario emergente; Esc vuelve al campo. Con mode="range", dos campos (inicio y fin) y un calendario de dos meses; una fecha escrita que el calendario no permitiría también es un error.
 error-summary:
   title: Resumen de errores
   description: Lista cada error con un enlace que lleva el foco a su campo. Úsalo tal cual para la validación del servidor.
@@ -120,6 +120,9 @@ tabs:
 accordion:
   title: Acordeón
   description: Contenido secundario. La cabecera es un botón dentro de un título; el panel es una región que la búsqueda del navegador puede abrir. Nunca escondas información crítica.
+command:
+  title: Paleta de comandos
+  description: Una búsqueda modal sobre comandos y páginas, que se abre con un botón o con Ctrl+K (⌘K en Mac). El cursor se queda en el campo mientras las flechas se mueven, Intro ejecuta, Esc cierra y el foco vuelve a donde estaba.
 confirm-dialog:
   title: Diálogo de confirmación
   description: Confirmación de acciones destructivas. Título y botón concretos, consecuencias explicadas, foco inicial en Cancelar y Esc = Cancelar.
@@ -167,12 +170,18 @@ result:
 skeleton:
   title: Esqueleto
   description: Marcador que imita el diseño real. Un esqueleto con nombre es un estado «ocupado»; sin nombre es decorativo.
+sparkline:
+  title: Minigráfica
+  description: Una línea de tendencia del tamaño de una palabra junto a una cifra. Es una imagen cuyo nombre dice la tendencia con palabras (primer y último valor, mínimo y máximo), así que nadie oye solo «gráfico».
 spinner:
   title: Indicador de carga
   description: Actividad indeterminada. Di qué está pasando; usa progreso cuando se conoce la cantidad.
 toast:
   title: Toast
   description: Confirmaciones breves y ventanas para Deshacer en una región viva cortés. Los temporizadores se pausan con el ratón y con el foco; los errores nunca desaparecen solos.
+video:
+  title: Reproductor de vídeo
+  description: El vídeo nativo con controles que son botones y deslizadores reales con nombre. Subtítulos, transcripción, velocidad, imagen en imagen y pantalla completa. Sin sonido por sorpresa y con atajos solo dentro del reproductor.
 watermark:
   title: Marca de agua
   description: Texto repetido sobre el contenido. Solo visual; nunca bloquea la interacción ni oculta el texto.
@@ -183,13 +192,13 @@ avatar:
   description: Persona o entidad. Siempre con nombre; si la imagen falla, muestra las iniciales.
 calendar:
   title: Calendario
-  description: Cuadrícula de fechas ARIA. Una sola parada de tabulación, flechas por día y semana, RePág/AvPág por mes.
+  description: Una fecha, varias o un rango, en uno o varios meses. El modelo de react-day-picker (shadcn/ui) con la accesibilidad de React Aria; desplegables de mes y año para saltar lejos, números de semana, días no disponibles a los que el teclado sigue llegando y un texto corto bajo cada día. Cuadrícula de fechas ARIA con una sola parada de tabulación.
 card:
   title: Tarjeta
   description: Un bloque de contenido independiente (un article) con título, acciones extra y pie.
 carousel:
   title: Carrusel
-  description: Carrusel ARIA. Diapositivas etiquetadas, controles reales, reproducción automática desactivada por defecto y siempre con pausa.
+  description: Carrusel ARIA. Las slides se deslizan, solo la actual es alcanzable, con controles reales y un pase automático que se detiene bajo el puntero, se para cuando tomas el control, espera si pides menos movimiento y su botón siempre dice lo que hará.
 descriptions:
   title: Descripciones
   description: Pares etiqueta/valor de solo lectura sobre una lista de definiciones real.

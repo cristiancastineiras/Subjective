@@ -313,7 +313,7 @@ const REACT_ATTRS: Record<string, string> = {
   inputmode: 'inputMode', autocomplete: 'autoComplete', autofocus: 'autoFocus', enterkeyhint: 'enterKeyHint', colspan: 'colSpan',
   rowspan: 'rowSpan', contenteditable: 'contentEditable', spellcheck: 'spellCheck', accesskey: 'accessKey', crossorigin: 'crossOrigin',
   srcset: 'srcSet', datetime: 'dateTime', novalidate: 'noValidate', formnovalidate: 'formNoValidate', popovertarget: 'popoverTarget',
-  referrerpolicy: 'referrerPolicy', fetchpriority: 'fetchPriority', playsinline: 'playsInline', itemscope: 'itemScope',
+  referrerpolicy: 'referrerPolicy', fetchpriority: 'fetchPriority', playsinline: 'playsInline', itemscope: 'itemScope', srclang: 'srcLang',
 }
 
 /**

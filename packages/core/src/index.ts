@@ -27,6 +27,7 @@ export * from './chat-message'
 export * from './checkbox'
 export * from './chip'
 export * from './color-picker'
+export * from './command'
 export * from './confirm-dialog'
 export * from './date-picker'
 export * from './descriptions'
@@ -74,6 +75,7 @@ export * from './skeleton'
 export * from './skip-link'
 export * from './slider'
 export * from './sortable-list'
+export * from './sparkline'
 export * from './spinner'
 export * from './splitter'
 export * from './statistic'
@@ -94,6 +96,7 @@ export * from './tree'
 export * from './tree-select'
 export * from './truncate'
 export * from './upload'
+export * from './video'
 export * from './watermark'
 export { configure } from './shared/config'
 export { setMessages } from './shared/messages'
@@ -120,6 +123,7 @@ import { defineChatMessage } from './chat-message'
 import { defineCheckbox, defineCheckboxGroup } from './checkbox'
 import { defineChip } from './chip'
 import { defineColorPicker } from './color-picker'
+import { defineCommand } from './command'
 import { defineConfirmDialog } from './confirm-dialog'
 import { defineDatePicker } from './date-picker'
 import { defineDescriptions } from './descriptions'
@@ -164,6 +168,7 @@ import { defineSkeleton } from './skeleton'
 import { defineSkipLink } from './skip-link'
 import { defineSlider } from './slider'
 import { defineSortableList } from './sortable-list'
+import { defineSparkline } from './sparkline'
 import { defineSpinner } from './spinner'
 import { defineSplitter } from './splitter'
 import { defineStatistic } from './statistic'
@@ -183,6 +188,7 @@ import { defineTree } from './tree'
 import { defineTreeSelect } from './tree-select'
 import { defineTruncate } from './truncate'
 import { defineUpload } from './upload'
+import { defineVideo } from './video'
 import { defineWatermark } from './watermark'
 
 export function defineAll(): void {
@@ -208,6 +214,7 @@ export function defineAll(): void {
   defineCheckboxGroup()
   defineChip()
   defineColorPicker()
+  defineCommand()
   defineConfirmDialog()
   defineDatePicker()
   defineDescriptions()
@@ -252,6 +259,7 @@ export function defineAll(): void {
   defineSkipLink()
   defineSlider()
   defineSortableList()
+  defineSparkline()
   defineSpinner()
   defineSplitter()
   defineStatistic()
@@ -271,5 +279,6 @@ export function defineAll(): void {
   defineTreeSelect()
   defineTruncate()
   defineUpload()
+  defineVideo()
   defineWatermark()
 }

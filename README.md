@@ -71,16 +71,50 @@ sources compiled by the app's Angular compiler; publishing it needs ng-packagr (
 | Group | Components |
 |---|---|
 | Actions | `sub-button`, `sub-button-group`, `sub-icon-button`, `sub-float-button`, `sub-link`, `sub-menu`, `sub-dropdown` |
-| Forms | `sub-input`, `sub-input-number`, `sub-textarea`, `sub-select` (single, multiple, searchable, grouped; our own panel), `sub-tree-select`, `sub-mentions`, `sub-checkbox` (+group), `sub-radio-group`, `sub-segmented`, `sub-switch`, `sub-slider`, `sub-rate`, `sub-color-picker`, `sub-date-picker`, `sub-time-picker`, `sub-upload`, `sub-autocomplete`, `sub-cascader`, `sub-transfer`, `sub-form`, `sub-error-summary`, `sub-stepper`, `sub-option` |
-| Navigation | `sub-nav-menu`, `sub-anchor`, `sub-breadcrumbs`, `sub-pagination`, `sub-load-more`, `sub-tabs`, `sub-skip-link` |
+| Forms | `sub-input`, `sub-input-number`, `sub-textarea`, `sub-select` (single, multiple, searchable, grouped; our own panel), `sub-tree-select`, `sub-mentions`, `sub-checkbox` (+group), `sub-radio-group`, `sub-segmented`, `sub-switch`, `sub-slider`, `sub-rate`, `sub-color-picker`, `sub-date-picker` (date or range), `sub-time-picker`, `sub-upload`, `sub-autocomplete`, `sub-cascader`, `sub-transfer`, `sub-form`, `sub-error-summary`, `sub-stepper`, `sub-option` |
+| Navigation | `sub-nav-menu`, `sub-command` (command palette, Ctrl+K / ⌘K), `sub-anchor`, `sub-breadcrumbs`, `sub-pagination`, `sub-load-more`, `sub-tabs`, `sub-skip-link` |
 | Disclosure and overlays | `sub-accordion`, `sub-dialog`, `sub-modal` (dialog + its own button), `sub-drawer`, `sub-confirm-dialog`, `sub-popconfirm`, `sub-popover`, `sub-tooltip`, `sub-tour` |
 | Feedback | `sub-alert`, `sub-toaster`, `sub-result`, `sub-empty-state`, `sub-skeleton`, `sub-spinner`, `sub-progress`, `sub-badge`, `sub-chip` |
-| Data display | `sub-table` (sort, select, sub-rows), `sub-list`, `sub-tree`, `sub-descriptions`, `sub-statistic`, `sub-timeline`, `sub-calendar`, `sub-carousel`, `sub-card`, `sub-avatar`, `sub-qrcode`, `sub-watermark` |
-| Content | `sub-text`, `sub-heading`, `sub-icon`, `sub-image`, `sub-truncate`, `sub-divider`, `sub-border-beam` (decorative) |
+| Data display | `sub-table` (sort, select, sub-rows), `sub-list`, `sub-tree`, `sub-descriptions`, `sub-statistic`, `sub-sparkline`, `sub-timeline`, `sub-calendar` (single, multiple, range; several months), `sub-carousel`, `sub-card`, `sub-avatar`, `sub-qrcode`, `sub-watermark` |
+| Content | `sub-text`, `sub-heading`, `sub-icon`, `sub-image`, `sub-video` (player: captions, transcript, speed, PiP, full screen), `sub-truncate`, `sub-divider`, `sub-border-beam` (decorative) |
 | Layout | `sub-container`, `sub-stack`, `sub-prose`, `sub-flex`, `sub-space`, `sub-grid`, `sub-masonry`, `sub-shell` (layout + sider), `sub-splitter`, `sub-affix` |
 | Patterns and app | `sub-sortable-list`, `sub-chat` (+message), `sub-app` (theme and locale provider) |
 
 Every component of the Ant Design list now exists (the library is not a port: each one follows the ARIA pattern and the SubUX guides).
+
+A few details that make product screens quick to build:
+
+- **Icons in buttons**: `<sub-button icon="download">Export</sub-button>`, or `icon-end`, or your own `<svg slot="icon-start">`.
+  A plain button never downloads the icon set: it loads only when a named icon is used.
+- **Badges on icon buttons**: `<sub-icon-button icon="notifications" label="Notifications" badge="3" badge-label="3 unread">`
+  draws the count (`badge=""` draws a dot), and the name everyone hears is "Notifications, 3 unread".
+- **Quiet menu triggers**: `<sub-dropdown variant="tertiary" label="Ada Lovelace">` has no border, and an avatar
+  goes in `slot="start"`.
+- **Command palette**: `<sub-command shortcut="mod+k" label="Search Acme">` with `<sub-option>` items (`value` fires
+  `sub-select`, `href` goes through your router, `group` and `description` organise them). It is a modal dialog
+  holding a combobox over a grouped listbox: the caret stays in the field, Up/Down move, Enter runs, Esc closes and
+  focus returns. `shortcutLabel('mod+k')` from `@sub/core/keys` prints "Ctrl+K" or "⌘K" for your opener.
+- **Sparklines**: `<sub-sparkline label="Gross volume" values="12 15 14 18 21" area>` is an image named with the trend
+  in words ("from 12 to 21, lowest 12, highest 21"). Use `min`/`max` to fix the scale so a small wobble does not
+  look like a cliff.
+- **Video**: `<sub-video label="Product tour" src="tour.mp4" poster="tour.jpg">` with `<track kind="captions">` and a
+  `slot="transcript"`. Every control is a named button or slider (the seek slider is read as "1 minute 23 seconds of 4
+  minutes 56 seconds"). Captions are drawn above the controls. K/J/L/M/C/F work only while focus is in the player.
+  `autoplay` is always muted and never starts under reduced motion.
+- **Carousel autoplay** follows the APG. Slides move on a track, and the current pip fills up as time passes. A pointer
+  over the slides holds the show; keyboard focus or any slide control stops it, and only the rotation control (named
+  "Start/Stop automatic slide show") starts it again. With reduced motion it waits for Play.
+- **Calendar**: the API of react-day-picker (what shadcn/ui uses) as attributes, with the behaviour of React Aria.
+  `mode="single|multiple|range"`, `months="2"`, `caption="dropdown"` (month and year drop-downs for birth dates),
+  `week-numbers`, `unavailable="2026-12-24, 2026-12-28/2026-12-31"`, `unavailable-days="0 6"`, `min`/`max`, and two
+  properties for anything else: `isDateUnavailable(date)` and `dayInfo(date)` (a short text under the number, such as
+  a price, also read with the day's name). Values are ISO: a range is an ISO 8601 interval, `2026-11-03/2026-11-10`.
+  The first day of the week and the week numbers come from `locale`. A range is two picks with a preview; it cannot
+  cross an unavailable day and Esc drops a half-made one. `sub-month` fires when the visible month changes, so you can
+  load that month's availability; the `footer` slot takes presets or a total.
+- **Date range picker**: `<sub-date-picker mode="range" label="Stay">` is two typeable fields and a two-month
+  calendar, with the same options as the calendar. A typed range that ends before it starts, or crosses a closed day,
+  gets a written error.
 
 ## Theme SDK and Studio
 

@@ -15,6 +15,7 @@
 @import "./checkbox.css";
 @import "./chip.css";
 @import "./color-picker.css";
+@import "./command.css";
 @import "./descriptions.css";
 @import "./dialog.css";
 @import "./divider.css";
@@ -52,6 +53,7 @@
 @import "./slider.css";
 @import "./sortable-list.css";
 @import "./space.css";
+@import "./sparkline.css";
 @import "./spinner.css";
 @import "./splitter.css";
 @import "./statistic.css";
@@ -69,4 +71,5 @@
 @import "./tree-select.css";
 @import "./truncate.css";
 @import "./upload.css";
+@import "./video.css";
 @import "./watermark.css";

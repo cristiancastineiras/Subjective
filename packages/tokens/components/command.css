@@ -1,0 +1,10 @@
+/* Tier 3 - COMPONENT tokens for <sub-command>. Defaults point at the shared tiers.
+ * Override any of them from CSS (on :root or any ancestor) or live in the playground.
+ * Each token ends with a trailing comment: @type min max unit | description (read by the playground). */
+:root {
+  --sub-command-width: 40rem; /* @length 20 60 rem | Width of the palette */
+  --sub-command-max-height: 28rem; /* @length 12 48 rem | Tallest it gets before the list scrolls */
+  --sub-command-offset: 12vh; /* @length 0 30 vh | Space above it (it opens near the top, where the eyes are) */
+  --sub-command-radius: var(--sub-sheet-radius); /* @length 0 2 rem | Corner radius */
+  --sub-command-border-width: var(--sub-surface-border-width); /* @length 0 8 px | Border width */
+}

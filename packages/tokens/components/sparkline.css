@@ -1,0 +1,8 @@
+/* Tier 3 - COMPONENT tokens for <sub-sparkline>. Defaults point at the shared tiers.
+ * Override any of them from CSS (on :root or any ancestor) or live in the playground.
+ * Each token ends with a trailing comment: @type min max unit | description (read by the playground). */
+:root {
+  --sub-sparkline-height: 2rem; /* @length 1 6 rem | Height */
+  --sub-sparkline-stroke: 2px; /* @length 1 4 px | Line thickness */
+  --sub-sparkline-color: var(--sub-color-accent); /* @color | Line colour (keep 3:1 against the surface) */
+}

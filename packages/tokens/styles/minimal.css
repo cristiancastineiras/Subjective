@@ -89,11 +89,13 @@
   --sub-calendar-day-radius: max(var(--sub-nested-radius-min), calc(var(--sub-calendar-radius) - var(--sub-calendar-border-width) - var(--sub-calendar-padding)));
   --sub-calendar-radius: var(--sub-surface-radius);
   --sub-calendar-border-width: var(--sub-control-border-width);
+  --sub-calendar-range-background: var(--sub-color-accent-subtle);
   --sub-card-radius: var(--sub-surface-radius);
   --sub-card-border-width: var(--sub-surface-border-width);
   --sub-carousel-control-size: var(--sub-control-min-size);
   --sub-carousel-radius: var(--sub-surface-radius);
   --sub-carousel-border-width: var(--sub-control-border-width);
+  --sub-carousel-dot-target: var(--sub-target-size);
   --sub-chat-radius: var(--sub-surface-radius);
   --sub-chat-border-width: var(--sub-surface-border-width);
   --sub-chat-bubble-radius: var(--sub-surface-radius);
@@ -106,6 +108,8 @@
   --sub-color-picker-radius: var(--sub-small-radius);
   --sub-color-picker-border-width: var(--sub-control-border-width);
   --sub-color-picker-preset-size: var(--sub-control-min-size);
+  --sub-command-radius: var(--sub-sheet-radius);
+  --sub-command-border-width: var(--sub-surface-border-width);
   --sub-dialog-radius: var(--sub-sheet-radius);
   --sub-dialog-border-width: var(--sub-surface-border-width);
   --sub-divider-color: var(--sub-color-border-subtle);
@@ -167,6 +171,7 @@
   --sub-sortable-list-radius: var(--sub-control-radius);
   --sub-sortable-list-border-width: var(--sub-control-border-width);
   --sub-sortable-list-min-size: var(--sub-control-min-size);
+  --sub-sparkline-color: var(--sub-color-accent);
   --sub-splitter-handle-size: var(--sub-control-min-size);
   --sub-switch-border-width: var(--sub-control-border-width);
   --sub-table-subrow-background: var(--sub-color-surface-sunken);
@@ -189,6 +194,8 @@
   --sub-tree-min-size: var(--sub-control-min-size);
   --sub-upload-radius: var(--sub-surface-radius);
   --sub-upload-border-width: var(--sub-control-border-width);
+  --sub-video-radius: var(--sub-surface-radius);
+  --sub-video-control-size: var(--sub-target-size);
 }
 
 [data-sub-style='minimal'][data-sub-theme='dark'],
@@ -232,7 +239,9 @@
   --sub-button-tertiary-color: var(--sub-color-text);
   --sub-border-beam-color: var(--sub-color-accent);
   --sub-border-beam-base: var(--sub-color-border);
+  --sub-calendar-range-background: var(--sub-color-accent-subtle);
   --sub-divider-color: var(--sub-color-border-subtle);
+  --sub-sparkline-color: var(--sub-color-accent);
   --sub-table-subrow-background: var(--sub-color-surface-sunken);
 }
 
@@ -276,7 +285,9 @@
   --sub-button-tertiary-color: var(--sub-color-text);
   --sub-border-beam-color: var(--sub-color-accent);
   --sub-border-beam-base: var(--sub-color-border);
+  --sub-calendar-range-background: var(--sub-color-accent-subtle);
   --sub-divider-color: var(--sub-color-border-subtle);
+  --sub-sparkline-color: var(--sub-color-accent);
   --sub-table-subrow-background: var(--sub-color-surface-sunken);
 }
 
@@ -303,6 +314,7 @@
   --sub-calendar-cell-size: var(--sub-control-min-size);
   --sub-card-padding: var(--sub-surface-padding);
   --sub-carousel-control-size: var(--sub-control-min-size);
+  --sub-carousel-dot-target: var(--sub-target-size);
   --sub-checkbox-min-size: var(--sub-control-min-size);
   --sub-chip-min-size: var(--sub-control-min-size);
   --sub-color-picker-swatch-size: var(--sub-control-min-size);
@@ -334,4 +346,5 @@
   --sub-tabs-padding-block: var(--sub-control-padding-block);
   --sub-tabs-min-size: var(--sub-control-min-size);
   --sub-tree-min-size: var(--sub-control-min-size);
+  --sub-video-control-size: var(--sub-target-size);
 }

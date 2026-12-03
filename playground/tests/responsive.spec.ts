@@ -55,7 +55,7 @@ test.describe('on a phone', () => {
 
   test('date picker: digits alone are a date (a phone number pad has no "-")', async ({ page }) => {
     await open(page, 'date-picker')
-    const field = page.getByRole('textbox', { name: /End date/ })
+    const field = page.locator('#preview sub-date-picker').nth(1).getByRole('textbox')
     await field.fill('20261205')
     await field.blur()
     await expect(field).toHaveValue('2026-12-05')
@@ -116,7 +116,7 @@ test.describe('on a phone', () => {
       fire('pointerup', to)
     }, { y, from: view.right - 40, to: view.left + 40 })
     await expect(host.getByText('2 / 3')).toBeVisible()
-    await expect(host.getByRole('button', { name: 'Play' })).toBeVisible() // autoplay paused by the swipe
+    await expect(host.getByRole('button', { name: 'Start automatic slide show' })).toBeVisible() // the swipe stopped the show
   })
 
   test('transfer: stacked lists, full-width move buttons whose arrows point up and down', async ({ page }) => {

@@ -38,6 +38,21 @@ function handOver(host: HTMLElement, event: Event, href: string | null): void {
   if (!proceed || (config.navigate && config.navigate(href, url) !== false)) event.preventDefault()
 }
 
+/**
+ * Go to `href` from code (a command chosen with the keyboard): offered to the app first, exactly like a click
+ * (`sub-navigate`, `configure({ navigate })`); when nobody takes it, the browser navigates.
+ */
+export function navigateTo(host: HTMLElement, href: string): void {
+  const event = new Event('sub-navigate-request', { cancelable: true })
+  handOver(host, event, href)
+  if (event.defaultPrevented) return
+  try {
+    location.assign(new URL(href, location.href).href)
+  } catch {
+    /* an invalid href: nothing to do */
+  }
+}
+
 /** `@click` of a link the component builds from an attribute (`<sub-button href>`, `<sub-link>`, pagination) */
 export function routeLink(host: HTMLElement, event: MouseEvent): void {
   const a = event.currentTarget as HTMLAnchorElement

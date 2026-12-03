@@ -17,6 +17,10 @@ const UNDERSTANDING = 'https://www.w3.org/WAI/WCAG22/Understanding/'
 // [number, title, level, slug of its Understanding page]
 const TABLE: Array<[string, string, WcagLevel, string]> = [
   ['1.1.1', 'Non-text Content', 'A', 'non-text-content'],
+  ['1.2.1', 'Audio-only and Video-only (Prerecorded)', 'A', 'audio-only-and-video-only-prerecorded'],
+  ['1.2.2', 'Captions (Prerecorded)', 'A', 'captions-prerecorded'],
+  ['1.2.3', 'Audio Description or Media Alternative (Prerecorded)', 'A', 'audio-description-or-media-alternative-prerecorded'],
+  ['1.4.2', 'Audio Control', 'A', 'audio-control'],
   ['1.3.1', 'Info and Relationships', 'A', 'info-and-relationships'],
   ['1.3.2', 'Meaningful Sequence', 'A', 'meaningful-sequence'],
   ['1.3.5', 'Identify Input Purpose', 'AA', 'identify-input-purpose'],
@@ -30,6 +34,7 @@ const TABLE: Array<[string, string, WcagLevel, string]> = [
   ['1.4.13', 'Content on Hover or Focus', 'AA', 'content-on-hover-or-focus'],
   ['2.1.1', 'Keyboard', 'A', 'keyboard'],
   ['2.1.2', 'No Keyboard Trap', 'A', 'no-keyboard-trap'],
+  ['2.1.4', 'Character Key Shortcuts', 'A', 'character-key-shortcuts'],
   ['2.2.1', 'Timing Adjustable', 'A', 'timing-adjustable'],
   ['2.2.2', 'Pause, Stop, Hide', 'A', 'pause-stop-hide'],
   ['2.3.3', 'Animation from Interactions', 'AAA', 'animation-from-interactions'],

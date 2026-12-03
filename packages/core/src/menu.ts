@@ -16,6 +16,9 @@ const supportsPopover = typeof HTMLElement !== 'undefined' && typeof HTMLElement
  * Trigger: `aria-haspopup="menu"` + `aria-expanded`. Keys: Enter/Space/Down open on the first item,
  * Up opens on the last; Up/Down/Home/End move, type a letter to jump, Esc closes and returns focus
  * to the trigger, Tab closes. `icon-only` shows "..." with `label` as its accessible name.
+ * `variant="tertiary"` draws the trigger without a border (an account menu in a header); `slot="start"` puts a
+ * decorative element before the label, such as `<sub-avatar decorative>`.
+ * @slot start - Decorative content before the trigger's label (an avatar)
  * On small screens the list is an action sheet docked to the bottom edge (full-width items within thumb
  * reach); tapping the dimmed page closes it without touching what is underneath.
  * @fires {CustomEvent<{ href: string; url: string }>} sub-navigate - A link inside the component was clicked; cancelable: cancel it to route it yourself (see configure({ navigate }))
@@ -27,11 +30,14 @@ export class SubMenu extends LitElement {
   static override properties = {
     label: { type: String },
     iconOnly: { type: Boolean, attribute: 'icon-only' },
+    variant: { type: String, reflect: true },
     _open: { state: true },
   }
 
   declare label: string
   declare iconOnly: boolean
+  /** `secondary` (outlined, default) or `tertiary` (no border, for headers and toolbars) */
+  declare variant: 'secondary' | 'tertiary'
   declare _open: boolean
 
   readonly #options = new OptionsController(this)
@@ -42,6 +48,7 @@ export class SubMenu extends LitElement {
     super()
     this.label = ''
     this.iconOnly = false
+    this.variant = 'secondary'
     this._open = false
   }
 
@@ -64,11 +71,11 @@ export class SubMenu extends LitElement {
         min-block-size: var(--sub-menu-min-size);
         min-inline-size: var(--sub-menu-min-size);
         padding: var(--sub-space-2) var(--sub-space-3);
-        border: var(--sub-menu-trigger-border-width) solid var(--sub-color-border);
+        border: var(--sub-menu-trigger-border-width) solid var(--_edge, var(--sub-color-border));
         border-radius: var(--sub-menu-trigger-radius);
         font-size: var(--sub-control-font-size);
         font-weight: var(--sub-weight-semibold);
-        background: var(--sub-color-surface);
+        background: var(--_fill, var(--sub-color-surface));
         color: var(--sub-color-text);
         cursor: pointer;
         touch-action: manipulation;
@@ -78,6 +85,16 @@ export class SubMenu extends LitElement {
         .trigger:hover {
           background: var(--sub-color-surface-hover);
         }
+      }
+
+      /* through variables, so hover and the open state still win */
+      :host([variant='tertiary']) {
+        --_edge: transparent;
+        --_fill: transparent;
+      }
+
+      ::slotted([slot='start']) {
+        flex: none;
       }
 
       .trigger[aria-expanded='true'] {
@@ -297,7 +314,7 @@ export class SubMenu extends LitElement {
         @click=${() => (this._open ? this.#hide() : this.#show('first'))}
         @keydown=${this.#onTriggerKey}
       >
-        ${this.iconOnly ? iconMoreHoriz() : html`<span>${this.label}</span>${iconKeyboardArrowDown()}`}
+        ${this.iconOnly ? iconMoreHoriz() : html`<slot name="start"></slot><span>${this.label}</span>${iconKeyboardArrowDown()}`}
       </button>
       <div
         id="menu"

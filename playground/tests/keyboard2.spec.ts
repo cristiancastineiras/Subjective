@@ -52,7 +52,7 @@ test('tree: one tab stop, arrows expand/collapse/move, Enter selects, type-ahead
 
 test('calendar: date-grid keys (arrows, PageUp/PageDown, Home/End, Enter)', async ({ page }) => {
   await open(page, 'calendar')
-  const day = (iso: string) => page.locator(`sub-calendar button[data-day="${iso}"]`)
+  const day = (iso: string) => page.locator('#preview sub-calendar').first().locator(`button[data-day="${iso}"]`)
   await day('2026-11-26').focus()
   await page.keyboard.press('ArrowRight')
   expect((await deepActive(page)).day).toBe('2026-11-27')
@@ -64,12 +64,12 @@ test('calendar: date-grid keys (arrows, PageUp/PageDown, Home/End, Enter)', asyn
   expect((await deepActive(page)).day).toBe('2026-11-02')
   await page.keyboard.press('Enter')
   await expect(status(page)).toHaveText('Picked 2026-11-02.')
-  await expect(day('2026-11-02').locator('xpath=..')).toHaveAttribute('aria-selected', 'true')
+  await expect(day('2026-11-02').locator('xpath=ancestor::td[1]')).toHaveAttribute('aria-selected', 'true')
 })
 
 test('date picker: Alt+Down opens the calendar, Enter picks, Esc returns to the field', async ({ page }) => {
   await open(page, 'date-picker')
-  const field = page.getByRole('textbox', { name: /End date/ })
+  const field = page.locator('#preview sub-date-picker').nth(1).getByRole('textbox')
   await field.focus()
   await page.keyboard.press('Alt+ArrowDown')
   await expect(page.getByRole('dialog', { name: 'Choose date' }).last()).toBeVisible()
@@ -126,21 +126,50 @@ test('popover: opens with Enter, exposes aria-expanded on the real button, Esc c
   await expect(trigger).toBeFocused()
 })
 
-test('carousel: real controls, one visible slide, autoplay can be paused', async ({ page }) => {
+test('carousel: real controls, one slide in the tab order and the tree, the rotation control says what it does', async ({ page }) => {
   await open(page, 'carousel')
-  await expect(page.locator('sub-carousel > div:not([hidden])')).toHaveCount(1)
+  // every slide sits on the track, only the current one is reachable
+  await expect(page.locator('sub-carousel > div:not([inert])')).toHaveCount(1)
   await page.getByRole('button', { name: 'Next slide' }).focus()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('button', { name: '2 of 3' })).toHaveAttribute('aria-current', 'true')
   await expect(page.getByRole('group', { name: '2 of 3' })).toBeVisible()
-  const pause = page.getByRole('button', { name: 'Pause' })
-  await pause.click()
-  // the label carries the state (no aria-pressed on top of a changing name)
-  await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
+  // keyboard focus inside stopped the show (APG): only the rotation control starts it again
+  const start = page.getByRole('button', { name: 'Start automatic slide show' })
+  await expect(start).toBeVisible()
   const before = await page.getByRole('button', { name: /of 3/ }).evaluateAll((els) => els.findIndex((e) => e.getAttribute('aria-current') === 'true'))
   await page.waitForTimeout(500)
   const after = await page.getByRole('button', { name: /of 3/ }).evaluateAll((els) => els.findIndex((e) => e.getAttribute('aria-current') === 'true'))
   expect(after).toBe(before)
+  await start.click()
+  // the label carries the state (no aria-pressed on top of a changing name)
+  await expect(page.getByRole('button', { name: 'Stop automatic slide show' })).toBeVisible()
+})
+
+test('carousel autoplay: it really moves, slides on a track, a pointer holds it, reduced motion starts it stopped', async ({ page }) => {
+  await open(page, 'carousel')
+  const host = page.locator('#preview sub-carousel')
+  await host.evaluate((el: HTMLElement & { interval: number }) => (el.interval = 600))
+  await page.mouse.move(0, 0)
+  await expect(host).toHaveAttribute('index', '1', { timeout: 3000 })
+  await expect(host).toHaveAttribute('index', '2', { timeout: 3000 })
+  // the track moved (a slide, not a cut) and the current pip shows the time left
+  const moved = await host.evaluate((el) => getComputedStyle(el.shadowRoot!.querySelector('.track')!).translate)
+  expect(moved).not.toBe('none')
+  await expect(host.locator('.dot[aria-current="true"] .fill')).toHaveCount(1)
+  // a pointer over the slides holds it
+  const view = host.locator('.viewport')
+  await view.hover()
+  const held = await host.getAttribute('index')
+  await page.waitForTimeout(1200)
+  await expect(host).toHaveAttribute('index', held!)
+  await page.mouse.move(0, 0)
+  await expect(host).not.toHaveAttribute('index', held!, { timeout: 3000 })
+
+  // reduced motion: it waits for the person
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, 'carousel')
+  await expect(page.locator('#preview sub-carousel').getByRole('button', { name: 'Start automatic slide show' })).toBeVisible()
 })
 
 test('nav menu: groups are disclosure buttons; the current page is aria-current', async ({ page }) => {

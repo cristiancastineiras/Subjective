@@ -46,6 +46,8 @@ test('tabs: the selected tab is underlined and heavier, with no fill', async ({ 
 
 test('horizontal nav: a group is a dropdown in the top layer; Esc closes it and returns focus, so does a press elsewhere', async ({ page }) => {
   await open(page, 'example-navbar')
+  // the Accessibility panel focuses every control to measure its ring: let it finish before testing focus
+  await page.locator('#a11y[data-score]').waitFor()
   const products = page.getByRole('button', { name: 'Products' })
   const hosting = page.getByRole('link', { name: 'Hosting' })
   await expect(hosting).toBeHidden()

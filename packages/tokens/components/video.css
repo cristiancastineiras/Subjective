@@ -1,0 +1,8 @@
+/* Tier 3 - COMPONENT tokens for <sub-video>. Defaults point at the shared tiers.
+ * Override any of them from CSS (on :root or any ancestor) or live in the playground.
+ * Each token ends with a trailing comment: @type min max unit | description (read by the playground). */
+:root {
+  --sub-video-radius: var(--sub-surface-radius); /* @length 0 2 rem | Corner radius */
+  --sub-video-control-size: var(--sub-target-size); /* @length 1.5 3.5 rem | Size of each control (2.75rem = 44px) */
+  --sub-video-play-size: 4.5rem; /* @length 2.5 8 rem | The big Play button over the picture */
+}

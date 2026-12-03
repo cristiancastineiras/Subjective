@@ -908,6 +908,28 @@ th {
   inline-size: 100%;
 }
 
+.cal-demos {
+  gap: var(--sub-space-8) var(--sub-space-6);
+}
+
+/* each example may shrink below the calendar's natural width (its days shrink with it) */
+.cal-demos > section {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.cal-demos h3 {
+  margin: 0 0 var(--sub-space-2);
+  font-size: var(--sub-text-sm);
+  font-weight: var(--sub-weight-semibold);
+}
+
+.cal-total {
+  margin: 0;
+  font-weight: var(--sub-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
 .demo-box {
   inline-size: 100%;
   min-block-size: 8rem;

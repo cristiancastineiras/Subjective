@@ -42,6 +42,16 @@ export function matchesShortcut(event: KeyboardEvent, shortcut: string): boolean
   return name.toLowerCase() === key.toLowerCase() || event.key.toLowerCase() === key.toLowerCase()
 }
 
+/** A shortcut as people read it: `"Mod+K"` -> "Ctrl+K", or "⌘K" on Apple platforms (for tooltips and hints) */
+export function shortcutLabel(shortcut: string): string {
+  const apple = typeof navigator !== 'undefined' && /mac|iphone|ipad/i.test(navigator.platform)
+  const names: Record<string, string> = apple
+    ? { mod: '⌘', meta: '⌘', cmd: '⌘', ctrl: '⌃', alt: '⌥', shift: '⇧' }
+    : { mod: 'Ctrl', meta: 'Win', cmd: 'Win', ctrl: 'Ctrl', alt: 'Alt', shift: 'Shift' }
+  const text = shortcut.split('+').map((p) => p.trim()).map((p) => names[p.toLowerCase()] ?? (p.length === 1 ? p.toUpperCase() : p))
+  return apple ? text.join('') : text.join('+')
+}
+
 /**
  * Type-ahead for lists, menus and trees: type "mad" quickly and the first item starting with "mad" is found.
  * Repeating the same letter cycles through the items that start with it.

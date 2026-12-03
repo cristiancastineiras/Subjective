@@ -1,10 +1,10 @@
 import { LitElement, css, html, nothing, type PropertyValues } from 'lit'
 import { ChildrenController } from './shared/children'
 import { baseStyles, focusInset, focusStyles, iconStyles } from './shared/styles'
-import { define } from './shared/utils'
+import { auditState, define } from './shared/utils'
 import { iconKeyboardArrowDown } from './shared/material-icons'
 import { forwardClick } from './shared/navigate'
-import { iconPath, iconsLoaded, loadIcons, renderIcon } from './shared/icons'
+import { namedIcon } from './shared/lazy-icons'
 import { placeNear } from './shared/position'
 
 /**
@@ -273,16 +273,8 @@ export class SubNavMenu extends LitElement {
         if (group && this.#dropdowns) this.#close(group, false)
       }}
       aria-current=${a.getAttribute('aria-current') ?? nothing}
-      ><span class="text">${this.#icon(a.dataset.icon)}${a.textContent?.trim()}</span></a
+      ><span class="text">${namedIcon(this, a.dataset.icon)}${a.textContent?.trim()}</span></a
     >`
-  }
-
-  /** A named icon from the built-in set (loaded on demand: room is kept until it arrives) */
-  #icon(name: string | undefined) {
-    if (!name) return nothing
-    if (iconPath(name)) return renderIcon(name)
-    if (!iconsLoaded()) void loadIcons().then(() => this.requestUpdate())
-    return html`<span class="icon" aria-hidden="true"></span>`
   }
 
   #toggle(id: string): void {
@@ -300,7 +292,7 @@ export class SubNavMenu extends LitElement {
   #onFocusOut = (event: FocusEvent, id: string): void => {
     const li = event.currentTarget as HTMLElement
     // focus left the group (Tab past its last link): a dropdown closes; a vertical group stays as the user left it
-    if (this.#dropdowns && !li.contains(event.relatedTarget as Node | null)) this.#close(id, false)
+    if (this.#dropdowns && !auditState.running && !li.contains(event.relatedTarget as Node | null)) this.#close(id, false)
   }
 
   protected override render() {
@@ -315,7 +307,7 @@ export class SubNavMenu extends LitElement {
           const open = this._open.has(id) || (holdsCurrent && !this.#dropdowns)
           return html`<li @keydown=${(e: KeyboardEvent) => this.#onKey(e, id)} @focusout=${(e: FocusEvent) => this.#onFocusOut(e, id)}>
             <button type="button" class=${holdsCurrent ? 'holds-current' : ''} aria-expanded=${open ? 'true' : 'false'} aria-controls=${id} @click=${() => this.#toggle(id)}>
-              <span class="text">${this.#icon(el.dataset.icon)}${el.getAttribute('label')}</span><span class="chev">${iconKeyboardArrowDown()}</span>
+              <span class="text">${namedIcon(this, el.dataset.icon)}${el.getAttribute('label')}</span><span class="chev">${iconKeyboardArrowDown()}</span>
             </button>
             <ul id=${id} popover=${this.#dropdowns ? 'manual' : nothing} ?hidden=${!open && !this.#dropdowns}>
               ${links.map((a) => html`<li>${this.#link(a, id)}</li>`)}

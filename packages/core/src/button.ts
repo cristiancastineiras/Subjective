@@ -3,6 +3,7 @@ import { messages } from './shared/messages'
 import { baseStyles, controlTypography, focusStyles, visuallyHidden } from './shared/styles'
 import { define } from './shared/utils'
 import { routeLink } from './shared/navigate'
+import { namedIcon } from './shared/lazy-icons'
 
 /**
  * Hierarchy (SubUX): exactly ONE `primary` per view; `secondary` outlined; `tertiary` text-style;
@@ -17,6 +18,12 @@ export type ButtonType = 'button' | 'submit' | 'reset'
  *
  * Disabled: `disabled` removes it from the tab order. With `disabled-reason` it stays focusable
  * (`aria-disabled`) and the reason is shown next to it, so nobody wonders why.
+ *
+ * Icons: `icon="add"` / `icon-end="arrow_forward"` (built-in set, loaded on demand) or your own `<svg>` in
+ * `slot="icon-start"` / `slot="icon-end"`. They are decorative: the text is the name.
+ * @slot - The label
+ * @slot icon-start - A decorative icon before the label (aligned with the text)
+ * @slot icon-end - A decorative icon after the label
  * @fires {CustomEvent<{ href: string; url: string }>} sub-navigate - A link inside the component was clicked; cancelable: cancel it to route it yourself (see configure({ navigate }))
  */
 export class SubButton extends LitElement {
@@ -41,6 +48,8 @@ export class SubButton extends LitElement {
     block: { type: Boolean, reflect: true },
     toggle: { type: Boolean },
     pressed: { type: Boolean, reflect: true },
+    icon: { type: String },
+    iconEnd: { type: String, attribute: 'icon-end' },
     _formDisabled: { state: true },
   }
 
@@ -61,6 +70,10 @@ export class SubButton extends LitElement {
   /** Behaves as a toggle button (`aria-pressed`): filters, view options, one-of-many presets */
   declare toggle: boolean
   declare pressed: boolean
+  /** Built-in icon before the label (decorative) */
+  declare icon: string
+  /** Built-in icon after the label (decorative) */
+  declare iconEnd: string
   declare _formDisabled: boolean
 
   readonly #internals = this.attachInternals()
@@ -68,6 +81,8 @@ export class SubButton extends LitElement {
   constructor() {
     super()
     this.variant = 'primary'
+    this.icon = ''
+    this.iconEnd = ''
     this.type = 'button'
     this.href = ''
     this.target = ''
@@ -217,6 +232,14 @@ export class SubButton extends LitElement {
         cursor: progress;
       }
 
+      .btn .icon,
+      ::slotted([slot='icon-start']),
+      ::slotted([slot='icon-end']) {
+        flex: none;
+        inline-size: 1.25em;
+        block-size: 1.25em;
+      }
+
       .spinner {
         flex: none;
         inline-size: 1em;
@@ -282,8 +305,9 @@ export class SubButton extends LitElement {
 
   #content() {
     const label = this.loading && this.loadingLabel ? this.loadingLabel : html`<slot></slot>`
-    return html`${this.loading ? html`<span class="spinner" aria-hidden="true"></span>` : nothing}<slot name="icon-start"></slot
-      ><span class="label">${label}</span><slot name="icon-end"></slot>`
+    // while loading the spinner takes the start icon's place, so the label does not jump
+    return html`${this.loading ? html`<span class="spinner" aria-hidden="true"></span>` : namedIcon(this, this.icon)}<slot name="icon-start"></slot
+      ><span class="label">${label}</span><slot name="icon-end"></slot>${namedIcon(this, this.iconEnd)}`
   }
 
   protected override render() {

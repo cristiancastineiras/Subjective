@@ -117,6 +117,17 @@ const R: Record<string, ComponentReferenceData> = {
     guides: ['Autocomplete'],
     why: ['The caret stays in the input and nothing is selected by itself: a choice is only committed with Enter or a click.', 'The number of suggestions is announced politely.', 'Free text is allowed.'],
   },
+  'sub-command': {
+    pattern: 'combobox',
+    wcag: ['2.1.1', '2.4.3', '4.1.2', '4.1.3', '2.1.4'],
+    guides: ['Autocomplete'],
+    why: [
+      'A modal dialog: the page behind is inert, Esc closes it and focus goes back to the button that opened it.',
+      'The search field is a combobox over a grouped listbox: the caret stays in the field while Up/Down move (aria-activedescendant), so typing never stops.',
+      'The number of results is announced once typing settles, not on every key; no results is said in words.',
+      'The shortcut is opt-in, uses a modifier (Ctrl/⌘) so it never fires while typing (WCAG 2.1.4), and should be shown on the opener.',
+    ],
+  },
   'sub-mentions': {
     pattern: 'combobox',
     wcag: ['4.1.2', '4.1.3', '2.1.1'],
@@ -177,7 +188,12 @@ const R: Record<string, ComponentReferenceData> = {
     pattern: 'dialog-modal',
     wcag: ['3.3.2', '2.1.1', '1.3.5', '2.5.8'],
     guides: ['Date input'],
-    why: ['A typeable yyyy-mm-dd field first: nobody has to use the calendar.', 'The calendar is an ARIA date grid; Esc returns to the field.', 'On phones digits alone are a date, because number pads have no "-".'],
+    why: [
+      'A typeable yyyy-mm-dd field first: nobody has to use the calendar.',
+      'The calendar is an ARIA date grid; Esc returns to the field.',
+      'mode="range" is two typeable fields with hidden names ("Start date", "End date") and a two-month calendar; a typed range that ends before it starts, or crosses a closed day, gets a written error, not a silent fix.',
+      'On phones digits alone are a date, because number pads have no "-".',
+    ],
   },
   'sub-time-picker': {
     wcag: ['1.3.1', '3.3.2', '2.1.1'],
@@ -342,6 +358,16 @@ const R: Record<string, ComponentReferenceData> = {
     guides: ['Empty states'],
     why: ['Explains why it is empty and offers one specific next action, with different copy for first use, no results, filters and errors.'],
   },
+  'sub-video': {
+    wcag: ['1.2.2', '1.2.3', '1.4.2', '2.1.1', '2.1.4', '2.2.2', '4.1.2'],
+    why: [
+      'The native <video> under controls that are real, named buttons and sliders; the seek slider is read as "1 minute 23 seconds of 4 minutes 56 seconds", not as a number.',
+      'Captions get a toggle as soon as a track exists, and a transcript slot adds a disclosure under the player (alternatives for people who cannot hear or see it).',
+      'No sound by surprise: autoplay is always muted, never starts under reduced motion, and mute is one key (M) or one button away.',
+      'Single-letter shortcuts (K, M, C, F, J, L) only work while focus is inside the player, never page-wide (WCAG 2.1.4); they say what they did.',
+      'The controls sit on a dark scrim with white icons, so they keep their contrast over any frame; they fade while playing and come back on any move or focus.',
+    ],
+  },
   'sub-watermark': {
     wcag: ['1.4.3', '2.1.1'],
     why: ['Purely visual and aria-hidden: it never blocks interaction or hides text.'],
@@ -371,14 +397,27 @@ const R: Record<string, ComponentReferenceData> = {
     wcag: ['1.3.1', '1.4.1'],
     why: ['A figure always comes with its label and a comparison in words; a trend is arrow and text, never colour alone.'],
   },
+  'sub-sparkline': {
+    wcag: ['1.1.1', '1.4.1', '1.4.11'],
+    why: [
+      'An image whose name says the trend in words (first and last value, lowest and highest), computed from the data, so it is never just "graphic".',
+      'The line keeps 3:1 against the surface; the trend is also in the figure next to it, never in colour alone.',
+    ],
+  },
   'sub-timeline': {
     wcag: ['1.3.1', '1.4.1'],
     why: ['A real ordered list; each status is an icon plus a hidden word.'],
   },
   'sub-calendar': {
     pattern: 'grid',
-    wcag: ['2.1.1', '4.1.2', '1.3.1'],
-    why: ['The ARIA date-grid pattern: one tab stop, arrows by day and week, PageUp/PageDown by month, Home/End within the week.'],
+    wcag: ['2.1.1', '4.1.2', '1.3.1', '1.4.1', '2.4.3', '4.1.3'],
+    why: [
+      'The ARIA date-grid pattern: one tab stop, arrows by day and week, PageUp/PageDown by month (Shift: year), Home/End within the week.',
+      'Every day is named with its full date and what matters about it: "Today, Thursday, 26 November 2026, selected", "..., unavailable", or the price shown under it.',
+      'Unavailable days stay focusable (aria-disabled), so arrowing over a closed weekend never drops focus; the focus never leaves min / max, and the month arrows at the end stay focusable too.',
+      'A range is two picks with a preview in between; it cannot cross an unavailable day, Esc drops a half-made one, and each step is announced.',
+      'Today is a dot and a bolder number, a range is one continuous band with filled ends, unavailable days are struck through: never colour alone.',
+    ],
   },
   'sub-carousel': {
     pattern: 'carousel',
